@@ -171,8 +171,10 @@ async function flush(){
   }finally{
     LS.set('dhh_queue',LS.get('dhh_queue',[]).filter(x=>!sent.has(x.id)));
     flushing=false;updateSync();
+    if(sent.size&&LS.get('dhh_queue',[]).length)setTimeout(flush,300);
   }
 }
+setInterval(flush,15000);
 function updateSync(){
   const el=document.getElementById('sync');
   const n=LS.get('dhh_queue',[]).length;
