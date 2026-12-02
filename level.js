@@ -64,7 +64,7 @@
       <span class="chip">내 레벨</span><h2 style="margin:6px 0 0">${L.icon} Lv.${L.no} ${L.name}</h2>
       <div class="lvbar"><em style="width:${L.pct}%"></em></div>
       <p class="mute" style="margin:0">${L.next!=null?`다음 레벨까지 <b>${L.next-L.xp} XP</b> · 오답 없이 풀면 XP가 더 많아요`:'최고 레벨이에요!'}</p>
-      <div class="lvses">${ses}<span style="cursor:pointer;background:#2b2620;color:#fff" onclick="(function(){var b=document.querySelector('.side [data-nav=parts]');if(b)b.click()})()">🧑‍🔧 내 캐릭터 꾸미기 →</span></div></div></section>`;
+      <div class="lvses">${ses}<span style="cursor:pointer;background:#2b2620;color:#fff" onclick="(function(){var b=document.querySelector('.side [data-nav=char]');if(b)b.click()})()">🧑‍🔧 내 캐릭터 꾸미기 →</span></div></div></section>`;
   }
   function showInfo(){
     const T=total(),L=lvOf(T.xp);const d=document.createElement('div');d.className='lvup';

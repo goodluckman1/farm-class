@@ -45,8 +45,10 @@ document.head.appendChild(css);
 (function(){const parts=document.querySelector('.side [data-nav="parts"]');if(!parts||document.querySelector('.side [data-nav="teacher"]'))return;
   const b=document.createElement('button');b.dataset.nav='teacher';
   b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z" fill="none" stroke="#2b2620" stroke-width="2" stroke-linejoin="round"/><path d="M6 10v5c3 3 9 3 12 0v-5M22 8v6" fill="none" stroke="#2b2620" stroke-width="2"/></svg>교사용';
-  parts.after(b);
-  document.getElementById('side').addEventListener('click',e=>{const x=e.target.closest('[data-nav="teacher"]');if(x)viewTeacher()});
+  const ch=document.createElement('button');ch.dataset.nav='char';
+  ch.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="none" stroke="#2b2620" stroke-width="2"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7" fill="none" stroke="#2b2620" stroke-width="2" stroke-linecap="round"/><path d="M8 5q4-4 8 0" stroke="#2b2620" stroke-width="2.5" fill="none"/></svg>내 캐릭터';
+  parts.after(ch);ch.after(b);
+  document.getElementById('side').addEventListener('click',e=>{if(e.target.closest('[data-nav="teacher"]'))viewTeacher();if(e.target.closest('[data-nav="char"]'))viewChar()});
 })();
 const nav=n=>document.querySelectorAll('.side [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===n));
 const chipOff=()=>{try{setLessonChip(null)}catch(e){}};
@@ -232,21 +234,23 @@ async function pullChar(){
   try{const r=await fetch(URL_+'?g='+u.grade+'&cls='+u.cls+'&n='+u.num);const j=await r.json();if(j&&j.char){set(ckey(),JSON.parse(j.char))}}catch(e){}
 }
 
-/* ---------------- 부품 화면(캐릭터 + 도감) ---------------- */
-let ptab='char';
+/* ---------------- 부품 도감 화면 ---------------- */
 window.viewParts=function(){
   nav('parts');chipOff();
+  app.innerHTML=`<div class="page"><section class="box" style="margin-bottom:12px"><h2 style="margin:0">부품 도감</h2><p class="mute" style="margin:4px 0 0">우리 수업과 스마트팜 모형에 쓰는 부품이에요. 카드를 누르면 규격·단자·연결 방법·점검 방법을 볼 수 있어요.</p></section>${partsHTML()}</div>`;
+  app.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{pcat=b.dataset.pc;viewParts()});
+  app.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{pfarm=!pfarm;viewParts()});
+  app.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>partDetail(b.dataset.part));
+};
+/* ---------------- 내 캐릭터 화면 ---------------- */
+function viewChar(){
+  nav('char');chipOff();
   if(!U()){try{viewLogin()}catch(e){}return}
   const L=lvNow();
-  app.innerHTML=`<div class="page"><div class="hubtabs"><button data-pt="char" class="${ptab==='char'?'on':''}">🧑‍🔧 내 캐릭터</button><button data-pt="book" class="${ptab==='book'?'on':''}">🔌 부품 도감</button></div>
-   ${ptab==='char'?`<section class="box" style="margin-bottom:12px"><h2 style="margin:0">내 캐릭터</h2><p class="mute" style="margin:4px 0 0">수업을 마치고 레벨이 오르면 옷·모자·도구·탈것이 하나씩 열려요. 지금은 <b>Lv.${L.no} ${E(L.name||'')}</b> (${L.xp} XP)</p></section>${charHTML()}`
-   :`<section class="box" style="margin-bottom:12px"><h2 style="margin:0">부품 도감</h2><p class="mute" style="margin:4px 0 0">우리 수업과 스마트팜 모형에 쓰는 부품이에요. 카드를 누르면 규격·단자·연결 방법·점검 방법을 볼 수 있어요.</p></section>${partsHTML()}`}</div>`;
-  app.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{ptab=b.dataset.pt;viewParts()});
-  if(ptab==='char')bindChar(app);
-  else{app.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{pcat=b.dataset.pc;viewParts()});
-    app.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{pfarm=!pfarm;viewParts()});
-    app.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>partDetail(b.dataset.part))}
-};
+  app.innerHTML=`<div class="page"><section class="box" style="margin-bottom:12px"><h2 style="margin:0">내 캐릭터</h2><p class="mute" style="margin:4px 0 0">수업을 마치고 레벨이 오르면 옷·모자·도구·탈것이 하나씩 열려요. 지금은 <b>Lv.${L.no} ${E(L.name||'')}</b> (${L.xp} XP)</p></section>${charHTML()}</div>`;
+  bindChar(app);
+}
+window.viewChar=viewChar;
 
 /* =====================================================================
    교사용
