@@ -81,7 +81,7 @@
     d.onclick=e=>{if(e.target===d||e.target.tagName==='BUTTON')d.remove()};document.body.appendChild(d)}
 
   async function pull(){
-    const u=U();if(!u)return;let url='';try{url=CONFIG.SHEET_URL}catch(e){}
+    const u=U();if(!u||u.sid==='guest')return;let url='';try{url=CONFIG.SHEET_URL}catch(e){}
     if(!url)return;
     try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),5000);
       const r=await fetch(url+'?g='+u.grade+'&cls='+u.cls+'&n='+u.num,{signal:ctl.signal});clearTimeout(t);

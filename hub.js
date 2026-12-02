@@ -224,11 +224,11 @@ function bindChar(root){
   document.getElementById('cpng').onclick=()=>{const svg=document.querySelector('#cstage svg').outerHTML;const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=640;cv.height=720;cv.getContext('2d').drawImage(img,0,0,640,720);const a=document.createElement('a');a.download='내캐릭터_'+U().name+'.png';a.href=cv.toDataURL('image/png');a.click()};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)};
 }
 function pushChar(c){
-  const u=U();if(!u||!URL_)return;
+  const u=U();if(!u||!URL_||u.sid==='guest')return;
   try{report('char',{passed:false,char:JSON.stringify(c)})}catch(e){}
 }
 async function pullChar(){
-  const u=U();if(!u||!URL_)return;if(get(ckey(),null))return;
+  const u=U();if(!u||!URL_||u.sid==='guest')return;if(get(ckey(),null))return;
   try{const r=await fetch(URL_+'?g='+u.grade+'&cls='+u.cls+'&n='+u.num);const j=await r.json();if(j&&j.char){set(ckey(),JSON.parse(j.char))}}catch(e){}
 }
 
@@ -302,6 +302,43 @@ function classTable(j){
   ${st.map(s=>`<tr><td><b>${s.rank}</b></td><td>${s.n}</td><td class="l">${E(s.name)}</td><td class="l">${E(s.level)}</td><td>${s.xp}</td><td>${pct(s.acc)}</td>${ses.map(k=>`<td>${pct((s.sesAcc||{})[k])}</td>`).join('')}<td>${s.done}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
+
+/* =====================================================================
+   전체 강의 목록 · 체험 모드(기록 안 됨)
+   ===================================================================== */
+const isGuest=()=>{const u=U();return !!(u&&u.sid==='guest')};
+window.DHH_isGuest=isGuest;
+const LIST='electric.html';
+(function(){const side=document.querySelector('.side');const home=side&&side.querySelector('[data-nav="home"]');if(!home||side.querySelector('[data-nav="list"]'))return;
+  const b=document.createElement('button');b.dataset.nav='list';
+  b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16" stroke="#2b2620" stroke-width="2.4" stroke-linecap="round"/><circle cx="4" cy="5" r="1" fill="#2b2620"/></svg>강의목록';
+  home.before(b);b.onclick=e=>{e.stopPropagation();location.href=LIST}})();
+// 체험 모드에서는 기록을 보내지 않음
+['report','flush','pullServer'].forEach(fn=>{const o=window[fn];if(typeof o==='function')window[fn]=function(){if(isGuest())return fn==='pullServer'?Promise.resolve():undefined;return o.apply(this,arguments)}});
+const oUS=window.updateSync;if(oUS)window.updateSync=function(){const r=oUS.apply(this,arguments);if(isGuest()){const el=document.getElementById('sync');if(el){el.textContent='체험 모드 · 기록 안 됨';el.className='chip warn'}}return r};
+function enterGuest(){
+  const prevU=get('dhh_user',null),prevGC=get('dhh_last_gc',null);
+  ['dhh_e'+SES+'_guest','dhh_xpb_guest','dhh_xps_guest'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  try{loginAs({grade:0,cls:0,num:0,sid:'guest',name:'체험',label:'🧪 체험 모드'})}catch(e){}
+  set('dhh_user',prevU);if(prevGC)set('dhh_last_gc',prevGC);
+  try{setHeader();updateSync()}catch(e){}
+  try{viewHome()}catch(e){}
+}
+window.DHH_enterGuest=enterGuest;
+const oVH=window.viewHome;if(oVH)window.viewHome=function(){const r=oVH.apply(this,arguments);
+  if(isGuest()){app.querySelectorAll('.lcard').forEach(b=>{b.disabled=false;b.classList.remove('lock');const bd=b.querySelector('.badge');if(bd&&/🔒/.test(bd.textContent))bd.textContent='체험'});
+    const pg=app.querySelector('.page');if(pg&&!pg.querySelector('.guestbar'))pg.insertAdjacentHTML('afterbegin',`<section class="box guestbar" style="background:#fff4d6;border-color:#e0b64a"><b>🧪 체험 모드</b> — 모든 수업이 열려 있고, 기록은 저장되지 않아요. <a href="#" id="gout" style="font-weight:800">체험 끝내기</a></section>`);
+    const go=document.getElementById('gout');if(go)go.onclick=e=>{e.preventDefault();user=null;prog=null;try{setHeader()}catch(er){}viewLogin()}}
+  return r};
+function augmentLogin(){
+  if(U())return;const pg=app.querySelector('.page');if(!pg||pg.querySelector('.loginx'))return;
+  const first=pg.querySelector('section.box');if(!first)return;
+  const host=first.firstElementChild||first;
+  host.insertAdjacentHTML('beforeend',`<div class="row loginx" style="margin-top:12px"><a class="btn sub" href="${LIST}" style="text-decoration:none">📚 전체 강의 목록</a><button class="btn sub" type="button" id="gbtn">🧪 체험용으로 둘러보기</button></div><p class="small mute loginx" style="margin:6px 0 0">체험용은 모든 수업이 열리고 기록이 저장되지 않아요.</p>`);
+  document.getElementById('gbtn').onclick=enterGuest;
+}
+const oVLg=window.viewLogin;if(oVLg)window.viewLogin=function(){const r=oVLg.apply(this,arguments);augmentLogin();return r};
+if(new URLSearchParams(location.search).get('guest')==='1'&&!U())enterGuest();else augmentLogin();
 /* 부품 도감용 메타(회차·단자) */
 window.PART_META=window.PART_META||{};
 if(U())pullChar();

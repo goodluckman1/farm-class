@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전기의 이해 기본 · 전체 강의 | 동래원예고 어른아이</title>
+<style>
+:root{--ink:#2b2620;--mute:#7a7060;--bg:#f3ecdc;--card:#fbf7ee;--line:#d9ccb0;--green:#1d5a38;--g2:#2f8a55}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;line-height:1.55;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 40px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.logo{width:52px;height:52px;border-radius:14px;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+h1{margin:0;font-size:28px}header p{margin:2px 0 0;color:var(--mute);letter-spacing:.08em}
+.top{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--ink);color:#fff;font-weight:800;cursor:pointer;font-size:15px;text-decoration:none;display:inline-block;font-family:inherit}
+.btn.sub{background:#e7dec9;color:var(--ink)}.btn.gr{background:var(--g2)}.btn.ye{background:#f2c94c;color:var(--ink)}
+.intro{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 20px;margin-bottom:16px}
+.intro b{color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.ses{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:8px;position:relative}
+.ses:hover,.ses:focus-visible{border-color:var(--ink);box-shadow:0 4px 0 var(--ink);outline:none}
+.ses .art{height:150px;border-radius:14px;background:#f6f0e2;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.ses .art svg{height:120px;width:auto;max-width:48%}
+.no{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:#e7f3ea;color:var(--green);border:1px solid #bfdcc8}
+.ses h2{margin:0;font-size:20px}.ses p{margin:0;color:var(--mute);font-size:14px}
+.ses ol{margin:0;padding-left:20px;font-size:13px}.ses ol li{margin:1px 0}.ses ol li.ok{color:var(--green);font-weight:700}
+.prog{position:absolute;top:22px;right:22px;font-size:12px;font-weight:800;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:2px 9px}
+.ses.soon{cursor:default;opacity:.65;border-style:dashed}.ses.soon:hover{box-shadow:none;border-color:var(--line)}
+.modal{position:fixed;inset:0;background:rgba(43,38,32,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal>div{background:#fffaf1;border:3px solid var(--ink);border-radius:22px;max-width:480px;width:100%;padding:22px;box-shadow:0 6px 0 var(--ink)}
+.modal h3{margin:6px 0 6px;font-size:22px}.modal p{margin:0 0 12px;color:#5c5446}
+.modal .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+footer{text-align:center;color:var(--mute);font-size:12px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-2 8 9-12h-7z" fill="#ffe066" stroke="#2b2620" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+  <div><h1>전기의 이해 기본</h1><p>전체 강의 · 고르고 · 잇고 · 켜고 · 이해하기</p></div>
+  <div class="top"><a class="btn sub" href="index.html">← 수업 모음</a><button class="btn ye" id="guestAll">🧪 체험용으로 둘러보기</button></div>
+</header>
+<section class="intro">
+  보고 싶은 강의의 <b>제목을 눌러</b> 확인한 뒤 들어가면, 그 강의에서 <b>학년·반·번호·이름</b>을 입력해 시작해요.
+  결석했거나 다시 공부하고 싶을 때도 여기서 골라 들어가면 돼요. 기록은 선생님 시트에 그대로 쌓여요.
+  <div id="me" style="margin-top:6px;font-size:14px"></div>
+</section>
+<div class="grid" id="grid"></div>
+<footer>© 동래원예고등학교 어른아이 · 수업용 자료 · 무단 복제·배포 금지</footer>
+</main>
+<script src="parts-lib.js?v=1"></script>
+<script>
+const SES=[
+ {n:1,page:'electric-basic.html',title:'전기가 흐르는 길을 직접 만들어요',sub:'닫힌 회로 · 직렬과 병렬 · 고장 찾기 · 교류와 직류',art:['power12','lamp','switch'],ls:['첫 회로','두 개의 램프','고장 찾기','콘센트와 아답터','학습지']},
+ {n:2,page:'electric-basic-2.html',title:'전압·전류·저항, 숫자로 보는 전기',sub:'옴의 법칙 · LED 저항 고르기 · 직렬·병렬 측정 · 명판 읽기',art:['vres','led','adapter'],ls:['밝기 조절기','LED 지키기','직렬과 병렬 재기','명판 읽고 아답터 고르기','학습지']},
+ {n:3,page:'electric-basic-3.html',title:'전선과 220V, 그리고 지켜 주는 장치',sub:'전선 굵기 · L·N·PE · 누전차단기와 접지 · LED 제어함',art:['elb','smps','plug220'],ls:['전선 굵기','220V 배선','차단기와 접지','LED 제어함','학습지']},
+ {n:4,page:'electric-basic-4.html',title:'작은 전기로 큰 전기를, 릴레이',sub:'코일과 접점 · 제어/부하 회로 · 투야 2CH 와이파이 릴레이 · NO·NC',art:['relay','tuya2ch','pump'],ls:['릴레이 속','작은 전기로 큰 전기','투야 2CH 릴레이','NO일까 NC일까','학습지']},
+ {n:5,page:'',title:'시퀀스 제어 (준비 중)',sub:'셀렉터 수동·자동 · 자기유지 · 인터록 · 타이머 · 표시등',art:['switch','relay','growled'],ls:['셀렉터와 푸시버튼','자기유지 회로','인터록','타이머 제어','학습지']}
+];
+const STEPS=['intro','game1','game2','game3','sheet'];
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const me=get('dhh_user',null);
+if(me)document.getElementById('me').innerHTML=`이 기기에 저장된 학생: <b>${esc(me.label)} ${esc(me.name)}</b> — 강의에 들어가면 "이어서 하기"로 바로 시작할 수 있어요.`;
+const lib=window.PART_SVG||{};
+document.getElementById('grid').innerHTML=SES.map(s=>{
+  const p=me?get('dhh_e'+s.n+'_'+me.sid,null):null;const done=p&&p.steps?STEPS.filter(k=>p.steps[k]&&p.steps[k].done):[];
+  return `<button class="ses ${s.page?'':'soon'}" data-n="${s.n}" ${s.page?'':'disabled'}>
+    ${me&&s.page?`<span class="prog">${done.length===5?'완료 ★':done.length+'/5'}</span>`:''}
+    <span class="art">${s.art.map(k=>lib[k]||'').join('')}</span>
+    <span><span class="no">${s.n}회차 · 100분</span></span><h2>${esc(s.title)}</h2><p>${esc(s.sub)}</p>
+    <ol>${s.ls.map((l,i)=>`<li class="${done.includes(STEPS[i])?'ok':''}">${esc(l)}${done.includes(STEPS[i])?' ✓':''}</li>`).join('')}</ol></button>`}).join('');
+function ask(s){
+  const d=document.createElement('div');d.className='modal';
+  d.innerHTML=`<div><span class="no">${s.n}회차</span><h3>${esc(s.title)}</h3><p>${esc(s.sub)}</p>
+   <p style="margin:0">이 강의로 들어갈까요? 다음 화면에서 <b>학년·반·번호·이름</b>을 입력하면 기록이 시작돼요.</p>
+   <div class="row"><a class="btn gr" href="${s.page}">들어가기 ▶</a><a class="btn ye" href="${s.page}?guest=1">🧪 체험용(기록 안 됨)</a><button class="btn sub" id="x">취소</button></div></div>`;
+  d.onclick=e=>{if(e.target===d||e.target.id==='x')d.remove()};document.body.appendChild(d);
+}
+document.querySelectorAll('.ses[data-n]').forEach(b=>b.onclick=()=>{const s=SES.find(x=>x.n==b.dataset.n);if(s.page)ask(s)});
+document.getElementById('guestAll').onclick=()=>{
+  const d=document.createElement('div');d.className='modal';
+  d.innerHTML=`<div><h3>🧪 체험용으로 둘러보기</h3><p>모든 수업이 열리고 <b>기록은 저장되지 않아요</b>. 완성도 확인이나 미리 체험할 때 쓰세요. 어느 회차부터 볼까요?</p>
+   <div class="row">${SES.filter(s=>s.page).map(s=>`<a class="btn ye" href="${s.page}?guest=1">${s.n}회차</a>`).join('')}<button class="btn sub" id="x">취소</button></div></div>`;
+  d.onclick=e=>{if(e.target===d||e.target.id==='x')d.remove()};document.body.appendChild(d);
+};
+</script>
+</body>
+</html>
