@@ -84,7 +84,7 @@
     const u=U();if(!u)return;let url='';try{url=CONFIG.SHEET_URL}catch(e){}
     if(!url)return;
     try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),5000);
-      const r=await fetch(url+'?g='+u.grade+'&c='+u.cls+'&n='+u.num,{signal:ctl.signal});clearTimeout(t);
+      const r=await fetch(url+'?g='+u.grade+'&cls='+u.cls+'&n='+u.num,{signal:ctl.signal});clearTimeout(t);
       const j=await r.json();if(j&&j.ok&&typeof j.xp==='number'){const before=total().xp;set(srvKey(),j.xp);if(total().xp!==before)refresh()}}catch(e){}
   }
   function refresh(){chip();const c=document.querySelector('.lvcard');if(c){c.outerHTML=card()}}

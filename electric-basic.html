@@ -243,7 +243,7 @@ async function pullServer(){
   if(!CONFIG.SHEET_URL)return;
   try{
     const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),4000);
-    const r=await fetch(CONFIG.SHEET_URL+'?g='+user.grade+'&c='+user.cls+'&n='+user.num,{signal:ctl.signal});clearTimeout(t);
+    const r=await fetch(CONFIG.SHEET_URL+'?g='+user.grade+'&cls='+user.cls+'&n='+user.num,{signal:ctl.signal});clearTimeout(t);
     const j=await r.json();
     if(j&&j.ok&&j.steps){STEPS.forEach(s=>{if(j.steps[CONFIG.SESSION+'-'+s]&&!isDone(s)){prog.steps[s]=Object.assign({},prog.steps[s],{done:true,fromServer:true})}});save()}
   }catch(e){}

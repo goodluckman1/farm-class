@@ -229,7 +229,7 @@ function pushChar(c){
 }
 async function pullChar(){
   const u=U();if(!u||!URL_)return;if(get(ckey(),null))return;
-  try{const r=await fetch(URL_+'?g='+u.grade+'&c='+u.cls+'&n='+u.num);const j=await r.json();if(j&&j.char){set(ckey(),JSON.parse(j.char))}}catch(e){}
+  try{const r=await fetch(URL_+'?g='+u.grade+'&cls='+u.cls+'&n='+u.num);const j=await r.json();if(j&&j.char){set(ckey(),JSON.parse(j.char))}}catch(e){}
 }
 
 /* ---------------- 부품 화면(캐릭터 + 도감) ---------------- */
@@ -283,7 +283,7 @@ async function viewTeacher(){
     if(!p){out.innerHTML='<p class="mute">비밀번호를 입력하세요.</p>';return}
     if(!URL_){out.innerHTML='<p class="mute">시트 주소가 설정되지 않았어요.</p>';return}
     out.innerHTML='<p class="mute">불러오는 중…</p>';
-    try{const r=await fetch(URL_+'?t='+encodeURIComponent(p)+'&g='+g+'&c='+c);const j=await r.json();
+    try{const r=await fetch(URL_+'?t='+encodeURIComponent(p)+'&g='+g+'&cls='+c);const j=await r.json();
       if(!j.ok){out.innerHTML=`<p style="color:#b3261e;font-weight:800">${j.error==='pin'?'비밀번호가 맞지 않아요.':'불러오지 못했어요: '+E(j.error)}</p>`;return}
       try{sessionStorage.setItem(pinKey,p)}catch(er){}
       out.innerHTML=classTable(j);
