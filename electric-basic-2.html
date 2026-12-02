@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전기의 이해 기본 · 2회차 | 동래원예고 어른아이</title>
+<meta name="author" content="동래원예고등학교 어른아이">
+<style>
+:root{--ink:#2b2620;--mute:#7a7060;--bg:#f3ecdc;--card:#fbf7ee;--line:#d9ccb0;--green:#1d5a38;--g2:#2f8a55;--teal:#3f9a8c;--cu:#c4702a;--red:#c9412f;--warn:#b7791f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;line-height:1.55;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit}
+#wm{position:fixed;inset:0;pointer-events:none;z-index:50}
+.shell{display:grid;grid-template-columns:84px 1fr;min-height:100vh}
+.side{background:linear-gradient(90deg,#efe6d1,#f3ecdc);border-right:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;position:sticky;top:0;height:100vh}
+.side button{width:64px;border:0;background:none;color:var(--ink);padding:8px 0;border-radius:14px;cursor:pointer;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
+.side button svg{width:28px;height:28px}
+.side button.on,.side button:hover{background:#e5d9bf}
+.side .sp{flex:1}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:relative;display:flex;align-items:center;gap:14px;padding:14px 22px 10px;flex-wrap:wrap}
+.top .trace{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.brand{position:relative}
+.brand h1{margin:0;font-size:26px;letter-spacing:-.5px;font-weight:900}
+.brand p{margin:0;color:var(--mute);font-size:14px;letter-spacing:2px}
+.top .spacer{flex:1}
+.chipbox{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px 14px}
+.chipbox .ico{width:34px;height:34px}
+.chipbox b{display:block;font-size:15px}
+.pbar{display:flex;align-items:center;gap:8px}
+.pbar i{display:block;width:120px;height:10px;border-radius:6px;background:#e3d8c0;overflow:hidden}
+.pbar i em{display:block;height:100%;background:var(--teal);border-radius:6px;transition:width .4s}
+.pbar span{font-weight:900;font-family:ui-monospace,Menlo,Consolas,monospace}
+.clock{position:relative;font-family:ui-monospace,Menlo,Consolas,monospace;color:#6a6152;font-size:14px;line-height:1.35;text-align:right}
+.chip{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:#e7f3ea;color:var(--green);border:1px solid #bfdcc8}
+.chip.warn{background:#fdf1dc;color:#8a5a12;border-color:#ecd3a2}
+.who{font-size:13px;font-weight:800}
+.work{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:16px;padding:0 18px 18px}
+.stage{position:relative;min-height:520px;border-radius:20px;overflow:hidden;border:1.5px solid var(--line);background:#f6f0e2}
+.stage svg{width:100%;height:100%;display:block;touch-action:manipulation;user-select:none}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:12px;font-size:14px;font-weight:700;max-width:90%;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:5}
+.toast.show{opacity:1}
+.toast.bad{background:var(--red)}
+.toast.good{background:var(--green)}
+.hintbar{position:absolute;left:12px;bottom:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.hintbar span{background:rgba(251,247,238,.94);border:1.5px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px;font-weight:700}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:20px;display:flex;flex-direction:column;min-height:520px;max-height:calc(100vh - 110px);position:sticky;top:12px}
+.tabs{display:flex;gap:4px;padding:10px 14px 0;border-bottom:1.5px solid var(--line)}
+.tabs button{border:0;background:none;padding:10px 12px 9px;font-size:16px;font-weight:700;color:var(--mute);cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-1.5px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cu);margin-left:4px;vertical-align:top}
+.pbody{padding:16px 18px 20px;overflow:auto;flex:1}
+.pbody h2{margin:2px 0 8px;font-size:22px;letter-spacing:-.4px}
+.pbody h3{margin:16px 0 6px;font-size:16px}
+.pbody p{margin:6px 0}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f4eee0;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:15px;white-space:pre-wrap}
+.code em{font-style:normal;color:var(--teal);font-weight:800}
+.steps{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.steps li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;border:1.5px solid transparent;font-weight:700;color:var(--mute)}
+.steps li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;background:#e7dec9;color:#6a6152}
+.steps li.cur{border-color:var(--ink);color:var(--ink);background:#fff}
+.steps li.cur i{background:var(--ink);color:#fff}
+.steps li.ok{color:var(--green)}
+.steps li.ok i{background:var(--g2);color:#fff}
+.pal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.pal button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:6px 4px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;font-size:13px;color:var(--ink);position:relative}
+.pal button svg{width:100%;height:66px}
+.pal button small{font-weight:600;color:var(--mute);font-size:11px;line-height:1.2;text-align:center}
+.pal button.on{border-color:var(--teal);background:#e8f5f2;box-shadow:0 0 0 2px var(--teal) inset}
+.pal button.on::after{content:'✓';position:absolute;right:6px;top:4px;color:var(--teal);font-weight:900}
+.pal button.no{animation:shake .4s}
+.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--ink);color:#fff;font-weight:800;cursor:pointer;font-size:15px}
+.btn.sub{background:#e7dec9;color:var(--ink)}
+.btn.cu{background:var(--cu)}
+.btn.gr{background:var(--g2)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;font-weight:600;border:1.5px solid var(--line);background:#fff}
+.note.good{background:#e8f5ec;border-color:#b8dcc4;color:#174a2e}
+.note.bad{background:#fbe8e4;border-color:#eec1b8;color:#7a1f15}
+.note.tip{background:#fdf4e1;border-color:#ecd7a8;color:#6b4a10}
+.pcard{display:grid;grid-template-columns:92px 1fr;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:8px;background:#fff;margin:8px 0}
+.pcard svg{width:92px;height:80px}
+.pcard b{font-size:15px}
+.pcard p{margin:2px 0;font-size:13.5px}
+.q{margin:12px 0;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.q h4{margin:0 0 8px;font-size:15px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fbf7ee;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:14.5px;color:var(--ink)}
+.opt.good{background:#e3f4e8;border-color:var(--g2);font-weight:800}
+.opt.bad{background:#fbe5e0;border-color:#e3a397}
+.opt:disabled{cursor:default}
+.ac2{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin:6px 0;font-size:14px;font-weight:700}
+.ac2 .pair{display:flex;gap:6px}
+.ac2 .pair button{border:1.5px solid var(--line);background:#fbf7ee;border-radius:8px;padding:5px 9px;font-weight:800;cursor:pointer}
+.ac2.done{background:#eef8f1;border-color:#b8dcc4}
+.ac2 .exp{grid-column:1/-1;font-size:13px;font-weight:600;color:#174a2e}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:center}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+/* 홈·로그인 */
+.page{padding:6px 22px 30px;max-width:1100px}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
+.box h2{margin:0 0 6px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+label{display:block;font-weight:800;font-size:13px;margin:10px 0 4px}
+select,input[type=text]{width:100%;padding:12px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin:6px 0}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.lcard{border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:12px 14px 14px;cursor:pointer;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:4px;position:relative}
+.lcard svg{width:100%;height:120px;background:#f6f0e2;border-radius:12px}
+.lcard b{font-size:16px}
+.lcard span{color:var(--mute);font-size:13px}
+.lcard .badge{position:absolute;right:12px;top:12px;font-size:12px;font-weight:900;padding:3px 9px;border-radius:99px;background:#e7dec9}
+.lcard.done .badge{background:var(--g2);color:#fff}
+.lcard.cur{box-shadow:0 0 0 3px var(--ink) inset}
+.lcard.lock{opacity:.5;cursor:default}
+.foot{color:#9a8f7a;font-size:12px;text-align:center;padding:10px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes spark{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes drip{0%{transform:translate(0,0);opacity:1}100%{transform:translate(26px,40px);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flow{stroke-dasharray:3 11;animation:flow .7s linear infinite}
+.drop{animation:drop .55s cubic-bezier(.2,1.4,.4,1) both}
+.selring{animation:pulse 1s infinite}
+.spark{transform-box:fill-box;transform-origin:center;animation:spark .6s ease-out 3}
+.water circle{animation:drip .8s linear infinite}
+.fan{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+.term{cursor:pointer}
+.clickable{cursor:pointer}
+.shakeg{animation:shake .4s}
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:4px 0 calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1.5px solid var(--line);z-index:20;background:#efe6d1}
+  .side .sp,.side .logo{display:none}
+  .main{padding-bottom:76px}
+  .work{grid-template-columns:1fr;padding:0 10px 10px}
+  .stage{min-height:0;height:56vh}
+  .panel{position:static;max-height:none;min-height:0}
+  .top{padding:10px 12px 6px}
+  .brand h1{font-size:20px}
+  .clock{display:none}
+  .pbar i{width:70px}
+  .page{padding:4px 10px 20px}
+}
+.meter{position:absolute;right:12px;top:12px;background:#1f2a2a;color:#9ff0d8;border:3px solid #2b2620;border-radius:12px;padding:8px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;display:flex;flex-direction:column;gap:1px;min-width:118px;box-shadow:3px 3px 0 #2b2620}
+.meter b{font-family:inherit;font-size:11px;color:#cfe;opacity:.8}
+.meter span{font-size:17px;font-weight:800;text-align:right}
+@media (max-width:980px){.meter{font-size:12px;min-width:96px}.meter span{font-size:14px}}
+</style>
+</head>
+<body>
+<div id="wm"></div>
+<div class="shell">
+  <nav class="side" id="side">
+    <svg class="logo" viewBox="0 0 40 40" width="40" height="40"><rect x="2" y="2" width="36" height="36" rx="10" fill="#1d5a38"/><path d="M22 7 12 22h7l-2 11 11-16h-7z" fill="#ffd34d" stroke="#2b2620" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <div style="height:8px"></div>
+    <button data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="#2b2620"/></svg>홈</button>
+    <button data-nav="lessons"><svg viewBox="0 0 24 24"><path d="M2 5c3-1 7-1 10 1 3-2 7-2 10-1v14c-3-1-7-1-10 1-3-2-7-2-10-1z" fill="none" stroke="#2b2620" stroke-width="2"/><path d="M12 6v14" stroke="#2b2620" stroke-width="2"/></svg>수업</button>
+    <button data-nav="parts"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="#2b2620" stroke-width="2"/><rect x="9" y="9" width="6" height="6" fill="#2b2620"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="#2b2620" stroke-width="2"/></svg>부품</button>
+    <div class="sp"></div>
+    <button data-nav="logout" id="logout" hidden><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9" fill="none" stroke="#2b2620" stroke-width="2" stroke-linecap="round"/></svg>나가기</button>
+  </nav>
+  <div class="main">
+    <header class="top">
+      <svg class="trace" viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M330 70H560l40-40H820l26 26h120" fill="none" stroke="#d6c7a6" stroke-width="2"/><circle cx="846" cy="56" r="6" fill="none" stroke="#d6c7a6" stroke-width="2"/><path d="M0 84H300l20-20" fill="none" stroke="#d6c7a6" stroke-width="2"/><rect x="900" y="16" width="10" height="10" fill="#e3d6b9"/><rect x="1150" y="10" width="14" height="14" fill="#e3d6b9"/></svg>
+      <div class="brand"><h1>전기의 이해 기본</h1><p>고르고 · 잇고 · 켜고 · 이해하기</p></div>
+      <div class="spacer"></div>
+      <div class="chipbox" id="lchip" hidden>
+        <svg class="ico" viewBox="0 0 40 40"><path d="M3 9c6-2 12-2 17 2 5-4 11-4 17-2v24c-6-2-12-2-17 2-5-4-11-4-17-2z" fill="#fff" stroke="#2b2620" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 11v24" stroke="#2b2620" stroke-width="2.4"/></svg>
+        <div><b id="lname">첫 회로</b><div class="pbar"><i><em id="lbar" style="width:0"></em></i><span id="lnum">0/4</span></div></div>
+      </div>
+      <div class="clock"><div id="clk1"></div><div id="clk2"></div></div>
+      <div style="position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:3px"><span class="who" id="who" hidden></span><span class="chip" id="sync">기록 저장됨</span></div>
+    </header>
+    <div id="app"></div>
+    <div class="foot">© 동래원예고등학교 어른아이 · 수업용 자료 · 무단 복제·배포 금지</div>
+  </div>
+</div>
+<script>
+'use strict';
+/* =================== 설정 =================== */
+const CONFIG={SHEET_URL:'https://script.google.com/macros/s/AKfycbyc8xxE5mAsLoGUqlmwWfgcRz33ekHnigkSXr3rwcJ722vL9h5G2nqpnXf9JkWF1AY/exec', SESSION:2};
+const SES_TITLE='2회차';
+
+const app=document.getElementById('app');
+const STEPS=['intro','game1','game2','game3','sheet'];
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+function shuffle(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+
+let user=null,prog=null;
+const pkey=()=>'dhh_e'+CONFIG.SESSION+'_'+user.sid;
+const TOPICS=['ohm','series','power','safety'];
+const TOPIC_LABEL={ohm:'전압·전류·저항',series:'직렬·병렬',power:'전력·용량',safety:'전기 안전'};
+const save=()=>LS.set(pkey(),prog);
+const isDone=s=>!!(prog.steps[s]&&prog.steps[s].done);
+function sessionTopics(){
+  const t={};
+  for(const s of STEPS){
+    if(!isDone(s))continue;
+    const st=prog.steps[s];
+    if(!st||!st.topics)return null;
+    for(const k in st.topics){t[k]=t[k]||{ok:0,wrong:0};t[k].ok+=st.topics[k].ok;t[k].wrong+=st.topics[k].wrong}
+  }
+  return t;
+}
+
+/* ---------- 기록 전송 ---------- */
+let flushing=false;
+function report(step,o){
+  const p=Object.assign({v:2,id:Date.now()+'-'+Math.random().toString(36).slice(2,7),ts:new Date().toISOString(),sid:user.sid,grade:user.grade,cls:user.cls,num:user.num,name:user.name,session:CONFIG.SESSION,step:step},o||{});
+  if(p.step!=='login'){const tp=sessionTopics();if(tp)p.topics=tp}
+  const q=LS.get('dhh_queue',[]);q.push(p);LS.set('dhh_queue',q);
+  flush();
+}
+async function flush(){
+  updateSync();
+  if(!CONFIG.SHEET_URL||flushing)return;
+  flushing=true;const sent=new Set();
+  try{
+    for(const p of LS.get('dhh_queue',[])){
+      try{await fetch(CONFIG.SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});sent.add(p.id)}catch(e){break}
+    }
+  }finally{
+    LS.set('dhh_queue',LS.get('dhh_queue',[]).filter(x=>!sent.has(x.id)));
+    flushing=false;updateSync();
+    if(sent.size&&LS.get('dhh_queue',[]).length)setTimeout(flush,300);
+  }
+}
+setInterval(flush,15000);
+window.addEventListener('online',flush);
+function updateSync(){
+  const el=document.getElementById('sync');const n=LS.get('dhh_queue',[]).length;
+  if(!CONFIG.SHEET_URL){el.textContent='연습 모드';el.className='chip warn';return}
+  if(n){el.textContent='전송 대기 '+n;el.className='chip warn'}else{el.textContent='기록 저장됨';el.className='chip'}
+}
+async function pullServer(){
+  if(!CONFIG.SHEET_URL)return;
+  try{
+    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),4000);
+    const r=await fetch(CONFIG.SHEET_URL+'?g='+user.grade+'&c='+user.cls+'&n='+user.num,{signal:ctl.signal});clearTimeout(t);
+    const j=await r.json();
+    if(j&&j.ok&&j.steps){STEPS.forEach(s=>{if(j.steps[CONFIG.SESSION+'-'+s]&&!isDone(s)){prog.steps[s]=Object.assign({},prog.steps[s],{done:true,fromServer:true})}});save()}
+  }catch(e){}
+}
+function finishStep(s,o){
+  prog.steps[s]=Object.assign({},prog.steps[s]||{},o||{},{done:true});save();
+  report(s,Object.assign({passed:true},o||{}));
+}
+
+/* ---------- 머리말·워터마크·시계 ---------- */
+function setWM(){
+  const wm=document.getElementById('wm');
+  if(!user){wm.style.backgroundImage='none';return}
+  const t='동래원예고 · 어른아이 · '+user.label+' '+user.name;
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220"><text x="20" y="120" transform="rotate(-22 200 110)" font-family="sans-serif" font-size="16" fill="#2b2620" fill-opacity="0.07">'+esc(t)+'</text></svg>';
+  wm.style.backgroundImage='url("data:image/svg+xml;utf8,'+encodeURIComponent(svg)+'")';
+}
+function setHeader(){
+  const who=document.getElementById('who');
+  who.hidden=!user;document.getElementById('logout').hidden=!user;
+  if(user)who.textContent=user.label+' '+user.name;
+  setWM();updateSync();
+}
+function tickClock(){
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  document.getElementById('clk1').textContent=d.getFullYear()+'년 '+p(d.getMonth()+1)+'월 '+p(d.getDate())+'일';
+  document.getElementById('clk2').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+}
+setInterval(tickClock,1000);tickClock();
+function setLessonChip(name,k,n){
+  const c=document.getElementById('lchip');
+  if(!name){c.hidden=true;return}
+  c.hidden=false;document.getElementById('lname').textContent=name;
+  document.getElementById('lbar').style.width=Math.round(k/n*100)+'%';
+  document.getElementById('lnum').textContent=k+'/'+n;
+}
+document.getElementById('side').addEventListener('click',e=>{
+  const b=e.target.closest('[data-nav]');if(!b)return;
+  const n=b.dataset.nav;
+  if(n==='logout'){if(confirm('다른 학생으로 접속하려면 확인을 누르세요.\n(진행 기록은 저장되어 있어요)')){user=null;prog=null;LS.set('dhh_user',null);setHeader();viewLogin()}return}
+  if(!user){viewLogin();return}
+  if(n==='home'||n==='lessons')viewHome();
+  if(n==='parts')viewParts();
+});
+function navOn(n){document.querySelectorAll('.side [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===n))}
+
+/* =================== 입체 그림 엔진 =================== */
+const C=0.866;let OX=450,OY=110;
+const P=(x,y,z)=>[OX+(x-y)*C,OY+(x+y)*0.5-(z||0)];
+const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+const ST='stroke="#2b2620" stroke-width="2.4" stroke-linejoin="round"';
+const poly=(a,f,ex)=>`<polygon points="${pts(a)}" fill="${f}" ${ST} ${ex||''}/>`;
+function box(x,y,z,w,d,h,c){
+  const t=[P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)];
+  const l=[P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)];
+  const r=[P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)];
+  return poly(l,c[1])+poly(r,c[2])+poly(t,c[0]);
+}
+function shadow(x,y,w,d){return `<polygon points="${pts([P(x+5,y+7,0),P(x+w+9,y+7,0),P(x+w+9,y+d+11,0),P(x+5,y+d+11,0)])}" fill="rgba(90,60,20,.14)"/>`}
+const fL=(x,y,z)=>{const p=P(x,y,z);return `matrix(${C},0.5,0,1,${p[0].toFixed(1)},${p[1].toFixed(1)})`};
+const fR=(x,y,z)=>{const p=P(x,y,z);return `matrix(${C},-0.5,0,1,${p[0].toFixed(1)},${p[1].toFixed(1)})`};
+const fT=(x,y,z)=>{const p=P(x,y,z);return `matrix(${C},0.5,${-C},0.5,${p[0].toFixed(1)},${p[1].toFixed(1)})`};
+function cyl(x,y,z,r,h,f,tf){
+  const [sx,sy]=P(x,y,z),rx=r*1.22,ry=r*0.7,ty=sy-h;
+  return `<path d="M${sx-rx} ${ty}L${sx-rx} ${sy}A${rx} ${ry} 0 0 0 ${sx+rx} ${sy}L${sx+rx} ${ty}Z" fill="${f}" ${ST}/><ellipse cx="${sx}" cy="${ty}" rx="${rx}" ry="${ry}" fill="${tf||f}" ${ST}/>`;
+}
+const WOOD=['#ddb07a','#c08f58','#ad7e48'],BRASS=['#f0cf6a','#d6ad44','#c09735'],CREAM=['#fcf8ee','#efe6d0','#e1d5b9'],BOARD=['#f4f1e6','#dcd6c4','#cfc8b3'];
+const BAND={0:'#222',1:'#7a4a22',2:'#d23b2b',4:'#f2c230',7:'#7b4fb0'};
+const RCODE={47:[4,7,0],470:[4,7,1],4700:[4,7,2],100:[1,0,1],1000:[1,0,2]};
+const ohmTxt=r=>r>=1000?(r/1000)+'kΩ':r+'Ω';
+
+const PARTS={
+  power12:{name:'12V 전원 장치',short:'전원 12V',role:'+와 − 단자로 12V 직류를 내보내는 전원이에요. 전압(V)은 전기를 미는 힘이에요.',life:'자동차 배터리(12V), 스마트팜 모형 전원.',warn:'+ 와 − 를 부하 없이 바로 이으면 합선이에요.',
+    draw(p){const x=p.wx,y=p.wy;let s=shadow(x,y,64,54)+box(x,y,0,64,54,46,CREAM);
+      s+=`<g transform="${fL(x,y+54,46)}">${[10,17,24,31].map(v=>`<rect x="7" y="${v}" width="22" height="3.6" rx="1.5" fill="#2b2620"/>`).join('')}<circle cx="46" cy="22" r="11" fill="#ffd34d" stroke="#2b2620" stroke-width="2.2"/><path d="M48 13 41 24h5l-2 8 7-11h-5z" fill="#2b2620"/></g>`;
+      s+=`<g transform="${fT(x,y,46)}"><text x="18" y="30" font-size="13" font-weight="800" fill="#c9412f">12V ⎓</text></g>`;
+      s+=`<g transform="${fR(x+64,y+54,46)}"><rect x="38" y="7" width="8" height="14" rx="2" fill="#d64a36" stroke="#2b2620" stroke-width="1.8"/></g>`;
+      return {svg:s,terms:{p:{x:x+64,y:y+40,z:16,pol:'+',kind:'dc',label:'+'},n:{x:x+64,y:y+16,z:16,pol:'-',kind:'dc',label:'−'}},top:[x+32,y+27,46]}}},
+  outlet:{name:'벽 콘센트 (220V)',short:'콘센트',role:'220V 교류(AC)가 나오는 곳이에요.',life:'모든 가전의 전기가 여기서 시작돼요.',warn:'12V 기기를 직접 연결하면 안 돼요.',
+    draw(p){const x=p.wx,y=p.wy;let s=shadow(x,y,14,62)+box(x,y,0,14,62,86,['#f7f4ec','#e7e1d2','#d8d0bd']);
+      s+=`<g transform="${fR(x+14,y+62,86)}"><rect x="9" y="14" width="44" height="54" rx="8" fill="#fff" stroke="#2b2620" stroke-width="2"/><circle cx="31" cy="41" r="15" fill="#efe9dc" stroke="#2b2620" stroke-width="2"/><circle cx="25" cy="41" r="3" fill="#2b2620"/><circle cx="37" cy="41" r="3" fill="#2b2620"/><text x="31" y="80" font-size="9" font-weight="800" text-anchor="middle" fill="#c9412f">AC 220V ~</text></g>`;
+      return {svg:s,terms:{s:{x:x+14,y:y+31,z:44,pol:'ac',kind:'ac',label:'~'}},top:[x+7,y+31,86]}}},
+  adapter:{name:'아답터 (AC→DC)',short:'아답터',role:'220V 교류를 정해진 직류로 바꿔요. 라벨(명판)의 OUTPUT이 내보내는 전압과 최대 전류예요.',life:'휴대폰 충전기 5V 2A, 공유기 12V 1A, 노트북 19V 3.4A.',warn:'기기 전압과 맞지 않으면 고장, 최대 전류를 넘으면 과열·꺼짐.',
+    draw(p){const x=p.wx,y=p.wy,v=p.st.v||12,a=p.st.a||2;const col=v===12?['#4a4d53','#33363b','#2a2c30']:v===24?['#6b3a3a','#552a2a','#472222']:['#3f5a6e','#2f4656','#263a48'];
+      let s=shadow(x,y,52,38)+box(x,y,0,52,38,26,col);
+      s+=`<g transform="${fT(x,y,26)}"><text x="6" y="24" font-size="11" font-weight="900" fill="#ffd34d">${v}V⎓${a}A</text></g>`;
+      const pl=P(x-26,y+8,6);s+=`<path d="M${P(x,y+19,10).join(' ')} Q${P(x-12,y+20,4).join(' ')} ${pl.join(' ')}" fill="none" stroke="#2b2620" stroke-width="5"/>`;
+      s+=box(x-38,y+2,0,14,14,12,['#efe9dc','#d8d0bd','#c8bfa9']);
+      if(p.st.over)s+=`<g class="spark">${(()=>{const c=P(x+26,y+19,40);return `<text x="${c[0]}" y="${c[1]}" font-size="22" text-anchor="middle">♨</text>`})()}</g>`;
+      return {svg:s,terms:{plug:{x:x-31,y:y+9,z:14,pol:'ac',kind:'ac',label:'플러그'},p:{x:x+52,y:y+28,z:13,pol:'+',kind:'dc',label:'+'},n:{x:x+52,y:y+10,z:13,pol:'-',kind:'dc',label:'−'}},top:[x+26,y+19,26]}}},
+  switch:{name:'스위치',short:'스위치',role:'회로의 길을 열고 닫는 문이에요.',life:'전등 스위치, 멀티탭 스위치.',warn:'스위치는 전원(+) 쪽에 다는 것이 원칙이에요.',
+    draw(p){const x=p.wx,y=p.wy,on=!!p.st.on;let s=shadow(x,y,76,34)+box(x,y,0,76,34,9,WOOD);
+      s+=box(x+6,y+11,9,12,13,9,BRASS)+box(x+56,y+11,9,12,13,13,BRASS);
+      const piv=P(x+62,y+17,22),end=on?P(x+12,y+17,21):P(x+26,y+17,64);
+      s+=`<line x1="${piv[0]}" y1="${piv[1]}" x2="${end[0]}" y2="${end[1]}" stroke="#2b2620" stroke-width="10" stroke-linecap="round"/><line x1="${piv[0]}" y1="${piv[1]}" x2="${end[0]}" y2="${end[1]}" stroke="#e9ecef" stroke-width="5.5" stroke-linecap="round"/>`;
+      const h1=P(on?x+4:x+18,y+17,on?24:72);s+=`<line x1="${end[0]}" y1="${end[1]}" x2="${h1[0]}" y2="${h1[1]}" stroke="#2b2620" stroke-width="12" stroke-linecap="round"/><line x1="${end[0]}" y1="${end[1]}" x2="${h1[0]}" y2="${h1[1]}" stroke="#f4f1ea" stroke-width="7" stroke-linecap="round"/>`;
+      const lb=P(x+38,y+34,4);s+=`<text x="${lb[0]}" y="${lb[1]+3}" font-size="10" font-weight="900" text-anchor="middle" fill="${on?'#1d5a38':'#7a1f15'}">${on?'ON':'OFF'}</text>`;
+      return {svg:s,terms:{a:{x:x+10,y:y+34,z:6,pol:'',kind:'dc',label:''},b:{x:x+66,y:y+34,z:6,pol:'',kind:'dc',label:''}},top:[x+38,y+17,on?30:70],hit:[x,y,76,34]}}},
+  lamp:{name:'12V 전구 (6W)',short:'전구',role:'전기 에너지를 빛과 열로 바꾸는 부하예요. 저항이 약 24Ω이에요.',life:'자동차 실내등, 손전등.',warn:'켜진 전구는 뜨거워요.',
+    draw(p){const x=p.wx,y=p.wy,lit=p.st.lit;let s=shadow(x,y,40,40)+box(x,y,0,40,40,8,WOOD);
+      s+=cyl(x+20,y+20,8,9,16,'#b9bcc2','#d7d9dd');
+      const [bx,by]=P(x+20,y+20,44);
+      const g={full:[78,1],dim:[52,.6],faint:[34,.35]}[lit];
+      if(g){s+=`<circle cx="${bx}" cy="${by}" r="${g[0]}" fill="url(#glow)" opacity="${g[1]}"/>`;
+        if(lit==='full')s+=[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${bx+Math.cos(r)*26}" y1="${by+Math.sin(r)*26}" x2="${bx+Math.cos(r)*36}" y2="${by+Math.sin(r)*36}" stroke="#f2b632" stroke-width="3" stroke-linecap="round"/>`}).join('')}
+      s+=`<circle cx="${bx}" cy="${by}" r="18" fill="${lit==='full'?'#fff3a3':lit==='dim'?'#fff6c8':lit==='faint'?'#fff9e3':'#fdfcf8'}" ${ST}/><path d="M${bx-10} ${by-7}a5 5 0 0 1 5 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      s+=`<path d="M${bx-6} ${by+12}L${bx-5} ${by}l3 -5 3 5 3 -5 2 5L${bx+6} ${by+12}" fill="none" stroke="${lit?'#ff8a1f':'#6a6152'}" stroke-width="${lit?2.8:2}"/>`;
+      return {svg:s,terms:{a:{x:x+8,y:y+40,z:4,pol:'',kind:'dc',label:''},b:{x:x+32,y:y+40,z:4,pol:'',kind:'dc',label:''}},top:[x+20,y+20,66],hit:[x,y,40,40]}}},
+  vres:{name:'가변저항 (밝기 조절기)',short:'가변저항',role:'손잡이를 돌려 저항(Ω)의 크기를 바꾸는 부품이에요. 저항이 크면 전류가 줄어요.',life:'오디오 볼륨, 조명 밝기 조절기, 선풍기 속도 조절.',warn:'저항이 전기를 막으면서 열이 나요. 정격 전력을 넘지 않게 써요.',
+    draw(p){const x=p.wx,y=p.wy,r=p.st.r||0;let s=shadow(x,y,46,46)+box(x,y,0,46,46,14,['#3c5a78','#2d4760','#253c52']);
+      s+=cyl(x+23,y+23,14,14,10,'#e8e2d4','#f7f3ea');
+      const [cx,cy]=P(x+23,y+23,24),ang=[-150,-60,30,120][[0,24,48,96].indexOf(r)<0?0:[0,24,48,96].indexOf(r)]*Math.PI/180;
+      s+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ang)*14}" y2="${cy+Math.sin(ang)*8}" stroke="#c9412f" stroke-width="4" stroke-linecap="round"/>`;
+      const lb=P(x+23,y+46,6);s+=`<rect x="${lb[0]-26}" y="${lb[1]-2}" width="52" height="17" rx="5" fill="#fffdf6" stroke="#2b2620" stroke-width="1.6"/><text x="${lb[0]}" y="${lb[1]+11}" font-size="11" font-weight="900" text-anchor="middle">${r}Ω</text>`;
+      return {svg:s,terms:{a:{x:x+4,y:y+30,z:6,pol:'',kind:'dc',label:''},b:{x:x+30,y:y+4,z:6,pol:'',kind:'dc',label:''}},top:[x+23,y+23,36],hit:[x,y,46,46]}}},
+  resistor:{name:'저항',short:'저항',role:'전류가 너무 많이 흐르지 않게 막아 주는 부품이에요. 색 띠로 저항값을 표시해요.',life:'거의 모든 전자 기판, LED 조명 회로.',warn:'값을 잘못 고르면 LED가 타거나(너무 작음) 안 켜져요(너무 큼).',
+    draw(p){const x=p.wx,y=p.wy,r=p.st.r||470;let s=shadow(x,y,56,18)+box(x,y,0,56,18,6,BOARD);
+      const a=P(x+6,y+9,12),b=P(x+50,y+9,12),m1=P(x+16,y+9,12),m2=P(x+40,y+9,12);
+      s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#8d9096" stroke-width="3"/>`;
+      s+=`<line x1="${m1[0]}" y1="${m1[1]}" x2="${m2[0]}" y2="${m2[1]}" stroke="#2b2620" stroke-width="16" stroke-linecap="round"/><line x1="${m1[0]}" y1="${m1[1]}" x2="${m2[0]}" y2="${m2[1]}" stroke="#e8cf9e" stroke-width="12" stroke-linecap="round"/>`;
+      (RCODE[r]||[4,7,1]).concat(['g']).forEach((c,i)=>{const t=P(x+20+i*5,y+9,12);s+=`<line x1="${t[0]}" y1="${t[1]-6}" x2="${t[0]}" y2="${t[1]+6}" stroke="${c==='g'?'#c9a227':BAND[c]}" stroke-width="2.6"/>`});
+      const lb=P(x+28,y+18,2);s+=`<text x="${lb[0]}" y="${lb[1]+14}" font-size="11" font-weight="900" text-anchor="middle">${ohmTxt(r)}</text>`;
+      return {svg:s,terms:{a:{x:x+4,y:y+16,z:4,pol:'',kind:'dc',label:''},b:{x:x+52,y:y+16,z:4,pol:'',kind:'dc',label:''}},top:[x+28,y+9,24],hit:[x,y,56,18]}}},
+  led:{name:'빨간 LED (2V 20mA)',short:'LED',role:'전류가 한 방향으로만 흐르는 빛 내는 부품이에요. 긴 다리가 +(애노드)예요. 약 2V, 20mA에서 알맞게 켜져요.',life:'신호등, 전광판, 리모컨, 스마트팜 성장등.',warn:'저항 없이 12V에 바로 연결하면 순식간에 타요.',
+    draw(p){const x=p.wx,y=p.wy,on=p.st.lit,burnt=p.st.burnt;let s=shadow(x,y,34,34)+box(x,y,0,34,34,8,BOARD);
+      const l1=P(x+11,y+17,8),l2=P(x+23,y+17,8);
+      s+=`<line x1="${l1[0]}" y1="${l1[1]}" x2="${l1[0]}" y2="${l1[1]-14}" stroke="#8d9096" stroke-width="2.6"/><line x1="${l2[0]}" y1="${l2[1]}" x2="${l2[0]}" y2="${l2[1]-10}" stroke="#8d9096" stroke-width="2.6"/>`;
+      const [cx,cy]=P(x+17,y+17,34);
+      if(on&&!burnt)s+=`<circle cx="${cx}" cy="${cy}" r="${on==='full'?58:36}" fill="url(#rglow)" opacity="${on==='full'?1:.6}"/>`;
+      const f=burnt?'#3a332b':on?'#ff4a3a':'#d9473a';
+      s+=`<path d="M${cx-11} ${cy+12}V${cy-2}a11 11 0 0 1 22 0V${cy+12}Z" fill="${f}" ${ST} opacity="${burnt?1:.92}"/><rect x="${cx-13}" y="${cy+10}" width="26" height="5" rx="2" fill="${f}" ${ST}/><path d="M${cx-6} ${cy-5}a5 5 0 0 1 4 -4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>`;
+      if(burnt)s+=`<g opacity=".7"><circle cx="${cx+4}" cy="${cy-24}" r="7" fill="#9a948a"/><circle cx="${cx-6}" cy="${cy-34}" r="9" fill="#b8b3aa"/></g>`;
+      return {svg:s,terms:{a:{x:x+8,y:y+34,z:4,pol:'+',kind:'dc',label:'+'},k:{x:x+28,y:y+34,z:4,pol:'-',kind:'dc',label:'−'}},top:[x+17,y+17,48],hit:[x,y,34,34]}}},
+  pump:{name:'12V 물펌프 (6W)',short:'물펌프',role:'모터가 돌아 물을 밀어 올리는 부하예요. 명판: 12V 0.5A (6W).',life:'어항 펌프, 자동 물주기.',warn:'정격 전압보다 높은 전압을 주면 모터가 타요.',
+    draw(p){const x=p.wx,y=p.wy,run=!!p.st.lit;let s=shadow(x,y,46,36)+box(x,y,0,46,36,30,['#a9d1ef','#6fa6d0','#5b92bd']);
+      s+=cyl(x+23,y+18,30,10,10,'#3f6f96','#7fb3d9');
+      s+=`<g transform="${fL(x,y+36,30)}"><text x="23" y="19" font-size="8.5" font-weight="900" text-anchor="middle" fill="#123">12V 6W</text></g>`;
+      const nz=P(x+46,y+12,22);s+=`<path d="M${nz[0]} ${nz[1]}l14 -6" stroke="#2b2620" stroke-width="9" stroke-linecap="round"/><path d="M${nz[0]} ${nz[1]}l14 -6" stroke="#cfe3f2" stroke-width="5" stroke-linecap="round"/>`;
+      if(run)s+=`<g class="water">${[0,.25,.5].map(d=>`<circle cx="${nz[0]+16}" cy="${nz[1]-7}" r="3.5" fill="#4aa3e0" style="animation-delay:${d}s"/>`).join('')}</g>`;
+      return {svg:s,terms:{p:{x:x+12,y:y+36,z:8,pol:'+',kind:'dc',label:'+'},n:{x:x+34,y:y+36,z:8,pol:'-',kind:'dc',label:'−'}},top:[x+23,y+18,52],hit:[x,y,46,36]}}},
+  growled:{name:'LED 성장등 (12V 12W)',short:'성장등',role:'식물이 잘 쓰는 빨강·파랑 빛을 내는 LED 막대예요. 명판: 12V 1A (12W).',life:'실내 재배기, 수족관 조명, 스마트팜.',warn:'오래 보면 눈이 부셔요. 정격 전압을 지켜요.',
+    draw(p){const x=p.wx,y=p.wy,on=!!p.st.lit;let s=shadow(x,y,96,18);
+      s+=box(x+4,y+4,0,8,10,30,['#d7d9dd','#b9bcc2','#a9acb2'])+box(x+84,y+4,0,8,10,30,['#d7d9dd','#b9bcc2','#a9acb2']);
+      if(on){const c=P(x+48,y+9,0);s+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="92" ry="44" fill="url(#pglow)"/>`}
+      s+=box(x,y,30,96,18,8,['#f4f2ee','#dcd8d0','#cfcac0']);
+      const a=P(x+6,y+18,31),b=P(x+92,y+18,31);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${on?'#e86bff':'#9b7aa8'}" stroke-width="4" stroke-linecap="round"/>`;
+      s+=`<g transform="${fL(x,y+18,38)}"><text x="48" y="6.5" font-size="6.5" font-weight="900" text-anchor="middle" fill="#555">12V 12W</text></g>`;
+      return {svg:s,terms:{p:{x:x+20,y:y+18,z:6,pol:'+',kind:'dc',label:'+'},n:{x:x+76,y:y+18,z:6,pol:'-',kind:'dc',label:'−'}},top:[x+48,y+9,38],hit:[x,y,96,18]}}}
+};
+/* 고르기 목록(같은 부품도 값이 다르면 다른 카드) */
+const PALX={
+  power12:{type:'power12'},outlet:{type:'outlet'},switch:{type:'switch',st:{on:false}},lamp:{type:'lamp'},vres:{type:'vres',st:{r:0}},
+  led:{type:'led'},pump:{type:'pump'},growled:{type:'growled'},
+  r47:{type:'resistor',st:{r:47},name:'저항 47Ω',sub:'노랑·보라·검정'},r470:{type:'resistor',st:{r:470},name:'저항 470Ω',sub:'노랑·보라·갈색'},r4k7:{type:'resistor',st:{r:4700},name:'저항 4.7kΩ',sub:'노랑·보라·빨강'},
+  ad5:{type:'adapter',st:{v:5,a:2},name:'아답터 5V 2A',sub:'최대 10W'},ad12a:{type:'adapter',st:{v:12,a:1},name:'아답터 12V 1A',sub:'최대 12W'},ad12b:{type:'adapter',st:{v:12,a:2},name:'아답터 12V 2A',sub:'최대 24W'},ad24:{type:'adapter',st:{v:24,a:2},name:'아답터 24V 2A',sub:'최대 48W'}
+};
+const palName=k=>PALX[k].name||PARTS[PALX[k].type].short;
+const palSub=k=>PALX[k].sub||PARTS[PALX[k].type].name;
+
+/* =================== 회로 계산(마디 해석) =================== */
+const R_ON={lamp:24,pump:24,growled:12};
+function solve(parts,wires,over){
+  const st=(p,k)=>over&&over[p.id]&&k in over[p.id]?over[p.id][k]:p.st[k];
+  const par={};const f=a=>{while(par[a]!==a)a=par[a];return a};
+  const node=a=>{if(par[a]===undefined)par[a]=a};
+  const uni=(a,b)=>{node(a);node(b);const ra=f(a),rb=f(b);if(ra!==rb)par[ra]=rb};
+  parts.forEach(p=>Object.keys(p.terms).forEach(t=>node(p.id+'.'+t)));
+  wires.forEach(w=>uni(w.a,w.b));
+  parts.forEach(p=>{if(p.type==='switch'&&st(p,'on'))uni(p.id+'.a',p.id+'.b')});
+  const res={short:false,src:null,plugged:false,V:{},I:{},lit:{},Isrc:0,Vsrc:0,over:false};
+  const ad=parts.find(p=>p.type==='adapter'),ou=parts.find(p=>p.type==='outlet');
+  if(ad&&ou)res.plugged=wires.some(w=>(w.a===ad.id+'.plug'&&w.b===ou.id+'.s')||(w.b===ad.id+'.plug'&&w.a===ou.id+'.s'));
+  const src=parts.find(p=>p.type==='power12')||(ad&&res.plugged?ad:null);
+  if(!src)return res;
+  res.src=src.id;
+  const Vs=src.type==='adapter'?(src.st.v||12):12;
+  const NP=f(src.id+'.p'),NN=f(src.id+'.n');
+  if(NP===NN){res.short=true;return res}
+  const els=[];
+  parts.forEach(p=>{
+    if(p.type==='lamp'||p.type==='pump'||p.type==='growled'){const [a,b]=p.type==='lamp'?['a','b']:['p','n'];els.push({p:p,a:f(p.id+'.'+a),b:f(p.id+'.'+b),R:R_ON[p.type]})}
+    if(p.type==='resistor'||p.type==='vres')els.push({p:p,a:f(p.id+'.a'),b:f(p.id+'.b'),R:Math.max(0.3,st(p,'r')||0)});
+    if(p.type==='led'&&!st(p,'burnt'))els.push({p:p,a:f(p.id+'.a'),b:f(p.id+'.k'),led:true,on:false});
+  });
+  const nets=[...new Set(Object.keys(par).map(f))].filter(n=>n!==NN);
+  const idx={};nets.forEach((n,i)=>idx[n]=i);
+  const N=nets.length,Rint=0.05;
+  let V=null;
+  for(let it=0;it<8;it++){
+    const G=Array.from({length:N},()=>new Array(N).fill(0)),B=new Array(N).fill(0);
+    const addG=(a,b,g)=>{const ia=a===NN?-1:idx[a],ib=b===NN?-1:idx[b];if(ia>=0)G[ia][ia]+=g;if(ib>=0)G[ib][ib]+=g;if(ia>=0&&ib>=0){G[ia][ib]-=g;G[ib][ia]-=g}};
+    const addI=(a,i)=>{if(a!==NN)B[idx[a]]+=i};
+    for(let i=0;i<N;i++)G[i][i]+=1e-9;
+    addG(NP,NN,1/Rint);addI(NP,Vs/Rint);
+    els.forEach(e=>{if(e.a===e.b)return;if(e.led){if(e.on){const g=1/10;addG(e.a,e.b,g);addI(e.a,g*2);addI(e.b,-g*2)}}else addG(e.a,e.b,1/e.R)});
+    V=gauss(G,B);
+    const v=n=>n===NN?0:V[idx[n]];
+    let changed=false;
+    els.forEach(e=>{if(!e.led)return;const vd=v(e.a)-v(e.b);const want=e.on?(vd-2)/10>0:vd>2.0;if(want!==e.on){e.on=want;changed=true}});
+    if(!changed)break;
+  }
+  const v=n=>n===NN?0:V[idx[n]];
+  res.Vsrc=v(NP)-v(NN);res.Isrc=(Vs-res.Vsrc)/Rint;
+  els.forEach(e=>{const vd=v(e.a)-v(e.b);let i=e.led?(e.on?Math.max(0,(vd-2)/10):0):vd/e.R;res.V[e.p.id]=vd;res.I[e.p.id]=i});
+  if(res.Isrc>6)res.short=true;
+  if(src.type==='adapter'&&res.Isrc>(src.st.a||2)+0.05)res.over=true;
+  els.forEach(e=>{const p=e.p,vd=Math.abs(res.V[p.id]),i=Math.abs(res.I[p.id]);
+    if(p.type==='lamp'){const P=vd*vd/24;res.lit[p.id]=P>=4.5?'full':P>=1?'dim':P>=0.15?'faint':false}
+    if(p.type==='pump')res.lit[p.id]=vd>=9;
+    if(p.type==='growled')res.lit[p.id]=vd>=10;
+    if(p.type==='led')res.lit[p.id]=i>0.045?'burn':i>=0.012?'full':i>=0.002?'dim':false;
+  });
+  if(res.over){Object.keys(res.lit).forEach(k=>res.lit[k]=false)}
+  return res;
+}
+function gauss(A,b){
+  const n=b.length;const M=A.map((r,i)=>r.concat([b[i]]));
+  for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];
+    const d=M[c][c]||1e-12;for(let r=0;r<n;r++){if(r===c)continue;const k=M[r][c]/d;if(!k)continue;for(let j=c;j<=n;j++)M[r][j]-=k*M[c][j]}}
+  return M.map((r,i)=>r[n]/(r[i]||1e-12));
+}
+const fmtI=i=>Math.abs(i)<1?(Math.abs(i)*1000).toFixed(0)+'mA':Math.abs(i).toFixed(2)+'A';
+
+/* =================== 수업 정의 =================== */
+const LESSONS=[
+  {step:'intro',no:1,name:'밝기 조절기',title:'전압·전류·저항 · 옴의 법칙',
+   story:'성장등의 밝기를 조절하고 싶어요. <b>가변저항</b>을 넣어 손잡이를 돌리면 무엇이 달라질까요? 전원 → 스위치 → 가변저항 → 전구로 회로를 만들고, 저항을 바꿔 가며 <b>전류와 밝기</b>를 관찰하세요.',
+   need:{power12:1,switch:1,vres:1,lamp:1},pal:['power12','switch','vres','lamp','outlet','led'],
+   place:{power12:[[20,300]],switch:[[170,160]],vres:[[330,130]],lamp:[[360,290]]},
+   labels:{power12:'전원',switch:'스위치',vres:'가변저항',lamp:'전구'},
+   steps:['부품 고르기','선 잇고 불 켜기','저항 바꿔 관찰하기','문제 풀기'],
+   wrongPick:{outlet:'12V 회로에는 220V 콘센트가 필요 없어요.',led:'오늘은 전구 밝기를 조절해요. LED는 다음 수업에서!'}},
+  {step:'game1',no:2,name:'LED 지키기',title:'옴의 법칙으로 저항 고르기',
+   story:'빨간 LED는 <b>약 2V, 20mA</b>면 알맞게 켜져요. 그런데 전원은 12V! 알맞은 <b>저항</b>을 골라 LED를 지켜 주세요. [계산] 탭에서 먼저 계산해 보면 쉬워요.',
+   need:{power12:1,switch:1,r470:1,led:1},pal:['power12','switch','led','r47','r470','r4k7'],
+   place:{power12:[[20,300]],switch:[[170,160]],r470:[[330,140]],led:[[350,300]]},
+   labels:{power12:'전원',switch:'스위치',r470:'저항',led:'LED'},
+   steps:['계산하고 고르기','선 잇기','LED 알맞게 켜기','문제 풀기'],
+   wrongPick:{r47:'47Ω이면 (12−2)÷47 ≈ 213mA! LED가 타 버려요. [계산] 탭을 보세요.',r4k7:'4.7kΩ이면 (12−2)÷4700 ≈ 2mA. 너무 약해서 거의 안 보여요.'}},
+  {step:'game2',no:3,name:'직렬과 병렬 재기',title:'전압과 전류 나누어 쓰기',
+   story:'전구 두 개를 <b>직렬</b>로도, <b>병렬</b>로도 연결해 보고, 각 전구에 걸리는 <b>전압</b>과 흐르는 <b>전류</b>를 재어 비교해요. 숫자는 부품 위에 바로 나타나요.',
+   need:{power12:1,switch:1,lamp:2},pal:['power12','switch','lamp','vres','led','outlet'],
+   place:{power12:[[20,300]],switch:[[170,150]],lamp:[[350,140],[300,320]]},
+   labels:{power12:'전원',switch:'스위치',lamp:'전구'},
+   steps:['부품 고르기','직렬로 켜고 재기','병렬로 켜고 재기','문제 풀기'],
+   wrongPick:{vres:'오늘은 가변저항 없이 연결 방법만 비교해요.',led:'LED는 저항이 꼭 필요해요. 이번엔 전구만!',outlet:'12V 회로예요.'}},
+  {step:'game3',no:4,name:'명판 읽고 아답터 고르기',title:'전력(W)과 용량',
+   story:'스마트팜 모형에 <b>펌프(12V 6W)</b>와 <b>성장등(12V 12W)</b>을 함께 켜야 해요. 아답터 4개 중 <b>전압이 맞고 용량이 충분한 것</b>을 골라 연결하세요.',
+   need:{outlet:1,ad12b:1,switch:1,pump:1,growled:1},pal:['outlet','ad5','ad12a','ad12b','ad24','switch','pump','growled'],
+   place:{outlet:[[10,90]],ad12b:[[110,240]],switch:[[230,130]],pump:[[420,110]],growled:[[320,250]]},
+   labels:{outlet:'콘센트',ad12b:'아답터',switch:'스위치',pump:'펌프',growled:'성장등'},
+   steps:['명판 보고 고르기','플러그 꽂고 병렬로 잇기','펌프·성장등 켜기','명판 읽기 문제'],
+   wrongPick:{ad5:'5V는 12V 기기에 전압이 너무 낮아요. 펌프가 돌지 않아요.',ad12a:'12V 1A는 최대 12W. 펌프 6W + 성장등 12W = 18W라 과부하예요!',ad24:'24V는 12V 기기에 너무 높아요(과전압). 기기가 타요!'}},
+  {step:'sheet',no:5,name:'학습지',title:'7문항 확인 학습',steps:['1~7번 풀기']}
+];
+const LQ={
+  intro:[
+    {t:'ohm',q:'가변저항의 저항을 크게 하면 전구는?',o:['전류가 줄어 어두워진다','전류가 늘어 밝아진다','전압이 커져 밝아진다','변화가 없다'],x:'I = V ÷ R. 전압이 같을 때 저항이 커지면 전류가 줄어요.'},
+    {t:'ohm',q:'12V 전원에 24Ω 전구만 연결했을 때 전류는? (I = V ÷ R)',o:['0.5 A','2 A','288 A','12 A'],x:'12 V ÷ 24 Ω = 0.5 A 예요.'},
+    {t:'ohm',q:'물에 비유하면 전압은 무엇과 비슷할까요?',o:['물을 미는 압력(높이 차이)','흐르는 물의 양','좁은 파이프','물탱크의 색'],x:'전압은 미는 힘, 전류는 흐르는 양, 저항은 흐름을 막는 정도예요.'}],
+  game1:[
+    {t:'ohm',q:'LED에 저항을 다는 가장 큰 이유는?',o:['전류를 알맞게 줄여 LED가 타지 않게 하려고','LED를 더 밝게 하려고','전압을 높이려고','색을 바꾸려고'],x:'LED는 전류가 조금만 넘쳐도 타요. 저항이 전류를 제한해요.'},
+    {t:'safety',q:'LED를 반대로(긴 다리를 −쪽) 연결하면?',o:['전류가 흐르지 않아 켜지지 않는다','더 밝아진다','바로 폭발한다','색이 바뀐다'],x:'LED는 한 방향으로만 전류가 흘러요. 긴 다리(+)를 전원 + 쪽으로!'},
+    {t:'ohm',q:'5V로 LED(2V, 20mA)를 켜려면 필요한 저항은? R = (5 − 2) ÷ 0.02',o:['150 Ω','250 Ω','100 Ω','15 Ω'],x:'3 V ÷ 0.02 A = 150 Ω 예요.'}],
+  game2:[
+    {t:'series',q:'12V에 같은 전구 두 개를 직렬로 연결하면 전구 하나에 걸리는 전압은?',o:['약 6 V','12 V','24 V','0 V'],x:'직렬은 전압을 나눠 써요. 같은 전구면 반씩 6V.'},
+    {t:'series',q:'병렬 연결의 특징으로 알맞은 것은?',o:['각 부하에 같은 전압이 걸리고 전체 전류는 더해진다','전류가 모든 부하에서 줄어든다','하나가 꺼지면 모두 꺼진다','전압이 나뉜다'],x:'병렬은 각자 12V를 받고, 전원 전류는 부하 전류의 합이에요.'},
+    {t:'series',q:'스마트팜에서 펌프와 성장등을 따로 켜고 끄려면 어떻게 연결할까요?',o:['병렬로 연결하고 각각 스위치(릴레이)를 단다','직렬로 연결한다','펌프와 성장등을 합선시킨다','하나의 선으로만 잇는다'],x:'병렬로 이어야 각 부하가 12V를 받고 따로 제어할 수 있어요. 4회차 릴레이로 이어져요.'}],
+  game3:[
+    {t:'power',q:'명판 "12V 0.5A" 펌프의 전력은?',o:['6 W','24 W','12.5 W','0.5 W'],x:'P = V × I = 12 × 0.5 = 6 W.'},
+    {t:'power',q:'명판의 "INPUT AC 100-240V 50/60Hz"가 뜻하는 것은?',o:['콘센트 쪽에 넣을 수 있는 교류 전압 범위','기기로 나가는 전압','최대 전류','무게'],x:'INPUT은 들어가는 전기(교류), OUTPUT은 나오는 전기(직류)예요.'},
+    {t:'safety',q:'아답터가 감당할 수 있는 전력보다 큰 기기를 연결하면?',o:['과부하로 뜨거워지거나 보호 기능이 꺼버린다','더 오래 쓴다','전기요금이 줄어든다','아무 문제 없다'],x:'용량은 넉넉하게! 쓰는 전력의 합보다 큰 아답터를 골라요.'}]
+};
+const QS=[
+  {t:'ohm',q:'옴의 법칙을 바르게 나타낸 것은?',o:['V = I × R','V = I + R','I = V × R','R = V + I'],x:'전압 = 전류 × 저항. I = V ÷ R, R = V ÷ I 로도 써요.'},
+  {t:'ohm',q:'12V에서 0.5A가 흐르는 부하의 저항은?',o:['24 Ω','6 Ω','12.5 Ω','0.04 Ω'],x:'R = V ÷ I = 12 ÷ 0.5 = 24 Ω.'},
+  {t:'series',q:'직렬로 이은 전구 중 하나가 끊어지면?',o:['모두 꺼진다','나머지는 더 밝아진다','끊어진 것만 꺼진다','변화 없다'],x:'직렬은 길이 하나라서 한 곳이 끊기면 전체가 멈춰요.'},
+  {t:'series',q:'집 안 콘센트들이 연결된 방식은?',o:['병렬','직렬','합선','개방'],x:'모든 콘센트에 같은 220V가 걸리도록 병렬로 연결돼 있어요.'},
+  {t:'power',q:'12V 1A 아답터로 쓸 수 있는 최대 전력은?',o:['12 W','1 W','13 W','24 W'],x:'P = 12 × 1 = 12 W.'},
+  {t:'power',q:'펌프 6W와 성장등 12W를 함께 쓰려면 아답터(12V)는 최소 몇 A?',o:['1.5 A 이상','0.5 A','1 A','0.1 A'],x:'18 W ÷ 12 V = 1.5 A. 여유 있게 2A 이상을 골라요.'},
+  {t:'safety',q:'멀티탭 하나에 전기난로 여러 개를 꽂으면 위험한 이유는?',o:['전류의 합이 커져 멀티탭과 전선이 과열되기 때문','전압이 높아지기 때문','교류가 직류로 바뀌기 때문','전기가 모자라기 때문'],x:'병렬로 꽂을수록 전류가 더해져요. 멀티탭에도 최대 용량(W)이 있어요.'}
+];
+
+/* =================== 로그인 =================== */
+function gridDefs(){return `<defs><pattern id="isogrid" width="34.64" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 17.32 0 34.64 10 17.32 20Z" fill="none" stroke="#e4d9c1" stroke-width="1"/></pattern><radialGradient id="glow"><stop offset="0" stop-color="#fff6b0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe066" stop-opacity=".55"/><stop offset="1" stop-color="#ffd34d" stop-opacity="0"/></radialGradient><radialGradient id="rglow"><stop offset="0" stop-color="#ff8a7a" stop-opacity=".95"/><stop offset=".4" stop-color="#ff4a3a" stop-opacity=".45"/><stop offset="1" stop-color="#ff4a3a" stop-opacity="0"/></radialGradient><radialGradient id="pglow"><stop offset="0" stop-color="#f6a0ff" stop-opacity=".75"/><stop offset=".5" stop-color="#d36bff" stop-opacity=".3"/><stop offset="1" stop-color="#d36bff" stop-opacity="0"/></radialGradient></defs>`}
+function loginAs(u){
+  user=u;LS.set('dhh_user',u);LS.set('dhh_last_gc',{g:u.grade,c:u.cls});
+  prog=LS.get(pkey(),null)||{steps:{}};setHeader();
+}
+function viewLogin(){
+  navOn('');setLessonChip(null);
+  const last=LS.get('dhh_last_gc',{g:1,c:1}),saved=LS.get('dhh_user',null);
+  OX=250;OY=30;
+  const art=[{t:'power12',x:10,y:130,st:{}},{t:'vres',x:150,y:50,st:{r:24}},{t:'lamp',x:250,y:140,st:{lit:'dim'}}].map((d,i)=>PARTS[d.t].draw({id:'z'+i,type:d.t,wx:d.x,wy:d.y,st:d.st}).svg).join('');
+  app.innerHTML=`<div class="page">
+  <section class="box" style="display:grid;grid-template-columns:1fr minmax(0,420px);gap:16px;align-items:center">
+    <div><span class="chip">${SES_TITLE} · 100분</span><h2 style="font-size:26px;margin-top:8px">전압·전류·저항, 숫자로 보는 전기</h2>
+    <p class="mute">저항을 돌려 밝기를 바꾸고, LED를 지킬 저항을 계산하고, 직렬·병렬을 재어 보고, 명판을 읽어 스마트팜 아답터를 직접 골라요.</p>
+    <p class="small"><a href="electric-basic.html">← 1회차로 가기</a></p></div>
+    <svg viewBox="0 0 500 300" style="width:100%">${gridDefs()}<rect width="500" height="300" fill="url(#isogrid)"/>${art}</svg>
+  </section>
+  ${saved?`<section class="box"><h2>이어서 하기</h2><p>${esc(saved.label)} <b>${esc(saved.name)}</b> 으로 계속할까요?</p><div class="row"><button class="btn gr" id="cont">${esc(saved.name)}(으)로 계속 ▶</button></div></section>`:''}
+  <section class="box"><h2>${saved?'다른 학생이면 새로 선택하세요':'학년·반·번호와 이름을 선택하세요'}</h2>
+    <form id="f" autocomplete="off">
+      <div class="grid3">
+        <div><label for="gr">학년</label><select id="gr">${[1,2,3].map(n=>`<option value="${n}"${n===last.g?' selected':''}>${n}학년</option>`).join('')}</select></div>
+        <div><label for="cl">반</label><select id="cl">${Array.from({length:20},(_,i)=>i+1).map(n=>`<option value="${n}"${n===last.c?' selected':''}>${n}반</option>`).join('')}</select></div>
+        <div><label for="nu">번호</label><select id="nu"><option value="">선택</option>${Array.from({length:45},(_,i)=>i+1).map(n=>`<option value="${n}">${n}번</option>`).join('')}</select></div>
+      </div>
+      <label for="nm">이름</label><input id="nm" type="text" maxlength="10" placeholder="예: 홍길동">
+      <div class="err" id="err"></div>
+      <button class="btn" type="submit">시작하기 ▶</button>
+    </form>
+    <p class="small mute">내 기록은 선생님의 시트에 저장되어 수행평가와 생활기록부에 반영됩니다.</p></section></div>`;
+  const go=async()=>{app.innerHTML='<div class="page"><div class="box">기록을 불러오는 중…</div></div>';await pullServer();save();report('login',{passed:true});viewHome()};
+  const ct=document.getElementById('cont');if(ct)ct.onclick=()=>{loginAs(saved);go()};
+  document.getElementById('f').onsubmit=e=>{
+    e.preventDefault();
+    const g=+document.getElementById('gr').value,c=+document.getElementById('cl').value,n=+document.getElementById('nu').value,nm=document.getElementById('nm').value.trim(),err=document.getElementById('err');
+    if(!n){err.textContent='번호를 선택하세요.';return}
+    if(!/^[가-힣a-zA-Z]{2,10}$/.test(nm)){err.textContent='이름을 정확히 입력하세요.';return}
+    const label=g+'학년 '+c+'반 '+n+'번';
+    if(!confirm(label+' '+nm+'(이)가 맞나요?\n잘못 선택하면 다른 학생의 기록이 됩니다.'))return;
+    loginAs({grade:g,cls:c,num:n,sid:String(g)+String(c).padStart(2,'0')+String(n).padStart(2,'0'),name:nm,label:label});go();
+  };
+}
+
+/* =================== 홈 =================== */
+function viewHome(){
+  navOn('lessons');setLessonChip(null);setHeader();
+  const cur=STEPS.find(s=>!isDone(s)),all=!cur;
+  const thumb={intro:[['vres',60,80,{r:48}],['lamp',190,60,{lit:'dim'}]],game1:[['resistor',40,100,{r:470}],['led',190,60,{lit:'full'}]],game2:[['lamp',90,40,{lit:'dim'}],['lamp',200,110,{lit:'full'}]],game3:[['adapter',40,110,{v:12,a:2}],['growled',140,40,{lit:1}]],sheet:[['resistor',90,90,{r:4700}]]};
+  const cards=LESSONS.map(L=>{
+    OX=230;OY=20;
+    const art=thumb[L.step].map(([t,x,y,st],i)=>PARTS[t].draw({id:'t'+i,type:t,wx:x,wy:y,st:st||{}}).svg).join('');
+    const d=isDone(L.step),c=L.step===cur;
+    return `<button class="lcard ${d?'done':c?'cur':'lock'}" data-l="${L.step}" ${!d&&!c?'disabled':''}>
+      <svg viewBox="0 0 460 240">${gridDefs()}<rect width="460" height="240" fill="url(#isogrid)"/>${art}</svg>
+      <span class="badge">${d?'완료 ✓':c?'지금':'🔒'}</span><b>${L.no}. ${L.name}</b><span>${L.title}</span></button>`}).join('');
+  const done=STEPS.filter(isDone).length;
+  app.innerHTML=`<div class="page">
+   <section class="box"><span class="chip">${SES_TITLE}</span><h2 style="margin-top:6px">${esc(user.name)}님, 오늘의 수업</h2><p class="mute">한 수업을 마치면 다음 수업이 열려요. 틀려도 다시 도전할 수 있어요.</p>
+   <div class="pbar"><i style="width:220px"><em style="width:${done/STEPS.length*100}%"></em></i><span>${done}/${STEPS.length}</span></div>
+   <div class="row"><a class="btn sub" href="electric-basic.html" style="text-decoration:none">← 1회차</a>${all?'<button class="btn gr" id="res">결과 보기 ★</button>':''}</div></section>
+   <div class="lessons">${cards}</div></div>`;
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const L=LESSONS.find(x=>x.step===b.dataset.l);L.step==='sheet'?viewSheet():viewLab(L)});
+  const r=document.getElementById('res');if(r)r.onclick=viewDone;
+}
+
+/* =================== 부품 도감 =================== */
+function mini(type,st){OX=0;OY=0;const d=PARTS[type].draw({id:'m',type:type,wx:0,wy:0,st:st||{}});return `<svg class="mini" viewBox="-60 -80 140 130"><g>${d.svg}</g></svg>`}
+function fitMinis(root){(root||document).querySelectorAll('svg.mini').forEach(s=>{try{const b=s.firstElementChild.getBBox();s.setAttribute('viewBox',`${b.x-6} ${b.y-6} ${b.width+12} ${b.height+12}`)}catch(e){}})}
+const showSt=k=>k==='lamp'?{lit:'full'}:k==='switch'?{on:1}:k==='led'?{lit:'full'}:k==='growled'?{lit:1}:k==='vres'?{r:24}:{};
+function viewParts(){
+  navOn('parts');setLessonChip(null);
+  app.innerHTML=`<div class="page"><section class="box"><h2>부품 도감</h2><p class="mute">${SES_TITLE}에서 만나는 부품이에요.</p></section>
+  <div class="lessons">${Object.keys(PARTS).map(k=>{const p=PARTS[k];return `<div class="box" style="margin:0"><div class="pcard" style="border:0;padding:0;background:none">${mini(k,showSt(k))}<div><b>${p.name}</b><p>${p.role}</p></div></div><p class="small"><b>생활 속</b> ${p.life}</p><p class="small" style="color:#7a1f15"><b>주의</b> ${p.warn}</p></div>`}).join('')}</div></div>`;
+  fitMinis(app);
+}
+
+/* =================== 실습실 =================== */
+let S=null;
+function viewLab(L){
+  navOn('lessons');
+  S={L:L,parts:[],wires:[],sel:null,step:0,tab:'over',picks:{},t0:Date.now(),pickWrong:0,shorts:0,burns:0,overs:0,rev:0,quiz:{i:0,tp:{}},placed:false,res:null,msg:'',lastAct:null,obs:{},meas:{}};
+  TOPICS.forEach(k=>S.quiz.tp[k]={ok:0,wrong:0});
+  app.innerHTML=`<div class="work"><div class="stage" id="stage"><svg id="cv" viewBox="0 0 900 600"></svg><div class="toast" id="toast"></div><div class="meter" id="meter" hidden></div><div class="hintbar" id="hb"></div></div>
+    <aside class="panel"><div class="tabs" id="tabs">${[['over','개요'],['parts','부품'],['circ','회로'],['calc','계산']].map(([k,n])=>`<button data-tab="${k}">${n}</button>`).join('')}</div><div class="pbody" id="pb"></div></aside></div>`;
+  document.getElementById('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){S.tab=b.dataset.tab;renderPanel()}};
+  document.getElementById('cv').addEventListener('click',onCanvas);
+  renderAll();
+}
+function renderAll(){renderCanvas();renderPanel();setLessonChip(S.L.name,Math.min(S.step,S.L.steps.length),S.L.steps.length)}
+function toast(t,k){const el=document.getElementById('toast');if(!el)return;el.textContent=t;el.className='toast show '+(k||'');clearTimeout(toast.h);toast.h=setTimeout(()=>el.className='toast',3000)}
+function partInst(key,id,wx,wy){const X=PALX[key];const p={id:id,key:key,type:X.type,wx:wx,wy:wy,st:Object.assign({},X.st||{})};OX=450;OY=110;p.terms=PARTS[p.type].draw(p).terms;return p}
+function placeParts(){
+  const L=S.L;
+  for(const k in L.need){for(let i=0;i<L.need[k];i++){const [x,y]=L.place[k][i];S.parts.push(partInst(k,k+i,x,y))}}
+  S.placed=true;S.step=1;S.dropAnim=true;
+}
+function termOf(ref){const [pid,t]=ref.split('.');return S.parts.find(q=>q.id===pid).terms[t]}
+function termScreen(ref){const T=termOf(ref);return P(T.x,T.y,T.z)}
+function qpts(a,b,sag,n){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2+sag];const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*a[0]+2*u*t*m[0]+t*t*b[0],u*u*a[1]+2*u*t*m[1]+t*t*b[1]])}return o}
+function wireColor(w){const pa=termOf(w.a),pb=termOf(w.b);if(pa.kind==='ac'||pb.kind==='ac')return '#55585e';if(pa.pol==='+'||pb.pol==='+')return '#d0453a';if(pa.pol==='-'||pb.pol==='-')return '#3b3f46';return '#c4702a'}
+function applyRes(){
+  S.res=solve(S.parts,S.wires);
+  S.parts.forEach(p=>{if(['lamp','pump','growled','led'].includes(p.type))p.st.lit=S.res.lit[p.id]==='burn'?false:(S.res.lit[p.id]||false);if(p.type==='adapter')p.st.over=S.res.over});
+}
+function renderCanvas(){
+  OX=450;OY=110;
+  const cv=document.getElementById('cv');if(!cv)return;
+  if(S.placed)applyRes();
+  let s=gridDefs()+`<rect x="-1500" y="-1500" width="4000" height="4000" fill="url(#isogrid)"/><g id="scene">`;
+  if(!S.placed){
+    s+=`<g opacity=".55">${box(150,150,0,220,160,1,['#ece2cb','#e0d4b8','#d6c8a8'])}</g>`;
+    const c=P(260,230,0);s+=`<text x="${c[0]}" y="${c[1]+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#9a8f7a">[개요]에서 부품을 골라 작업대에 놓으세요</text>`;
+    cv.setAttribute('viewBox','140 170 640 400');cv.innerHTML=s+'</g>';document.getElementById('hb').innerHTML='';document.getElementById('meter').hidden=true;return;
+  }
+  const order=S.parts.slice().sort((a,b)=>(a.wx+a.wy)-(b.wx+b.wy));
+  order.forEach((p,i)=>{const d=PARTS[p.type].draw(p);s+=`<g data-p="${p.id}" class="${['switch','vres','led'].includes(p.type)?'clickable':''} ${S.dropAnim?'drop':''}" style="animation-delay:${i*.08}s">${d.svg}${hitPoly(d)}</g>`});
+  const live=S.res&&!S.res.short&&S.res.Isrc>0.001&&!S.res.over;
+  S.wires.forEach(w=>{
+    const a=termScreen(w.a),b=termScreen(w.b),col=wireColor(w),ac=col==='#55585e';
+    const sag=Math.min(60,Math.hypot(a[0]-b[0],a[1]-b[1])*.22+10),q=qpts(a,b,sag,18);
+    s+=`<g data-w="${w.id}" class="clickable"><polyline points="${pts(q)}" fill="none" stroke="transparent" stroke-width="22"/><polyline points="${pts(q)}" fill="none" stroke="${S.flashShort?'#ff3b2f':'#2b2620'}" stroke-width="${ac?10:8}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts(q)}" fill="none" stroke="${col}" stroke-width="${ac?6:4.6}" stroke-linecap="round" stroke-linejoin="round"/>${live&&!ac?`<polyline class="flow" points="${pts(q)}" fill="none" stroke="#fff6c2" stroke-width="2.4" stroke-linecap="round"/>`:''}</g>`;
+  });
+  S.parts.forEach(p=>Object.keys(p.terms).forEach(t=>{
+    const T=p.terms[t],[x,y]=P(T.x,T.y,T.z),ref=p.id+'.'+t,sel=S.sel===ref;
+    const f=T.kind==='ac'?'#8d9096':T.pol==='+'?'#d0453a':T.pol==='-'?'#3b3f46':'#e6b74a';
+    s+=`<g class="term" data-t="${ref}"><circle cx="${x}" cy="${y}" r="20" fill="transparent"/>${sel?`<circle class="selring" cx="${x}" cy="${y}" r="15" fill="none" stroke="#3f9a8c" stroke-width="4"/>`:''}<circle cx="${x}" cy="${y}" r="7.5" fill="${f}" stroke="#2b2620" stroke-width="2"/>${T.label&&T.kind!=='ac'?`<text x="${x+11}" y="${y-8}" font-size="13" font-weight="900" fill="${f}">${T.label}</text>`:''}${T.kind==='ac'?`<text x="${x}" y="${y+24}" font-size="11" font-weight="800" text-anchor="middle" fill="#55585e">${T.label}</text>`:''}</g>`;
+  }));
+  const used={};
+  S.parts.forEach(p=>{const d=PARTS[p.type].draw(p);const [x,y]=P(...d.top);const nm=(S.L.labels&&S.L.labels[p.key])||PARTS[p.type].short;used[p.key]=(used[p.key]||0)+1;
+    const lab=S.L.need[p.key]>1?nm+' '+used[p.key]:nm;const w=lab.length*14+18,ty=y-46;
+    s+=`<line x1="${x}" y1="${ty+14}" x2="${x}" y2="${y-4}" stroke="#2b2620" stroke-width="1.6"/><circle cx="${x}" cy="${y-4}" r="3" fill="#2b2620"/><rect x="${x-w/2}" y="${ty-14}" width="${w}" height="28" rx="7" fill="#fffdf6" stroke="#2b2620" stroke-width="2"/><text x="${x}" y="${ty+6}" text-anchor="middle" font-size="15" font-weight="800">${lab}</text>`;
+    if(live&&S.res.V[p.id]!==undefined&&Math.abs(S.res.I[p.id])>0.0005){const t=`${Math.abs(S.res.V[p.id]).toFixed(1)}V · ${fmtI(S.res.I[p.id])}`,tw=t.length*7.6+14;s+=`<rect x="${x-tw/2}" y="${ty-42}" width="${tw}" height="22" rx="11" fill="#2b2620"/><text x="${x}" y="${ty-26}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9ff0d8" font-family="ui-monospace,Menlo,Consolas,monospace">${t}</text>`}});
+  if(S.res&&S.res.short){const src=S.parts.find(p=>p.type==='power12'||p.type==='adapter');const T=src.terms.p;const [x,y]=P(T.x,T.y,T.z);s+=`<g class="spark"><path d="M${x} ${y-26}l6 18 18-6-12 14 14 12-18-2-4 18-6-16-16 8 8-16-16-10 18 0z" fill="#ffd34d" stroke="#c9412f" stroke-width="2"/></g>`}
+  cv.innerHTML=s+'</g>';
+  if(!S.vb){const xs=[],ys=[];S.parts.forEach(p=>{[[p.wx-40,p.wy,0],[p.wx+100,p.wy+64,0],[p.wx,p.wy+64,0],[p.wx+100,p.wy,0]].forEach(q=>{const r=P(...q);xs.push(r[0]);ys.push(r[1])});const t=P(...PARTS[p.type].draw(p).top);ys.push(t[1]-90)});
+    const b={x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)},pad=40;const w=Math.max(b.w+pad*2,480),h=Math.max(b.h+pad*2+30,360);S.vb=[b.x+b.w/2-w/2,b.y+b.h/2-h/2+10,w,h].map(v=>v.toFixed(0)).join(' ')}
+  cv.setAttribute('viewBox',S.vb);S.dropAnim=false;
+  const m=document.getElementById('meter');
+  if(S.res&&S.res.src){m.hidden=false;m.innerHTML=`<b>멀티미터 · 전원</b><span>${live?S.res.Vsrc.toFixed(1):'0.0'} V</span><span>${live?fmtI(S.res.Isrc):'0 mA'}</span><span>${live?(S.res.Vsrc*S.res.Isrc).toFixed(1):'0.0'} W</span>`}else m.hidden=true;
+  document.getElementById('hb').innerHTML=(S.step===1||S.step===2)?['단자를 차례로 눌러 선 잇기','선을 누르면 삭제','스위치 누르면 ON/OFF'].concat(S.parts.some(p=>p.type==='vres')?['가변저항 누르면 저항 바뀜']:[]).map(t=>`<span>${t}</span>`).join(''):'';
+}
+function hitPoly(d){if(!d.hit)return '';const [x,y,w,dd]=d.hit;return `<polygon points="${pts([P(x,y,60),P(x+w,y,60),P(x+w,y+dd,0),P(x,y+dd,0)])}" fill="transparent"/>`}
+
+function onCanvas(e){
+  if(!S.placed)return;
+  const t=e.target.closest('[data-t]'),w=e.target.closest('[data-w]'),p=e.target.closest('[data-p]');
+  if(t){const ref=t.dataset.t;
+    if(!S.sel){S.sel=ref;renderCanvas();return}
+    if(S.sel===ref){S.sel=null;renderCanvas();return}
+    const a=S.sel,b=ref;S.sel=null;
+    if(a.split('.')[0]===b.split('.')[0]){toast('같은 부품의 두 단자를 바로 이으면 안 돼요.','bad');renderCanvas();return}
+    if(S.wires.some(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a))){renderCanvas();return}
+    const ka=termOf(a).kind,kb=termOf(b).kind;
+    if(ka!==kb){S.acWrong=(S.acWrong||0)+1;toast('⚠ 220V 교류를 12V 직류 부품에 바로 연결하면 위험해요! 아답터를 거쳐야 해요.','bad');renderCanvas();return}
+    if(ka==='ac'){const ty=[a,b].map(r=>S.parts.find(q=>q.id===r.split('.')[0]).type).sort().join();if(ty!=='adapter,outlet'){toast('플러그는 콘센트에 꽂아요.','bad');renderCanvas();return}}
+    S.wires.push({id:'w'+Date.now()+Math.random().toString(36).slice(2,5),a:a,b:b});S.lastAct={k:'wire'};
+    afterChange();return}
+  if(w){S.wires=S.wires.filter(x=>x.id!==w.dataset.w);S.sel=null;afterChange();return}
+  if(p){const part=S.parts.find(q=>q.id===p.dataset.p);
+    if(part.type==='switch'){part.st.on=!part.st.on;S.lastAct={k:'sw',p:part};afterChange()}
+    else if(part.type==='vres'){const v=[0,24,48,96];part.st.r=v[(v.indexOf(part.st.r)+1)%v.length];S.lastAct={k:'vr'};afterChange()}
+    else if(part.type==='led'&&part.st.burnt){part.st.burnt=false;toast('새 LED로 바꿨어요. 이번엔 저항을 꼭 거치게!','good');renderAll()}}
+}
+function afterChange(){
+  const r=solve(S.parts,S.wires);
+  if(r.short){
+    S.shorts++;S.flashShort=true;S.res=r;renderCanvas();
+    toast('⚡ 합선(과전류)! 전류를 막는 부하 없이 +와 −가 이어졌어요.','bad');
+    setTimeout(()=>{S.flashShort=false;undo();renderAll()},1400);return}
+  const burnt=S.parts.filter(p=>p.type==='led'&&r.lit[p.id]==='burn');
+  if(burnt.length){S.burns++;burnt.forEach(p=>p.st.burnt=true);
+    toast(`💥 LED가 탔어요! 전류 ${fmtI(r.I[burnt[0].id]||0.3)}이 흘렀어요. 저항이 전류를 막아 줘야 해요. (LED를 누르면 새것으로)`,'bad');
+    undo();renderAll();return}
+  if(r.over&&!S.overShown){S.overs++;S.overShown=true;toast('♨ 아답터 과부하! 최대 전류를 넘어 보호 기능이 전원을 껐어요.','bad')}
+  if(!r.over)S.overShown=false;
+  checkMission(r);renderAll();
+}
+function undo(){if(!S.lastAct)return;if(S.lastAct.k==='wire')S.wires.pop();else if(S.lastAct.k==='sw')S.lastAct.p.st.on=false;S.lastAct=null}
+
+/* ---------- 미션 확인 ---------- */
+function swCheck(r,ids){
+  const sw=S.parts.find(p=>p.type==='switch');if(!sw.st.on)return {on:false};
+  const off=solve(S.parts,S.wires,{[sw.id]:{on:false}});
+  return {on:true,offAll:ids.every(id=>!off.lit[id])};
+}
+function checkMission(r){
+  const L=S.L;if(S.step>=3)return;
+  if(S.wires.length)S.step=Math.max(S.step,1);
+  const sw=S.parts.find(p=>p.type==='switch');
+  const lamps=S.parts.filter(p=>p.type==='lamp');
+  S.msg='';
+  if(L.step==='intro'){
+    const lp=lamps[0],vr=S.parts.find(p=>p.type==='vres');
+    if(!sw.st.on){S.msg=S.wires.length>=3?'스위치를 눌러 ON 하세요.':'';return}
+    if(!r.lit[lp.id]&&!(Math.abs(r.I[lp.id]||0)>0.05)){S.msg='전구에 전류가 흐르지 않아요. + → 스위치 → 가변저항 → 전구 → − 로 이어 보세요.';return}
+    const c=swCheck(r,[lp.id]);if(!c.offAll){S.msg='스위치를 꺼도 전구가 켜져요. 스위치를 길 가운데에 넣어 보세요.';return}
+    const r0=solve(S.parts,S.wires,{[vr.id]:{r:0}}),r9=solve(S.parts,S.wires,{[vr.id]:{r:96}});
+    if(Math.abs((r0.I[lp.id]||0)-(r9.I[lp.id]||0))<0.01){S.msg='전구는 켜졌지만 가변저항이 전류의 길에 없어요. 가변저항을 지나가도록 이어 보세요.';return}
+    S.step=Math.max(S.step,2);
+    S.obs[vr.st.r]={I:r.I[lp.id],V:r.V[lp.id],lit:r.lit[lp.id]};
+    const n=Object.keys(S.obs).length;
+    if(n>=4){S.step=3;S.tab='over';toast('📏 저항을 바꾸면 전류가 바뀌고 밝기가 달라져요! I = V ÷ R','good')}
+    else S.msg=`가변저항을 눌러 저항을 바꿔 보세요. 관찰 ${n}/4 (0·24·48·96Ω)`;
+  }
+  if(L.step==='game1'){
+    const ld=S.parts.find(p=>p.type==='led');
+    if(ld.st.burnt){S.msg='LED가 탔어요. LED를 눌러 새것으로 바꾸고, 저항을 거치도록 다시 이어 보세요.';return}
+    if(!sw.st.on){S.msg=S.wires.length>=3?'스위치를 눌러 ON 하세요.':'';return}
+    const ok=r.lit[ld.id];
+    if(!ok){const vd=r.V[ld.id];S.msg=vd!==undefined&&vd<-1?'LED가 반대로 연결됐어요! LED는 한 방향으로만 전류가 흘러요. 긴 다리(+)를 전원 + 쪽으로 바꿔 이어 보세요.':'아직 LED에 전류가 흐르지 않아요. + → 스위치 → 저항 → LED(+) → LED(−) → 전원 − 로!';if(vd<-1&&!S.revSeen){S.rev++;S.revSeen=true}return}
+    const c=swCheck(r,[ld.id]);if(!c.offAll){S.msg='스위치를 꺼도 켜져 있어요. 스위치를 길 가운데에!';return}
+    S.step=3;S.tab='over';toast(`🔴 LED가 알맞게 켜졌어요! 전류 ${fmtI(r.I[ld.id])}`,'good');
+  }
+  if(L.step==='game2'){
+    if(!sw.st.on){S.msg=S.wires.length>=3?'스위치를 눌러 ON 하세요.':'';return}
+    const [a,b]=lamps;const va=Math.abs(r.V[a.id]||0),vb=Math.abs(r.V[b.id]||0);
+    const c=swCheck(r,[a.id,b.id]);
+    if(!(r.lit[a.id]&&r.lit[b.id])){S.msg='두 전구가 모두 켜지도록 이어 보세요.';return}
+    if(!c.offAll){S.msg='스위치가 두 전구 모두의 길에 있어야 해요.';return}
+    if(va>4.5&&va<7.5&&vb>4.5&&vb<7.5){if(!S.meas.ser){S.meas.ser={V:va,I:Math.abs(r.I[a.id]),T:r.Isrc};toast('직렬 측정 완료! 전압이 반씩 나뉘었어요.','good')}}
+    else if(va>11&&vb>11){if(!S.meas.par){S.meas.par={V:va,I:Math.abs(r.I[a.id]),T:r.Isrc};toast('병렬 측정 완료! 각 전구가 12V를 받아요.','good')}}
+    S.step=1+(S.meas.ser?1:0)+(S.meas.par?1:0);
+    if(S.meas.ser&&S.meas.par){S.step=3;S.tab='over'}
+    else S.msg=S.meas.ser?'이번에는 연결을 바꿔 병렬로 켜 보세요. (선을 누르면 지워져요)':S.meas.par?'이번에는 연결을 바꿔 직렬(한 줄)로 켜 보세요.':'';
+  }
+  if(L.step==='game3'){
+    const pu=S.parts.find(p=>p.type==='pump'),gl=S.parts.find(p=>p.type==='growled');
+    if(!r.plugged){S.msg='아답터 플러그를 콘센트에 꽂으세요.';return}
+    if(!sw.st.on){S.msg='스위치를 눌러 ON 하세요.';return}
+    if(r.over){S.msg='과부하예요.';return}
+    if(!(r.lit[pu.id]&&r.lit[gl.id])){S.msg='펌프와 성장등이 모두 12V를 받도록 각각 아답터 + 와 − 사이에(병렬로) 이어 보세요.';return}
+    const c=swCheck(r,[pu.id,gl.id]);if(!c.offAll){S.msg='스위치가 두 부하 모두의 길에 있어야 해요.';return}
+    S.step=3;S.tab='over';toast(`🌱 펌프와 성장등이 함께 켜졌어요! ${(r.Vsrc*r.Isrc).toFixed(0)}W 사용 / 아답터 24W`,'good');
+  }
+}
+
+/* ---------- 오른쪽 패널 ---------- */
+function renderPanel(){
+  const pb=document.getElementById('pb');if(!pb)return;
+  document.querySelectorAll('#tabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
+  pb.innerHTML={over:panelOver,parts:panelParts,circ:panelCirc,calc:panelCalc}[S.tab]();fitMinis(pb);bindPanel();
+}
+function stepList(){return `<ul class="steps">${S.L.steps.map((t,i)=>`<li class="${i<S.step?'ok':i===S.step?'cur':''}"><i>${i<S.step?'✓':i+1}</i>${t}</li>`).join('')}</ul>`}
+function obsTable(){
+  const L=S.L;
+  if(L.step==='intro'){const rows=[0,24,48,96].map(r=>{const o=S.obs[r];return `<tr><td>${r} Ω</td><td>${o?(24+r)+' Ω':'?'}</td><td>${o?fmtI(o.I):'?'}</td><td>${o?{full:'밝다',dim:'중간',faint:'어둡다'}[o.lit]||'거의 꺼짐':'?'}</td></tr>`}).join('');
+    return `<h3>관찰 기록</h3><table class="tbl"><tr><th>가변저항</th><th>전체 저항</th><th>전류</th><th>밝기</th></tr>${rows}</table>`}
+  if(L.step==='game2'){const m=S.meas,c=x=>x?`${x.V.toFixed(1)} V`:'?',d=x=>x?fmtI(x.I):'?',e=x=>x?fmtI(x.T):'?';
+    return `<h3>측정 기록</h3><table class="tbl"><tr><th></th><th>전구 1개 전압</th><th>전구 1개 전류</th><th>전원 전류</th></tr><tr><td>직렬</td><td>${c(m.ser)}</td><td>${d(m.ser)}</td><td>${e(m.ser)}</td></tr><tr><td>병렬</td><td>${c(m.par)}</td><td>${d(m.par)}</td><td>${e(m.par)}</td></tr></table>`}
+  return '';
+}
+function panelOver(){
+  const L=S.L;let h=`<h2>${L.title}</h2><p>${L.story}</p>${stepList()}`;
+  if(!S.placed){
+    h+=`<h3>① 필요한 부품을 고르세요</h3><p class="small mute">필요한 것만 골라요.${L.need.lamp>1?' (전구는 두 번 눌러 2개)':''}</p>
+    <div class="pal">${L.pal.map(k=>{const n=S.picks[k]||0;const X=PALX[k];return `<button data-pick="${k}" class="${n?'on':''}">${mini(X.type,Object.assign({},showSt(X.type),X.st||{}))}${palName(k)}${n>1?' ×'+n:''}<small>${palSub(k)}</small></button>`}).join('')}</div>
+    <div class="row"><button class="btn" id="place">작업대에 놓기 ▶</button></div><div>${S.pickMsg||''}</div>`;
+    return h;
+  }
+  h+=obsTable();
+  if(S.step<3){
+    h+=S.msg?`<div class="note tip">${S.msg}</div>`:'';
+    const warn=[S.shorts?`합선 ${S.shorts}회`:'',S.burns?`LED 탐 ${S.burns}회`:'',S.overs?`과부하 ${S.overs}회`:''].filter(Boolean).join(' · ');
+    if(warn)h+=`<p class="small" style="color:#7a1f15">⚠ ${warn}</p>`;
+    return h;
+  }
+  return h+quizBlock();
+}
+function quizBlock(){
+  const L=S.L,Q=LQ[L.step],z=S.quiz;
+  if(z.i>=Q.length)return `<div class="note good">✓ ${L.name} 완료!</div><div class="row"><button class="btn gr" id="fin">완료하고 다음 수업으로 ▶</button></div>`;
+  const q=Q[z.i],opts=shuffle(q.o.map((t,k)=>({t:t,c:k===0})),hash(user.sid+'s2'+L.step+z.i));
+  return `<h3>④ 문제 ${z.i+1} / ${Q.length}</h3><div class="q"><h4>${q.q}</h4>${opts.map((o,k)=>`<button class="opt" data-c="${o.c?1:0}">${esc(o.t)}</button>`).join('')}<div id="qmsg"></div></div>`;
+}
+function bindPanel(){
+  const pb=document.getElementById('pb');
+  pb.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const k=b.dataset.pick,max=(S.L.need[k]||1);const n=S.picks[k]||0;S.picks[k]=n>=max?0:n+1;if(!S.picks[k])delete S.picks[k];S.pickMsg='';renderPanel()});
+  const pl=document.getElementById('place');
+  if(pl)pl.onclick=()=>{
+    const L=S.L,wrong=Object.keys(S.picks).filter(k=>!L.need[k]),miss=Object.keys(L.need).filter(k=>(S.picks[k]||0)<L.need[k]);
+    if(wrong.length||miss.length){S.pickWrong+=wrong.length?1:0;if(!wrong.length&&miss.length)S.pickWrong+=0;
+      S.pickMsg=`<div class="note bad">${wrong.map(k=>'• '+(L.wrongPick[k]||palName(k)+'은(는) 이번에 필요 없어요.')).join('<br>')}${wrong.length&&miss.length?'<br>':''}${miss.length?'• 아직 빠진 부품이 있어요.':''}</div>`;
+      renderPanel();return}
+    placeParts();renderAll();toast('부품을 놓았어요. 이제 선을 이어 보세요!','good');
+  };
+  pb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const z=S.quiz,q=LQ[S.L.step][z.i];
+    if(b.dataset.c==='1'){b.classList.add('good');pb.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+      if(!z.tried)z.tp[q.t].ok++;
+      document.getElementById('qmsg').innerHTML=`<div class="note good">✓ ${q.x}</div><div class="row"><button class="btn" id="qn">다음 →</button></div>`;
+      document.getElementById('qn').onclick=()=>{z.i++;z.tried=false;renderPanel()};
+    }else{b.classList.add('bad');b.disabled=true;z.tp[q.t].wrong++;z.tried=true;document.getElementById('qmsg').innerHTML='<div class="note bad">다시 생각해 보세요. [계산] 탭이 도움이 돼요.</div>'}
+  });
+  const fin=document.getElementById('fin');if(fin)fin.onclick=finishLesson;
+  pb.querySelectorAll('[data-calc]').forEach(sl=>sl.onchange=()=>{S.calc=S.calc||{};S.calc[sl.dataset.calc]=+sl.value;renderPanel()});
+}
+function finishLesson(){
+  const L=S.L,tp=S.quiz.tp,sec=Math.max(1,Math.round((Date.now()-S.t0)/1000));
+  const add=(k,ok,wr)=>{tp[k].ok+=ok;tp[k].wrong+=wr};
+  if(L.step==='intro'){add('ohm',1,S.pickWrong);add('safety',S.shorts?0:1,S.shorts)}
+  if(L.step==='game1'){add('ohm',S.pickWrong?0:1,S.pickWrong+S.burns);add('safety',S.burns||S.shorts?0:1,S.burns+S.shorts+S.rev)}
+  if(L.step==='game2'){add('series',2,S.pickWrong);add('safety',S.shorts?0:1,S.shorts)}
+  if(L.step==='game3'){add('power',S.pickWrong?0:1,S.pickWrong+S.overs);add('safety',S.shorts||S.acWrong?0:1,S.shorts+(S.acWrong||0))}
+  const topics={};TOPICS.forEach(k=>{if(tp[k].ok+tp[k].wrong>0)topics[k]=tp[k]});
+  const mistakes={intro:S.shorts,game1:S.burns+S.shorts,game2:S.shorts,game3:S.pickWrong+S.overs}[L.step];
+  finishStep(L.step,{topics:topics,mistakes:mistakes,seconds:sec,detail:`선택오답${S.pickWrong} 합선${S.shorts} LED탐${S.burns} 과부하${S.overs}`});
+  const nx=LESSONS[LESSONS.indexOf(L)+1];toast('✓ 기록했어요!','good');
+  setTimeout(()=>{nx?(nx.step==='sheet'?viewSheet():viewLab(nx)):viewHome()},700);
+}
+
+/* ---------- 부품 탭 ---------- */
+function panelParts(){
+  const keys=S.placed?[...new Set(S.parts.map(p=>p.key))]:S.L.pal;
+  let h=`<h2>부품</h2><p class="mute small">${S.placed?'작업대에 놓인 부품이에요.':'고를 수 있는 부품이에요.'}</p>`;
+  h+=keys.map(k=>{const X=PALX[k],p=PARTS[X.type];return `<div class="pcard">${mini(X.type,Object.assign({},showSt(X.type),X.st||{}))}<div><b>${X.name||p.name}</b><p>${p.role}</p><p class="mute"><b>생활 속</b> ${p.life}</p><p style="color:#7a1f15"><b>주의</b> ${p.warn}</p></div></div>`}).join('');
+  if(S.L.step==='game1')h+=`<h3>저항 색 띠 읽기</h3><table class="tbl"><tr><th>색</th><th>숫자</th></tr><tr><td>검정</td><td>0</td></tr><tr><td>갈색</td><td>1</td></tr><tr><td>빨강</td><td>2</td></tr><tr><td>노랑</td><td>4</td></tr><tr><td>보라</td><td>7</td></tr></table><p class="small">첫째·둘째 띠 = 숫자, 셋째 띠 = 뒤에 붙는 0의 개수. 노랑·보라·갈색 → 4 7 + 0 한 개 = <b>470Ω</b>. 넷째 금색 띠는 오차 ±5%.</p>`;
+  if(S.L.step==='game3')h+=`<h3>명판(라벨) 읽는 법</h3><div class="code">INPUT  AC 100-240V ~ 50/60Hz 0.6A
+OUTPUT DC 12V ⎓ 2.0A  (24W)</div><p class="small">INPUT = 콘센트 쪽(교류), OUTPUT = 기기 쪽(직류). 기기의 <b>전압은 같게</b>, 아답터의 <b>전류(전력)는 넉넉하게</b> 골라요.</p>`;
+  return h;
+}
+/* ---------- 회로 탭 ---------- */
+const SY={
+  dc:(x,y)=>`<line x1="${x}" y1="${y-16}" x2="${x}" y2="${y+16}" stroke="#2b2620" stroke-width="3"/><line x1="${x+10}" y1="${y-8}" x2="${x+10}" y2="${y+8}" stroke="#2b2620" stroke-width="5"/><text x="${x-6}" y="${y-20}" font-size="12" font-weight="900" fill="#d0453a">+</text>`,
+  sw:(x,y)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#2b2620"/><circle cx="${x+36}" cy="${y}" r="3.5" fill="#2b2620"/><line x1="${x}" y1="${y}" x2="${x+36}" y2="${y}" stroke="#2b2620" stroke-width="3"/>`,
+  lamp:(x,y,l)=>`${l?`<circle cx="${x}" cy="${y}" r="24" fill="url(#glow)"/>`:''}<circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="#2b2620" stroke-width="3"/><path d="M${x-10} ${y-10}l20 20M${x+10} ${y-10}l-20 20" stroke="#2b2620" stroke-width="2.4"/>`,
+  res:(x,y,t)=>`<path d="M${x} ${y}l5 -8 8 16 8 -16 8 16 8 -16 5 8" fill="none" stroke="#2b2620" stroke-width="3" stroke-linejoin="round"/><text x="${x+21}" y="${y-14}" text-anchor="middle" font-size="11" font-weight="900">${t||''}</text>`,
+  vres:(x,y)=>SY.res(x,y,'')+`<path d="M${x+4} ${y+16}L${x+40} ${y-16}" stroke="#c9412f" stroke-width="2.5"/><path d="M${x+40} ${y-16}l-8 1 5 6z" fill="#c9412f"/>`,
+  led:(x,y)=>`<path d="M${x} ${y-12}v24l20 -12z" fill="#ffb3a8" stroke="#2b2620" stroke-width="3" stroke-linejoin="round"/><line x1="${x+20}" y1="${y-12}" x2="${x+20}" y2="${y+12}" stroke="#2b2620" stroke-width="3"/><path d="M${x+14} ${y-16}l6 -8M${x+20} ${y-14}l6 -8" stroke="#c9412f" stroke-width="2"/>`,
+  motor:(x,y)=>`<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#2b2620" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="900">M</text>`,
+  conv:(x,y)=>`<rect x="${x-24}" y="${y-18}" width="48" height="36" rx="4" fill="#fff" stroke="#2b2620" stroke-width="3"/><text x="${x}" y="${y-2}" text-anchor="middle" font-size="10" font-weight="900">AC</text><text x="${x}" y="${y+11}" text-anchor="middle" font-size="10" font-weight="900">→DC</text>`
+};
+function panelCirc(){
+  const L=S.L,on=S.step>=3;
+  const W=d=>`<path d="${d}" fill="none" stroke="#2b2620" stroke-width="3"/>${on?`<path class="flow" d="${d}" fill="none" stroke="#f2b632" stroke-width="3"/>`:''}`;
+  let svg='',txt='';
+  if(L.step==='intro'){svg=W('M40 70V30H110M146 30H200M246 30H300V70M300 98V140H40V98')+SY.dc(30,84)+SY.sw(110,30)+SY.vres(202,30)+SY.lamp(300,84,on);
+    txt=`<p><b>전압(V)</b>은 전기를 미는 힘, <b>전류(I)</b>는 흐르는 전기의 양, <b>저항(R)</b>은 흐름을 방해하는 정도예요. 물로 비유하면 물탱크 높이, 흐르는 물의 양, 파이프의 좁기예요.</p><p>저항이 한 줄로 이어지면(직렬) <b>전체 저항 = 가변저항 + 전구(24Ω)</b>. 전체 저항이 커질수록 전류가 줄어 전구가 어두워져요.</p>`}
+  if(L.step==='game1'){svg=W('M40 70V30H110M146 30H200M244 30H270M290 30H330V140H40V98')+SY.dc(30,84)+SY.sw(110,30)+SY.res(202,30,'470Ω')+SY.led(270,30);
+    txt=`<p>LED 기호의 <b>삼각형 방향</b>이 전류가 흐를 수 있는 방향이에요. 반대로 꽂으면 전류가 흐르지 않아요.</p><p>12V 중 LED가 약 2V를 쓰고, 남은 <b>10V는 저항이 맡아요</b>. 그래서 저항값으로 전류를 정할 수 있어요.</p>`}
+  if(L.step==='game2'){const par=(S.calc&&S.calc.mode)!==1;
+    svg=par?W('M40 70V30H110M146 30H340V70M340 98V140H40V98M230 30V70M230 98V140')+SY.dc(30,84)+SY.sw(110,30)+SY.lamp(230,84,on)+SY.lamp(340,84,on)
+           :W('M40 70V30H110M146 30H210M238 30H300M328 30H340V140H40V98')+SY.dc(30,84)+SY.sw(110,30)+`<g transform="translate(224 30)">${SY.lamp(0,0)}</g><g transform="translate(314 30)">${SY.lamp(0,0)}</g>`;
+    txt=`<div class="row" style="margin:0 0 8px"><button class="btn ${par?'':'sub'}" data-mode="0">병렬</button><button class="btn ${par?'sub':''}" data-mode="1">직렬</button></div>
+    <table class="tbl"><tr><th></th><th>직렬</th><th>병렬</th></tr><tr><td>전압</td><td>나눠 가짐</td><td>모두 같음</td></tr><tr><td>전류</td><td>모두 같음</td><td>더해짐</td></tr><tr><td>하나 끊기면</td><td>모두 꺼짐</td><td>나머지 켜짐</td></tr><tr><td>예</td><td>크리스마스 꼬마전구(옛날)</td><td>집 콘센트·전등</td></tr></table>`}
+  if(L.step==='game3'){svg=W('M90 30H150M186 30H330V70M330 98V140H90M240 30V70M240 98V140')+`<path d="M20 84h24" stroke="#55585e" stroke-width="3"/>`+SY.conv(66,84)+`<path d="M90 30V66M90 102V140" stroke="#2b2620" stroke-width="3"/>`+SY.sw(150,30)+SY.motor(240,84)+`<g transform="translate(330 84)"><rect x="-22" y="-9" width="44" height="18" rx="4" fill="#f6dcff" stroke="#2b2620" stroke-width="3"/><text y="5" text-anchor="middle" font-size="10" font-weight="900">LED</text></g>`;
+    txt=`<p>펌프와 성장등을 <b>병렬</b>로 이어 둘 다 12V를 받아요. 아답터가 내보내는 전류는 두 부하의 합이에요.</p><div class="code">펌프 0.5 A + 성장등 1.0 A = <em>1.5 A</em>  (18 W)</div><p>아답터는 이보다 <b>여유 있게(약 1.3배 이상)</b> 고르는 것이 좋아요 → 12V 2A.</p>`}
+  return `<h2>회로</h2><svg viewBox="0 0 370 170" style="width:100%;background:#fffdf6;border:1.5px solid var(--line);border-radius:12px">${gridDefs()}${svg}</svg>${txt}`;
+}
+/* ---------- 계산 탭 ---------- */
+function panelCalc(){
+  const L=S.L,c=S.calc||{};let h='<h2>계산</h2>';
+  if(L.step==='intro'){const r=c.r!==undefined?c.r:24,R=24+r,I=12/R,Vl=I*24;
+    h+=`<p>회로의 세 숫자는 <b>옴의 법칙</b>으로 묶여 있어요.</p><div class="code">V = I × R    I = V ÷ R    R = V ÷ I</div>
+    <p>가변저항 값을 바꿔 보세요.</p><input type="range" min="0" max="96" step="24" value="${r}" data-calc="r">
+    <div class="code">전체 저항 R = ${r} + 24 = ${R} Ω
+전류 I = 12 V ÷ ${R} Ω = <em>${I.toFixed(2)} A</em>
+전구 전압 = ${I.toFixed(2)} × 24 = <em>${Vl.toFixed(1)} V</em>
+전구 전력 = ${Vl.toFixed(1)} × ${I.toFixed(2)} = <em>${(Vl*I).toFixed(1)} W</em></div>
+    <p class="small mute">나머지 전압(${(12-Vl).toFixed(1)}V)은 가변저항이 열로 써요. 그래서 요즘 밝기 조절은 전기를 빠르게 껐다 켜는 방식(PWM)을 더 많이 써요.</p>`}
+  if(L.step==='game1'){const opts=[47,470,4700],ri=c.ri!==undefined?c.ri:1,r=opts[ri],I=10/r,st=I>0.045?'💥 LED 탐':I>=0.012?'✓ 알맞음':I>=0.002?'어둡게 켜짐':'거의 안 켜짐';
+    h+=`<p>LED에 필요한 것: <b>약 2V, 20mA(0.02A)</b>. 저항이 맡을 전압 = 12 − 2 = 10V.</p><div class="code">R = V ÷ I = 10 V ÷ 0.02 A = <em>500 Ω</em></div>
+    <p>500Ω과 가장 가까운 표준 저항은 <b>470Ω</b>이에요. 저항값을 바꿔 확인해 보세요.</p>
+    <input type="range" min="0" max="2" value="${ri}" data-calc="ri">
+    <div class="code">저항 ${ohmTxt(r)} → I = 10 ÷ ${r} = <em>${fmtI(I)}</em>  ${st}</div>`}
+  if(L.step==='game2'){h+=`<p>전구 하나의 저항은 24Ω이에요.</p><div class="code"><b>직렬</b>  전체 R = 24 + 24 = 48 Ω
+  I = 12 ÷ 48 = <em>0.25 A</em>
+  전구 하나 전압 = 0.25 × 24 = <em>6 V</em>
+  전구 하나 전력 = 6 × 0.25 = 1.5 W (어둡다)
+
+<b>병렬</b>  전구마다 12 V
+  전구 하나 I = 12 ÷ 24 = <em>0.5 A</em>
+  전원 전류 = 0.5 + 0.5 = <em>1 A</em>
+  전구 하나 전력 = 12 × 0.5 = 6 W (밝다)</div><p class="small mute">병렬로 부하를 늘리면 전원 전류가 계속 커져요 → 멀티탭 과부하가 생기는 이유.</p>`}
+  if(L.step==='game3'){const n=c.n!==undefined?c.n:1,W=6+12*n,A=W/12;
+    h+=`<div class="code">P = V × I
+펌프   12 V × 0.5 A = 6 W
+성장등 12 V × 1.0 A = 12 W</div><p>성장등 개수를 바꿔 보세요.</p><input type="range" min="0" max="3" value="${n}" data-calc="n">
+    <div class="code">합계 = 6 + 12 × ${n} = <em>${W} W</em>  → ${A.toFixed(1)} A 필요
+12V 1A (12W): ${W<=12?'<em>가능</em>':'<em style="color:#c9412f">부족</em>'}
+12V 2A (24W): ${W<=24?'<em>가능</em>':'<em style="color:#c9412f">부족</em>'}
+12V 5A (60W): ${W<=60?'<em>가능</em>':'<em style="color:#c9412f">부족</em>'}</div>`}
+  return h;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b&&S){S.calc=S.calc||{};S.calc.mode=+b.dataset.mode;renderPanel()}});
+
+/* =================== 학습지 =================== */
+function viewSheet(){
+  navOn('lessons');
+  const t0=Date.now();let i=0,firstOk=0,tries=0;const tp={};TOPICS.forEach(k=>tp[k]={ok:0,wrong:0});
+  function show(){
+    setLessonChip('학습지',i,QS.length);
+    if(i>=QS.length){const tt={};TOPICS.forEach(k=>{if(tp[k].ok+tp[k].wrong>0)tt[k]=tp[k]});
+      finishStep('sheet',{topics:tt,score:firstOk,tries:tries,seconds:Math.round((Date.now()-t0)/1000),detail:'첫 시도 정답 '+firstOk+'/'+QS.length});viewDone();return}
+    const Q=QS[i],opts=shuffle(Q.o.map((t,k)=>({t:t,c:k===0})),hash(user.sid+'s2q'+i));
+    app.innerHTML=`<div class="page" style="max-width:760px"><section class="box"><span class="chip">${SES_TITLE} 학습지 ${i+1} / ${QS.length}</span>
+      <h2 style="margin-top:10px">${Q.q}</h2><div id="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.t)}</button>`).join('')}</div><div id="msg"></div></section></div>`;
+    let att=0,done=false;
+    document.getElementById('opts').onclick=e=>{
+      const b=e.target.closest('.opt');if(!b||done||b.disabled)return;att++;tries++;
+      if(opts[+b.dataset.k].c){done=true;b.classList.add('good');if(att===1){firstOk++;tp[Q.t].ok++}
+        document.querySelectorAll('#opts .opt').forEach(x=>x.disabled=true);
+        document.getElementById('msg').innerHTML=`<div class="note good">✓ ${Q.x}</div><div class="row"><button class="btn" id="nx">${i<QS.length-1?'다음 →':'제출하기 ✓'}</button></div>`;
+        document.getElementById('nx').onclick=()=>{i++;show()};
+      }else{b.classList.add('bad');b.disabled=true;tp[Q.t].wrong++;document.getElementById('msg').innerHTML='<div class="note bad">다시 생각해 보세요.</div>'}
+    };
+  }
+  show();
+}
+
+/* =================== 결과 =================== */
+function viewDone(){
+  navOn('lessons');setLessonChip(SES_TITLE+' 완료',STEPS.length,STEPS.length);
+  const t=sessionTopics(),sh=prog.steps.sheet||{};
+  OX=250;OY=40;
+  const art=[['adapter',20,150,{v:12,a:2}],['pump',140,40,{lit:1}],['growled',150,150,{lit:1}]].map(([k,x,y,st],i)=>PARTS[k].draw({id:'d'+i,type:k,wx:x,wy:y,st:st}).svg).join('');
+  app.innerHTML=`<div class="page" style="max-width:860px"><section class="box"><h2>🎉 ${SES_TITLE} 완료!</h2>
+   <svg viewBox="0 0 500 300" style="width:100%;max-width:460px">${gridDefs()}<rect width="500" height="300" fill="url(#isogrid)"/>${art}</svg>
+   <p>학습지 첫 시도 정답 <b>${sh.score!=null?sh.score:'-'} / ${QS.length}</b></p>
+   ${t?`<h3>주제별 결과</h3><table class="tbl"><tr><th>주제</th><th>정답</th><th>오답</th></tr>${TOPICS.filter(k=>t[k]).map(k=>`<tr><td>${TOPIC_LABEL[k]}</td><td>${t[k].ok}</td><td>${t[k].wrong}</td></tr>`).join('')}</table>`:''}
+   <p class="mute small">다음 회차: 전선과 접속, 220V의 L·N·PE, 차단기와 접지를 배워요.</p>
+   <div class="row"><button class="btn sub" id="hm">수업 목록으로</button></div></section></div>`;
+  document.getElementById('hm').onclick=viewHome;
+}
+
+/* =================== 시작 =================== */
+setHeader();viewLogin();
+
+</script>
+</body>
+</html>

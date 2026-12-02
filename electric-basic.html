@@ -283,7 +283,7 @@ function setLessonChip(name,k,n){
 document.getElementById('side').addEventListener('click',e=>{
   const b=e.target.closest('[data-nav]');if(!b)return;
   const n=b.dataset.nav;
-  if(n==='logout'){if(confirm('다른 학생으로 접속하려면 확인을 누르세요.\n(진행 기록은 저장되어 있어요)')){user=null;prog=null;setHeader();viewLogin()}return}
+  if(n==='logout'){if(confirm('다른 학생으로 접속하려면 확인을 누르세요.\n(진행 기록은 저장되어 있어요)')){LS.set('dhh_user',null);user=null;prog=null;setHeader();viewLogin()}return}
   if(!user){viewLogin();return}
   if(n==='home'||n==='lessons')viewHome();
   if(n==='parts')viewParts();
@@ -509,7 +509,7 @@ function viewLogin(){
     if(!confirm(label+' '+nm+'(이)가 맞나요?\n잘못 선택하면 다른 학생의 기록이 됩니다.'))return;
     LS.set('dhh_last_gc',{g:g,c:c});
     user={grade:g,cls:c,num:n,sid:String(g)+String(c).padStart(2,'0')+String(n).padStart(2,'0'),name:nm,label:label};
-    prog=LS.get(pkey(),null)||{steps:{}};
+    prog=LS.get(pkey(),null)||{steps:{}};LS.set('dhh_user',user);
     setHeader();app.innerHTML='<div class="page"><div class="box">기록을 불러오는 중…</div></div>';
     await pullServer();save();report('login',{passed:true});viewHome();
   };
@@ -534,7 +534,7 @@ function viewHome(){
   app.innerHTML=`<div class="page">
    <section class="box"><h2>${esc(user.name)}님, 오늘의 수업</h2><p class="mute">한 수업을 마치면 다음 수업이 열려요. 틀려도 다시 도전할 수 있어요.</p>
    <div class="pbar"><i style="width:220px"><em style="width:${done/STEPS.length*100}%"></em></i><span>${done}/${STEPS.length}</span></div>
-   ${all?'<div class="row"><button class="btn gr" id="res">1회차 결과 보기 ★</button></div>':''}</section>
+   <div class="row">${all?'<button class="btn gr" id="res">1회차 결과 보기 ★</button>':''}<a class="btn sub" href="electric-basic-2.html" style="text-decoration:none">2회차로 →</a></div></section>
    <div class="lessons">${cards}</div></div>`;
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const L=LESSONS.find(x=>x.step===b.dataset.l);L.step==='sheet'?viewSheet():viewLab(L)});
   const r=document.getElementById('res');if(r)r.onclick=viewDone;
@@ -928,7 +928,7 @@ function viewDone(){
    <p>학습지 첫 시도 정답 <b>${sh.score!=null?sh.score:'-'} / ${QS.length}</b></p>
    ${t?`<h3>주제별 결과</h3><table class="tbl"><tr><th>주제</th><th>정답</th><th>오답</th></tr>${TOPICS.filter(k=>t[k]).map(k=>`<tr><td>${TOPIC_LABEL[k]}</td><td>${t[k].ok}</td><td>${t[k].wrong}</td></tr>`).join('')}</table>`:''}
    <p class="mute small">다음 회차: 전압·전류·저항과 옴의 법칙, 직렬과 병렬을 더 깊이 배워요.</p>
-   <div class="row"><button class="btn sub" id="hm">수업 목록으로</button></div></section></div>`;
+   <div class="row"><button class="btn sub" id="hm">수업 목록으로</button><a class="btn gr" href="electric-basic-2.html" style="text-decoration:none">2회차 시작 ▶</a></div></section></div>`;
   document.getElementById('hm').onclick=viewHome;
 }
 
