@@ -607,7 +607,7 @@ function viewHome(){
   app.innerHTML=`<div class="page">
    <section class="box"><span class="chip">${SES_TITLE}</span><h2 style="margin-top:6px">${esc(user.name)}님, 오늘의 수업</h2><p class="mute">한 수업을 마치면 다음 수업이 열려요. 틀려도 다시 도전할 수 있어요.</p>
    <div class="pbar"><i style="width:220px"><em style="width:${done/STEPS.length*100}%"></em></i><span>${done}/${STEPS.length}</span></div>
-   <div class="row"><a class="btn sub" href="electric-basic-2.html" style="text-decoration:none">← 2회차</a>${all?'<button class="btn gr" id="res">결과 보기 ★</button>':''}</div></section>
+   <div class="row"><a class="btn sub" href="electric-basic-2.html" style="text-decoration:none">← 2회차</a><a class="btn sub" href="electric-basic-4.html" style="text-decoration:none">4회차로 →</a>${all?'<button class="btn gr" id="res">결과 보기 ★</button>':''}</div></section>
    <div class="lessons">${cards}</div></div>`;
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const L=LESSONS.find(x=>x.step===b.dataset.l);L.step==='sheet'?viewSheet():viewLab(L)});
   const r=document.getElementById('res');if(r)r.onclick=viewDone;
@@ -970,7 +970,7 @@ function viewDone(){
    <p>학습지 첫 시도 정답 <b>${sh.score!=null?sh.score:'-'} / ${QS.length}</b></p>
    ${t?`<h3>주제별 결과</h3><table class="tbl"><tr><th>주제</th><th>정답</th><th>오답</th></tr>${TOPICS.filter(k=>t[k]).map(k=>`<tr><td>${TOPIC_LABEL[k]}</td><td>${t[k].ok}</td><td>${t[k].wrong}</td></tr>`).join('')}</table>`:''}
    <p class="mute small">다음 회차: 릴레이로 작은 신호가 큰 전기를 켜고 끄는 원리, 시퀀스 제어의 기초를 배워요.</p>
-   <div class="row"><button class="btn sub" id="hm">수업 목록으로</button></div></section></div>`;
+   <div class="row"><button class="btn sub" id="hm">수업 목록으로</button><a class="btn gr" href="electric-basic-4.html" style="text-decoration:none">4회차 시작 ▶</a></div></section></div>`;
   document.getElementById('hm').onclick=viewHome;
 }
 
