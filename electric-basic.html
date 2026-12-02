@@ -111,6 +111,11 @@ input:focus{outline:none;border-color:var(--g2)}
 .brand b{white-space:nowrap}
 header.top{flex-wrap:wrap}
 @media (max-width:520px){body{font-size:16px}h1{font-size:22px}.card{padding:15px}.brand small{display:none}.spacer{flex-basis:100%;height:0}header.top{row-gap:6px}}
+select{width:100%;padding:12px 8px;border:2px solid #cfe0d3;border-radius:10px;font-size:16px;background:#fff;font-family:inherit}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+table.tp{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+table.tp td,table.tp th{border-bottom:1px solid #e0ebe2;padding:8px 4px;text-align:center}
+table.tp td:first-child,table.tp th:first-child{text-align:left}
 </style>
 </head>
 <body>
@@ -149,13 +154,27 @@ function shuffle(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;
 
 let user=null, prog=null;
 const pkey=()=>'dhh_e'+CONFIG.SESSION+'_'+user.sid;
+const TOPICS=['circuit','fault','acdc','safety'];
+const TOPIC_LABEL={circuit:'닫힌 회로',fault:'고장 진단',acdc:'교류와 직류',safety:'합선·안전'};
+const QT=['circuit','circuit','acdc','acdc','safety','acdc','safety'];
+function sessionTopics(){
+  const t={};
+  for(const s of STEPS){
+    if(!isDone(s))continue;
+    const st=prog.steps[s];
+    if(!st||!st.topics)return null;
+    for(const k in st.topics){t[k]=t[k]||{ok:0,wrong:0};t[k].ok+=st.topics[k].ok;t[k].wrong+=st.topics[k].wrong}
+  }
+  return t;
+}
 const save=()=>LS.set(pkey(),prog);
 const isDone=s=>!!(prog.steps[s]&&prog.steps[s].done);
 
 /* ---------- 기록 전송 ---------- */
 let flushing=false;
 function report(step,o){
-  const p=Object.assign({v:1,id:Date.now()+'-'+Math.random().toString(36).slice(2,7),ts:new Date().toISOString(),sid:user.sid,name:user.name,session:CONFIG.SESSION,step:step},o||{});
+  const p=Object.assign({v:1,id:Date.now()+'-'+Math.random().toString(36).slice(2,7),ts:new Date().toISOString(),sid:user.sid,grade:user.grade,cls:user.cls,num:user.num,name:user.name,session:CONFIG.SESSION,step:step},o||{});
+  if(p.step!=='login'){const tp=sessionTopics();if(tp)p.topics=tp}
   const q=LS.get('dhh_queue',[]);q.push(p);LS.set('dhh_queue',q);
   flush();
 }
@@ -186,7 +205,7 @@ async function pullServer(){
   if(!CONFIG.SHEET_URL)return;
   try{
     const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),4000);
-    const r=await fetch(CONFIG.SHEET_URL+'?sid='+encodeURIComponent(user.sid),{signal:ctl.signal});clearTimeout(t);
+    const r=await fetch(CONFIG.SHEET_URL+'?g='+user.grade+'&c='+user.cls+'&n='+user.num,{signal:ctl.signal});clearTimeout(t);
     const j=await r.json();
     if(j&&j.ok&&j.steps){STEPS.forEach(s=>{if(j.steps[CONFIG.SESSION+'-'+s]&&!isDone(s)){prog.steps[s]=Object.assign({},prog.steps[s],{done:true,fromServer:true})}});save()}
   }catch(e){}
@@ -196,19 +215,20 @@ async function pullServer(){
 function setWM(){
   const wm=document.getElementById('wm');
   if(!user){wm.style.backgroundImage='none';return}
-  const t='동래원예고 · 어른아이 · '+user.sid+' '+user.name;
+  const t='동래원예고 · 어른아이 · '+user.label+' '+user.name;
   const svg='<svg xmlns="http://www.w3.org/2000/svg" width="380" height="210"><text x="20" y="120" transform="rotate(-22 190 105)" font-family="sans-serif" font-size="16" fill="#1d5a38" fill-opacity="0.08">'+esc(t)+'</text></svg>';
   wm.style.backgroundImage='url("data:image/svg+xml;utf8,'+encodeURIComponent(svg)+'")';
 }
 function setHeader(){
   const who=document.getElementById('who'),lo=document.getElementById('logout');
-  if(user){who.hidden=false;who.textContent=user.sid+' '+user.name;lo.hidden=false}else{who.hidden=true;lo.hidden=true}
+  if(user){who.hidden=false;who.textContent=user.label+' '+user.name;lo.hidden=false}else{who.hidden=true;lo.hidden=true}
   setWM();updateSync();
 }
 document.getElementById('logout').onclick=()=>{if(confirm('다른 학생으로 접속하려면 나가기를 누르세요.\n(진행 기록은 저장되어 있습니다)')){user=null;prog=null;setHeader();viewLogin()}};
 
 /* ---------- 로그인 ---------- */
 function viewLogin(){
+  const lastGC=LS.get('dhh_last_gc',{g:1,c:1});
   app.innerHTML=`
   <section class="card">
     <span class="tag">1회차</span><span class="tag cu">스마트팜 제작 기초</span>
@@ -216,24 +236,30 @@ function viewLogin(){
     <p class="mute">전기가 흐르는 길을 이해하고, 마지막에는 내가 만든 스마트팜 모형의 배선을 직접 연결해 봅니다. 오늘은 그 첫걸음입니다.</p>
   </section>
   <section class="card">
-    <h2>학번과 이름을 입력하세요</h2>
+    <h2>학년·반·번호와 이름을 선택하세요</h2>
     <form id="f" autocomplete="off">
-      <label for="sid">학번</label>
-      <input id="sid" type="tel" inputmode="numeric" maxlength="6" placeholder="예: 20101">
+      <div class="grid3">
+        <div><label for="gr">학년</label><select id="gr">${[1,2,3].map(n=>`<option value="${n}"${n===lastGC.g?' selected':''}>${n}학년</option>`).join('')}</select></div>
+        <div><label for="cl">반</label><select id="cl">${Array.from({length:20},(_,i)=>i+1).map(n=>`<option value="${n}"${n===lastGC.c?' selected':''}>${n}반</option>`).join('')}</select></div>
+        <div><label for="nu">번호</label><select id="nu"><option value="">선택</option>${Array.from({length:45},(_,i)=>i+1).map(n=>`<option value="${n}">${n}번</option>`).join('')}</select></div>
+      </div>
       <label for="nm">이름</label>
       <input id="nm" type="text" maxlength="10" placeholder="예: 홍길동">
       <div class="err" id="err"></div>
       <button class="btn" type="submit">시작하기 ▶</button>
     </form>
-    <p class="small mute">내 기록은 선생님의 시트에 저장되어 수행평가와 생활기록부에 반영됩니다. 본인의 학번과 이름으로 접속하세요.</p>
+    <p class="small mute">내 기록은 선생님의 시트에 저장되어 수행평가와 생활기록부에 반영됩니다. 본인의 학년·반·번호와 이름으로 접속하세요.</p>
   </section>`;
   document.getElementById('f').onsubmit=async e=>{
     e.preventDefault();
-    const sid=document.getElementById('sid').value.trim(),nm=document.getElementById('nm').value.trim();
+    const g=+document.getElementById('gr').value,c=+document.getElementById('cl').value,n=+document.getElementById('nu').value,nm=document.getElementById('nm').value.trim();
     const err=document.getElementById('err');
-    if(!/^\d{4,6}$/.test(sid)){err.textContent='학번은 숫자 4~6자리로 입력하세요.';return}
+    if(!n){err.textContent='번호를 선택하세요.';return}
     if(!/^[가-힣a-zA-Z]{2,10}$/.test(nm)){err.textContent='이름을 한글로 정확히 입력하세요.';return}
-    user={sid:sid,name:nm};
+    const label=g+'학년 '+c+'반 '+n+'번';
+    if(!confirm(label+' '+nm+'(이)가 맞나요?\n잘못 선택하면 다른 학생의 기록이 됩니다.'))return;
+    LS.set('dhh_last_gc',{g:g,c:c});
+    user={grade:g,cls:c,num:n,sid:String(g)+String(c).padStart(2,'0')+String(n).padStart(2,'0'),name:nm,label:label};
     prog=LS.get(pkey(),null)||{steps:{}};
     setHeader();
     app.innerHTML='<section class="card"><p>기록을 불러오는 중…</p></section>';
@@ -348,9 +374,9 @@ function termSVG(id,x,y,kind,label){return `<g class="term ${kind}" data-t="${id
 function wirePath(a,b){const s=70;return `M${a[0]} ${a[1]} C${a[0]} ${a[1]+s} ${b[0]} ${b[1]+s} ${b[0]} ${b[1]}`}
 
 function viewGame1(){
-  const t0=Date.now();let r=0,mistakes=0;
+  const t0=Date.now();let r=0,mistakes=0,clean=0;
   function round(){
-    const R=G1[r];
+    const R=G1[r];const m0=mistakes;
     const pos=Object.assign({},POS);R.lamps.forEach(l=>{pos[l.id+'a']=l.a;pos[l.id+'b']=l.b});
     let wires=[],sel=null,drag=null,moved=false,locked=false,wasShort=false;
     app.innerHTML=topNav()+`<section class="card">
@@ -387,11 +413,11 @@ function viewGame1(){
       else if(!locked&&sel){msg.innerHTML='<div class="note tip">이어질 다음 단자를 눌러 주세요.</div>'}
       else if(!locked){msg.innerHTML=''}
       if(!locked&&!res.short&&R.lamps.every(l=>res.lit.has(l.id))){
-        locked=true;
+        locked=true;if(mistakes===m0)clean++;
         msg.innerHTML=`<div class="note good">✓ 성공! ${R.done}</div><div class="row"><button class="btn cu" id="nxt">${r<G1.length-1?'다음 문제 →':'게임 1 통과 ✓'}</button></div>`;
         document.getElementById('nxt').onclick=()=>{
           if(r<G1.length-1){r++;round()}
-          else{if(!isDone('game1')||true)finishStep('game1',{tries:G1.length,mistakes:mistakes,seconds:secSince(t0),detail:'합선'+mistakes+'회'});viewHub()}
+          else{if(!isDone('game1')||true)finishStep('game1',{topics:{circuit:{ok:G1.length,wrong:0},safety:{ok:clean,wrong:mistakes}},tries:G1.length,mistakes:mistakes,seconds:secSince(t0),detail:'합선'+mistakes+'회'});viewHub()}
         };
       }
     }
@@ -463,9 +489,9 @@ function circuitSVG(fault,fixed){
   </svg>`;
 }
 function viewGame2(){
-  const t0=Date.now();let r=0,mistakes=0;
+  const t0=Date.now();let r=0,mistakes=0,clean=0;
   function round(){
-    const R=G2[r];let solved=false;
+    const R=G2[r];let solved=false;const m0=mistakes;
     app.innerHTML=topNav()+`<section class="card"><span class="tag">게임 2 · ${r+1} / ${G2.length}</span><h2>어디가 문제일까요?</h2>
       <p>${R.sym}</p><div id="stage">${circuitSVG(R.fault,false)}</div><div id="msg"></div></section>`;
     bindBack();
@@ -473,9 +499,9 @@ function viewGame2(){
     stage.addEventListener('click',e=>{
       const h=e.target.closest&&e.target.closest('.hs');if(!h||solved)return;
       if(h.dataset.h===R.fault){
-        solved=true;stage.innerHTML=circuitSVG(R.fault,true);
+        solved=true;if(mistakes===m0)clean++;stage.innerHTML=circuitSVG(R.fault,true);
         msg.innerHTML=`<div class="note good">✓ 정답! 고쳤더니 전구가 켜졌어요.<br>${R.why}</div><div class="row"><button class="btn cu" id="nxt">${r<G2.length-1?'다음 문제 →':'게임 2 통과 ✓'}</button></div>`;
-        document.getElementById('nxt').onclick=()=>{if(r<G2.length-1){r++;round()}else{finishStep('game2',{tries:G2.length,mistakes:mistakes,seconds:secSince(t0),detail:'오답'+mistakes+'회'});viewHub()}};
+        document.getElementById('nxt').onclick=()=>{if(r<G2.length-1){r++;round()}else{finishStep('game2',{topics:{fault:{ok:clean,wrong:mistakes}},tries:G2.length,mistakes:mistakes,seconds:secSince(t0),detail:'오답'+mistakes+'회'});viewHub()}};
       }else{
         mistakes++;h.classList.remove('wrong');void h.getBoundingClientRect();h.classList.add('wrong');
         msg.innerHTML='<div class="note bad">그곳은 정상이에요. 문제를 다시 읽고 다른 곳을 살펴보세요.</div>';
@@ -497,7 +523,7 @@ const G3=[
   {e:'🔌',t:'멀티탭 구멍에서 나오는 전기',a:'AC',x:'멀티탭은 콘센트 전기를 그대로 나눠 주니까 교류예요.'}
 ];
 function viewGame3(){
-  const t0=Date.now();let mistakes=0;const done=new Set();
+  const t0=Date.now();let mistakes=0;const done=new Set(),bad=new Set();
   const order=shuffle(G3.map((_,i)=>i),hash(user.sid+'g3'));
   app.innerHTML=topNav()+`<section class="card"><span class="tag">게임 3</span><h2>교류(AC)일까, 직류(DC)일까?</h2>
     <p class="mute">카드마다 알맞은 버튼을 눌러 보세요. 모두 맞히면 통과예요.</p>
@@ -515,10 +541,10 @@ function viewGame3(){
       document.getElementById('pb').style.width=Math.round(done.size/G3.length*100)+'%';
       if(done.size===G3.length){
         document.getElementById('msg').innerHTML='<div class="note good">✓ 모두 맞혔어요! 12V 아답터는 입력(교류)을 출력(직류)으로 바꿔 주는 부품이에요.</div><div class="row"><button class="btn cu" id="fin">게임 3 통과 ✓</button></div>';
-        document.getElementById('fin').onclick=()=>{finishStep('game3',{tries:G3.length,mistakes:mistakes,seconds:secSince(t0),detail:'오답'+mistakes+'회'});viewHub()};
+        document.getElementById('fin').onclick=()=>{finishStep('game3',{topics:{acdc:{ok:G3.length-bad.size,wrong:mistakes}},tries:G3.length,mistakes:mistakes,seconds:secSince(t0),detail:'오답'+mistakes+'회'});viewHub()};
       }
     }else{
-      mistakes++;it.classList.remove('shake');void it.offsetWidth;it.classList.add('shake');
+      mistakes++;bad.add(it.dataset.i);it.classList.remove('shake');void it.offsetWidth;it.classList.add('shake');
       const ex=it.querySelector('.exp');ex.hidden=false;ex.style.color='#7a1f15';ex.textContent='다시 생각해 보세요. 방향이 일정하면 직류, 계속 바뀌면 교류예요.';
     }
   });
@@ -536,7 +562,7 @@ const QS=[
 ];
 function viewSheet(){
   const t0=Date.now();
-  let i=0,firstOk=0;const wrongs={};let totalTries=0;
+  let i=0,firstOk=0;const wrongs={};let totalTries=0;const tp={};TOPICS.forEach(k=>tp[k]={ok:0,wrong:0});
   function show(){
     const Q=QS[i];
     const opts=shuffle(Q.o.map((t,k)=>({t:t,c:k===0})),hash(user.sid+'q'+i));
@@ -549,12 +575,12 @@ function viewSheet(){
       const b=e.target.closest('.opt');if(!b||solved||b.disabled)return;
       attempts++;totalTries++;
       if(opts[+b.dataset.k].c){
-        solved=true;b.classList.add('good');if(attempts===1)firstOk++;
+        solved=true;b.classList.add('good');if(attempts===1){firstOk++;tp[QT[i]].ok++}
         document.getElementById('opts').querySelectorAll('.opt').forEach(x=>x.disabled=true);
         document.getElementById('msg').innerHTML=`<div class="note good">✓ 정답! ${Q.x}</div><div class="row"><button class="btn cu" id="nx">${i<QS.length-1?'다음 문항 →':'제출하기 ✓'}</button></div>`;
         document.getElementById('nx').onclick=()=>{if(i<QS.length-1){i++;show()}else finish()};
       }else{
-        wrongs['q'+(i+1)]=(wrongs['q'+(i+1)]||0)+1;
+        wrongs['q'+(i+1)]=(wrongs['q'+(i+1)]||0)+1;tp[QT[i]].wrong++;
         b.classList.add('bad');b.disabled=true;
         document.getElementById('msg').innerHTML=`<div class="note bad">아쉬워요. 힌트: ${Q.h}</div>`;
       }
@@ -562,13 +588,20 @@ function viewSheet(){
   }
   function finish(){
     const detail=Object.keys(wrongs).map(k=>k+':'+wrongs[k]).join(',')||'오답없음';
-    finishStep('sheet',{score:firstOk,tries:totalTries,mistakes:totalTries-QS.length,seconds:secSince(t0),detail:detail});
+    const tt={};TOPICS.forEach(k=>{if(tp[k].ok+tp[k].wrong>0)tt[k]=tp[k]});
+    finishStep('sheet',{topics:tt,score:firstOk,tries:totalTries,mistakes:totalTries-QS.length,seconds:secSince(t0),detail:detail});
     viewDone();
   }
   show();
 }
 
 /* ---------- 완료 ---------- */
+function topicTable(){
+  const t=sessionTopics();
+  if(!t)return '';
+  const rows=TOPICS.filter(k=>t[k]).map(k=>`<tr><td>${TOPIC_LABEL[k]}</td><td>${t[k].ok}</td><td>${t[k].wrong}</td></tr>`).join('');
+  return rows?`<h2 style="margin-top:16px">주제별 결과</h2><table class="tp"><tr><th>주제</th><th>정답</th><th>오답</th></tr>${rows}</table>`:'';
+}
 function viewDone(){
   const g=k=>prog.steps[k]||{};
   const sec=STEPS.reduce((a,k)=>a+(g(k).seconds||0),0);
@@ -581,6 +614,7 @@ function viewDone(){
       <div><span class="small mute">게임 3 오답</span><b>${g('game3').mistakes!=null?g('game3').mistakes:'-'}회</b></div>
       <div><span class="small mute">학습지 첫 시도 정답</span><b>${sc!=null?sc:'-'} / ${TOTAL_Q}</b></div>
     </div>
+    ${topicTable()}
     <p class="small mute" style="margin-top:12px">기록 상태는 위쪽 표시를 확인하세요. '전송 대기'가 보이면 인터넷에 연결한 뒤 이 페이지를 열어 두세요.</p>
     <div class="row" style="margin-top:8px"><button class="btn sub" id="re">전송 다시 시도</button><button class="btn" id="hb">지도로 돌아가기</button></div></section>`;
   bindBack();
