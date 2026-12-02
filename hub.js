@@ -302,8 +302,8 @@ function classTable(j){
   const top=(j.topics||[]).slice().sort((a,b)=>a.acc-b.acc);
   return `<div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:10px"><span class="chip">학생 ${st.length}명</span><span class="chip">평균 XP ${Math.round(avg(st.map(s=>s.xp))||0)}</span><span class="chip">평균 정답률 ${avg(st.map(s=>s.acc))===''?'-':Math.round(avg(st.map(s=>s.acc))*100)+'%'}</span></div>
   ${top.length?`<div class="cgroup"><h4>📉 이 반이 어려워한 주제 (정답률 낮은 순)</h4><div class="copts">${top.slice(0,6).map(t=>`<span class="copt" style="cursor:default">${E(t.label)} ${pct(t.acc)}</span>`).join('')}</div></div>`:''}
-  <div style="overflow:auto"><table class="tbl"><thead><tr><th>순위</th><th>번호</th><th>이름</th><th>레벨</th><th>XP</th><th>전체 정답률</th>${ses.map(s=>`<th>${s}회</th>`).join('')}<th>완료 단계</th></tr></thead><tbody>
-  ${st.map(s=>`<tr><td><b>${s.rank}</b></td><td>${s.n}</td><td class="l">${E(s.name)}</td><td class="l">${E(s.level)}</td><td>${s.xp}</td><td>${pct(s.acc)}</td>${ses.map(k=>`<td>${pct((s.sesAcc||{})[k])}</td>`).join('')}<td>${s.done}</td></tr>`).join('')}</tbody></table></div>`;
+  <div style="overflow:auto"><table class="tbl"><thead><tr><th>순위</th><th>번호</th><th>이름</th><th>레벨</th><th>XP</th><th>전체 정답률</th>${ses.map(s=>`<th>${s}회</th>`).join('')}<th>복습 XP</th><th>완료 단계</th></tr></thead><tbody>
+  ${st.map(s=>`<tr><td><b>${s.rank}</b></td><td>${s.n}</td><td class="l">${E(s.name)}</td><td class="l">${E(s.level)}</td><td>${s.xp}</td><td>${pct(s.acc)}</td>${ses.map(k=>`<td>${pct((s.sesAcc||{})[k])}</td>`).join('')}<td>${s.rv||0}</td><td>${s.done}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 
@@ -322,7 +322,7 @@ const LIST='electric.html';
 const oUS=window.updateSync;if(oUS)window.updateSync=function(){const r=oUS.apply(this,arguments);if(isGuest()){const el=document.getElementById('sync');if(el){el.textContent='체험 모드 · 기록 안 됨';el.className='chip warn'}}return r};
 function enterGuest(){
   const prevU=get('dhh_user',null),prevGC=get('dhh_last_gc',null);
-  ['dhh_e'+SES+'_guest','dhh_xpb_guest','dhh_xps_guest'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  ['dhh_e'+SES+'_guest','dhh_xpb_guest','dhh_xps_guest','dhh_rv_guest'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   try{loginAs({grade:0,cls:0,num:0,sid:'guest',name:'체험',label:'🧪 체험 모드'})}catch(e){}
   set('dhh_user',prevU);if(prevGC)set('dhh_last_gc',prevGC);
   try{setHeader();updateSync()}catch(e){}

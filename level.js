@@ -20,6 +20,7 @@
     for(let k=1;k<=MAXS;k++){
       const p=get('dhh_e'+k+'_'+u.sid,null);let sx=0;
       STEPS_.forEach(s=>{const id=k+'-'+s;const v=Math.max(stepXP(s,p&&p.steps&&p.steps[s]),best[id]||0);if(v>(best[id]||0))best[id]=v;sx+=v});
+      const rv=get('dhh_rv_'+u.sid,{});let rx=0;for(const q in rv)if(q.split('-')[0]==String(k))rx+=rv[q].xp||0;rx=Math.round(Math.min(60,rx));sx+=rx;
       if(sx)ses[k]=sx;xp+=sx;
     }
     set(bkey(),best);return {xp,ses};
@@ -63,7 +64,7 @@
     return `<section class="box lvcard" style="--lvc:${L.col}">${badge(L,72)}<div style="flex:1;min-width:0">
       <span class="chip">내 레벨</span><h2 style="margin:6px 0 0">${L.icon} Lv.${L.no} ${L.name}</h2>
       <div class="lvbar"><em style="width:${L.pct}%"></em></div>
-      <p class="mute" style="margin:0">${L.next!=null?`다음 레벨까지 <b>${L.next-L.xp} XP</b> · 오답 없이 풀면 XP가 더 많아요`:'최고 레벨이에요!'}</p>
+      <p class="mute" style="margin:0">${L.next!=null?`다음 레벨까지 <b>${L.next-L.xp} XP</b> · 오답 없이 풀면 XP가 더 많아요 · <b>복습 문제</b>로 회차마다 +60 XP 더`:'최고 레벨이에요!'}</p>
       <div class="lvses">${ses}<span style="cursor:pointer;background:#2b2620;color:#fff" onclick="(function(){var b=document.querySelector('.side [data-nav=char]');if(b)b.click()})()">🧑‍🔧 내 캐릭터 꾸미기 →</span></div></div></section>`;
   }
   function showInfo(){
@@ -101,6 +102,8 @@
       const b=Math.max(total().xp,a+gain);
       if(gain){toast('+'+gain+' XP');const la=lvOf(a),lb=lvOf(b);if(lb.no>la.no)setTimeout(()=>levelUp(lb),700)}else toast('기록 저장 · 최고 기록 유지');chip()}}catch(e){}
     return r};
-  window.DHH_LEVEL={total,lvOf,refresh};
+  function afterGain(a,gain){if(!gain){chip();return}const sv=get(srvKey(),0)||0;if(sv)set(srvKey(),sv+gain);
+    const b=Math.max(total().xp,a+gain);toast('+'+gain+' XP');const la=lvOf(a),lb=lvOf(b);if(lb.no>la.no)setTimeout(()=>levelUp(lb),500);chip()}
+  window.DHH_LEVEL={total,lvOf,refresh,afterGain};
   if(U()){chip();pull()}
 })();
