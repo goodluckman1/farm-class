@@ -60,6 +60,8 @@ const CAT={power:'전원',protect:'보호·안전',ctrl:'조작·제어',load:'�
 const PD={
  outlet:{cat:'power',farm:0,spec:'단상 220V 60Hz 교류(AC)',how:'플러그를 끝까지 꽂아요. 문어발 연결은 피해요.',check:'콘센트가 뜨겁거나 그을렸으면 사용을 멈추고 선생님께 알려요.'},
  plug220:{cat:'power',farm:1,spec:'3선 코드: L(갈색)·N(파랑)·PE(녹황)',termNote:'L=전압이 있는 선 · N=돌아오는 선 · ⏚(PE)=접지',how:'제어함 쪽에서는 L·N을 누전차단기 입력(위)에, PE는 접지 단자대에 물려요.',check:'피복이 벗겨진 곳, 눌린 곳이 없는지 손으로 훑어 확인해요.'},
+ power15:{cat:'power',farm:1,spec:'OUTPUT DC 15V (예: 1A 이상)',termNote:'빨강 + · 검정 −',how:'투야 보드 입력+·입력−에 연결해요. 펌프 −(검정)도 입력−에 함께 물려요.',check:'멀티미터 DC V로 15V 근처가 나오는지 확인해요.'},
+ led220:{cat:'load',farm:1,spec:'AC 220V 약 20W · 전원선 갈색(L)·파랑(N)',termNote:'갈색 L = 끊어서 COM1·NO1 · 파랑 N = 그대로',how:'갈색선만 잘라 한쪽은 COM1, 한쪽은 NO1에 물려요. 파랑선은 콘센트에서 바로 성장등으로.',check:'잘린 끝이 단자 밖으로 나오지 않게 끝까지 넣고 조였는지 확인해요. 작업은 플러그를 뽑고!'},
  elb:{cat:'protect',farm:1,spec:'30mA 감도, 0.03초 이내 차단 · 정격 전류 예: 20A',termNote:'위쪽 L·N = 입력(전원 쪽), 아래쪽 L·N = 출력(부하 쪽)',how:'스마트팜 제어함 맨 앞에 달아요. 모든 220V 부품은 이 뒤에 연결해요.',check:'TEST 버튼을 눌러 레버가 내려가면 정상. 한 달에 한 번 확인해요.'},
  fuse:{cat:'protect',farm:0,spec:'정격 1A (유리관/블레이드형)',how:'전원 + 바로 뒤, 지켜 줄 회로 앞에 직렬로 넣어요.',check:'안쪽 가는 선이 끊겼는지 눈으로 보거나 멀티미터 도통(삐–)으로 확인해요.'},
  smps:{cat:'power',farm:1,spec:'입력 AC 220V → 출력 DC 12V, 예: 5A(60W)',termNote:'L·N·⏚ = 220V 입력 · V+·V− = 12V 출력',how:'누전차단기 출력 → L·N, 접지선 → ⏚. 출력 V+·V−에서 12V 부품들의 전원을 나눠요.',check:'출력 전압을 멀티미터 DC V로 재서 12V 근처(11.5~12.5V)인지 확인해요. 필요하면 V.ADJ로 조정.'},
@@ -70,11 +72,11 @@ const PD={
  switch:{cat:'ctrl',farm:1,spec:'토글/로커 스위치, 접점 정격 예: 10A 250V',how:'전원 + 쪽(220V는 L선 쪽)에 직렬로 달아요.',check:'켜짐일 때 도통(삐–), 꺼짐일 때 끊김인지 멀티미터로 확인해요.'},
  relay:{cat:'ctrl',farm:1,spec:'코일 DC 5V 또는 12V · 접점 10A 250V',termNote:'A1·A2 = 코일 · COM = 공통 · NO = A접점(평소 열림) · NC = B접점(평소 닫힘)',how:'제어 회로(작은 전기)는 코일에, 부하 회로(큰 전기)는 COM→NO→부하로 연결해요.',check:'코일에 전기를 주면 "딸깍" 소리. COM–NO가 도통으로 바뀌는지 확인해요.'},
  relay2ch:{cat:'ctrl',farm:0,spec:'코일 12V, 채널 2개, 접점 10A',termNote:'VCC·GND = 모듈 전원 · IN1·IN2 = 신호 · COM/NO/NC 1·2 = 출력 접점',how:'모듈 전원과 부하 전원을 나눠 생각해요. 신호가 들어오면 해당 채널 LED가 켜져요.',check:'IN 단자에 신호를 줬을 때 채널 LED와 딸깍 소리를 확인해요.'},
- tuya2ch:{cat:'ctrl',farm:1,spec:'DC 7~32V 전원 · 와이파이 2.4GHz · 릴레이 2CH 10A',termNote:'DC+·DC− = 보드 전원 · S1·S2·GND = 수동 스위치 입력 · COM/NO/NC 1·2 = 출력 접점',how:'① DC+·DC−에 12V ② COM1·COM2에 12V+ ③ NO1→펌프+, NO2→성장등+ ④ 부하 −는 12V−로 ⑤ 앱(Smart Life)에 등록 ⑥ S1–GND에 수동 스위치.',check:'앱에서 CH1·CH2를 눌러 딸깍 소리와 부하 작동을 확인해요. 와이파이가 5GHz면 연결이 안 돼요.'},
+ tuya2ch:{cat:'ctrl',farm:1,spec:'입력 AC/DC 7~32V(우리는 15V) · 와이파이 2.4GHz · 릴레이 2CH 10A 250V',termNote:'입력+·입력− = 보드 전원(보드의 밥) · COM/NO/NC 1·2 = 채널 접점(보드 속 스위치, 스스로 전기 없음)',how:'① 15V 아답터 빨강 → 입력+, 검정 → 입력− ② CH1: 220V 성장등 갈색(L)을 잘라 COM1·NO1, 파랑(N)은 그대로 ③ CH2: 입력+ → COM2 점퍼, NO2 → 펌프 빨강, 펌프 검정 → 입력− ④ 앱(Smart Life) 등록 후 CH1·CH2 확인',check:'앱(또는 보드 위 Manual R1·R2 버튼)으로 딸깍 소리와 성장등·펌프 작동을 확인해요. 입력에는 220V를 절대 넣지 않아요. 와이파이가 5GHz면 연결이 안 돼요. 보드 속 릴레이는 SRD-05VDC(코일 5V, 접점 10A 250VAC).'},
  tuya:{cat:'ctrl',farm:0,spec:'와이파이 모듈 · 신호 출력',how:'모듈 신호를 릴레이 모듈의 IN에 연결하는 방식이에요. 요즘은 릴레이가 같이 붙은 2CH 보드를 많이 써요.',check:'앱에 온라인으로 뜨는지 먼저 확인해요.'},
  lamp:{cat:'load',farm:0,spec:'12V 6W (0.5A, 약 24Ω)',how:'+·− 구분 없이 연결해요.',check:'켜진 뒤에는 뜨거워요. 식은 뒤 만져요.'},
- pump:{cat:'load',farm:1,spec:'DC 12V 0.5A (6W)',termNote:'+ 빨간 선 · − 검은 선',how:'투야 보드 NO1에서 +를 받고 −는 12V−로. 물 없이 오래 돌리면 고장나요(공회전 금지).',check:'물통에 잠긴 상태에서 앱으로 켜서 물이 올라오는지 확인해요.'},
- growled:{cat:'load',farm:1,spec:'DC 12V 1A (12W) · 빨강+파랑 LED',termNote:'+ / − 극성 있음',how:'투야 보드 NO2에서 +를 받고 −는 12V−로. 극성을 바꾸면 켜지지 않아요.',check:'켜지지 않으면 극성(+/−)부터 확인해요.'},
+ pump:{cat:'load',farm:1,spec:'370 펌프 DC 12~15V (분무용)',termNote:'+ 빨간 선 · − 검은 선',how:'투야 보드 NO2에서 +(빨강)를 받고 −(검정)는 입력−로. 물 없이 오래 돌리면 고장나요(공회전 금지).',check:'물통에 잠긴 상태에서 앱으로 켜서 물이 올라오는지 확인해요.'},
+ growled:{cat:'load',farm:0,spec:'DC 12V 1A (12W) · 빨강+파랑 LED',termNote:'+ / − 극성 있음',how:'투야 보드 NO2에서 +를 받고 −는 12V−로. 극성을 바꾸면 켜지지 않아요.',check:'켜지지 않으면 극성(+/−)부터 확인해요.'},
  led:{cat:'load',farm:0,spec:'빨강 LED 약 2V 20mA',termNote:'긴 다리 = +(애노드), 짧은 다리 = −(캐소드)',how:'반드시 저항과 직렬로 연결해요. 12V에는 470Ω 정도.',check:'거꾸로 꽂으면 안 켜져요(고장은 아님).'},
  heater:{cat:'load',farm:0,spec:'DC 12V 36W (3A)',how:'전류가 크니 굵은 전선(예: 1.5sq 이상)으로 연결해요.',check:'선이 뜨거워지면 즉시 끄고 전선 굵기를 확인해요.'},
  lamp220:{cat:'load',farm:0,spec:'AC 220V 60W',termNote:'L·N·⏚',how:'스위치는 L선 쪽에, 금속 몸체는 접지(⏚)에 연결해요.',check:'전구를 갈 때는 차단기를 내리고 작업해요.'},
@@ -98,7 +100,7 @@ function partDetail(k){
   const d=document.createElement('div');d.className='pdet';
   d.innerHTML=`<div><div class="big">${window.PART_SVG[k]}</div><div>
     <span class="chip">${E(CAT[D.cat])}</span>${D.farm?' <span class="chip" style="background:#1d5a38;color:#fff">스마트팜에서 사용</span>':''}
-    <h3>${E(M.name||k)}</h3><p style="margin:4px 0 0">${E(M.role||'')}</p>
+    <h3>${E(M.name||k)}</h3><p style="margin:4px 0 0">${E((M.role||'').replace(/<[^>]+>/g,''))}</p>
     <dl><dt>규격</dt><dd>${E(D.spec)}</dd>
     ${terms.length?`<dt>단자</dt><dd>${terms.map(t=>`<span class="term">${E(t)}</span>`).join('')}${D.termNote?`<br><span class="small">${E(D.termNote)}</span>`:''}</dd>`:(D.termNote?`<dt>단자</dt><dd class="small">${E(D.termNote)}</dd>`:'')}
     <dt>연결·사용</dt><dd>${E(D.how)}</dd><dt>점검</dt><dd>${E(D.check)}</dd>
@@ -259,7 +261,7 @@ const PREP={
  1:{t:'1회차 · 전기의 길, 회로',prep:['12V 전원(또는 12V 아답터)과 전구 2개','토글 스위치, 1A 퓨즈, 악어 클립 점퍼선','고장 회로 시연용: 끊어진 퓨즈·느슨한 선'],safe:['합선(+·− 직결) 시 바로 전원을 끄게 지도','젖은 손으로 콘센트·아답터 만지지 않기'],check:['직렬과 병렬에서 한 전구를 빼면 어떻게 되는지 말할 수 있는가','아답터 명판의 OUTPUT을 읽을 수 있는가']},
  2:{t:'2회차 · 옴의 법칙',prep:['멀티미터(전압·저항·전류 모드 확인)','가변저항, 빨간 LED, 저항 47Ω·470Ω·4.7kΩ','명판 읽기용 아답터 실물 3~4개'],safe:['멀티미터 전류 모드로 전압을 재지 않기(퓨즈 손상)','LED는 반드시 저항과 함께'],check:['V=I×R로 LED 저항(470Ω)을 고를 수 있는가','전력 W=V×A로 아답터 용량을 판단하는가']},
  3:{t:'3회차 · 220V 배선과 보호',prep:['전선 샘플(0.75sq·1.5sq·2.5sq)','누전차단기(ELB) 실물, TEST 버튼 시연','SMPS 12V와 접지 단자대'],safe:['220V 결선은 교사 시연만, 학생 직접 결선 금지','작업 전 차단기 OFF 확인, 검전기 사용'],check:['L·N·PE 색과 역할을 구분하는가','스위치가 L선 쪽에 있어야 하는 이유를 말하는가']},
- 4:{t:'4회차 · 릴레이와 투야',prep:['5V·12V 릴레이, 12V 물펌프(물통), LED 성장등','투야 2CH 와이파이 릴레이 보드 + 수동 스위치','교실 와이파이 2.4GHz 확인, Smart Life 앱 사전 등록'],safe:['펌프 공회전(물 없이 작동) 금지','릴레이 코일 전압(5V/12V) 확인 후 전원 투입'],check:['NO(A접점)·NC(B접점)를 구분하는가','앱이 끊겨도 S1 수동 스위치로 켤 수 있게 결선했는가']}
+ 4:{t:'4회차 · 릴레이와 투야',prep:['5V·12V 릴레이, 370 펌프(물통), 220V LED 성장등','투야 2CH 와이파이 릴레이 보드 + 15V 아답터','교실 와이파이 2.4GHz 확인, Smart Life 앱 사전 등록'],safe:['220V 성장등 결선은 플러그를 뽑고 작업, 잘린 갈색선 끝 노출 금지','입력에는 15V만 — 220V를 입력에 넣지 않기','펌프 공회전(물 없이 작동) 금지'],check:['입력(보드 전원)과 채널(접점)의 차이를 말할 수 있는가','CH1은 갈색(L)을 끊어 COM1·NO1에 물렸는가','COM2에 입력+ 점퍼를 연결한 이유를 설명하는가']}
 };
 const pinKey='dhh_tpin';
 function pct(v){if(v===''||v==null)return '<span class="mute">-</span>';const p=Math.round(v*100);const c=p>=85?'#cfe9d6':p>=70?'#fff3df':'#f4c7c0';return `<span class="acc" style="background:${c}">${p}%</span>`}

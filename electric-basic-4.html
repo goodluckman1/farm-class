@@ -427,34 +427,49 @@ Object.assign(PARTS,{
       return {svg:s,terms:{VCC:{x:x+6,y:y+80,z:4,pol:'+',kind:'dc',label:'VCC'},GND:{x:x+26,y:y+80,z:4,pol:'-',kind:'dc',label:'GND'},IN1:{x:x+46,y:y+80,z:4,pol:'sig',kind:'dc',label:'IN1'},IN2:{x:x+66,y:y+80,z:4,pol:'sig',kind:'dc',label:'IN2'},
         NO1:{x:x+96,y:y+80,z:4,pol:'',kind:'any',label:'NO1'},COM1:{x:x+118,y:y+80,z:4,pol:'',kind:'any',label:'COM1'},NC1:{x:x+140,y:y+80,z:4,pol:'',kind:'any',label:'NC1'},
         NO2:{x:x+190,y:y+64,z:4,pol:'',kind:'any',label:'NO2'},COM2:{x:x+190,y:y+42,z:4,pol:'',kind:'any',label:'COM2'},NC2:{x:x+190,y:y+20,z:4,pol:'',kind:'any',label:'NC2'}},top:[x+95,y+40,36]}}},
-  tuya2ch:{name:'투야 2CH 와이파이 릴레이',short:'투야 2CH',role:'와이파이 칩과 릴레이 2개가 한 보드에 들어 있어요. DC+·DC−로 전원(7~32V)을 넣으면 스마트폰 앱으로 CH1·CH2를 켜고 꺼요. S1·S2 입력에 바깥 스위치를 GND와 연결하면 손으로도 켤 수 있어요.',life:'스마트 플러그, 스마트팜 모형의 펌프·성장등 원격 제어.',warn:'와이파이(2.4GHz)가 끊기면 앱 명령이 안 와요. 그래서 S1·S2 수동 입력을 함께 쓰면 좋아요. 접점 정격(예: 10A)을 넘지 않게!',
-    draw(p){const x=p.wx,y=p.wy,c1=!!p.st.c1,c2=!!p.st.c2,pw=!!p.st.pw;let s=shadow(x,y,200,90)+box(x,y,0,200,90,6,['#2f6b4f','#255a42','#1f4d38']);
-      s+=box(x+10,y+12,6,42,30,10,['#f4f4f4','#d9d9d9','#c9c9c9']);
-      const wc=P(x+31,y+27,16);s+=`<g transform="translate(${wc[0]} ${wc[1]-3})"><path d="M-9 0a12 12 0 0 1 18 0M-5 4a7 7 0 0 1 10 0" fill="none" stroke="${pw?'#ff6a00':'#aaa'}" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="8" r="2" fill="${pw?'#ff6a00':'#aaa'}"/></g>`;
-      s+=`<g transform="${fL(x+10,y+42,16)}"><text x="21" y="9" font-size="6.5" font-weight="900" text-anchor="middle" fill="#ff6a00">tuya</text></g>`;
-      s+=box(x+75,y+12,6,40,34,30,RLY_BLUE)+box(x+135,y+12,6,40,34,30,RLY_BLUE);
-      s+=`<g transform="${fT(x+75,y+12,36)}"><text x="20" y="20" font-size="9" font-weight="900" text-anchor="middle" fill="#123">CH1</text></g><g transform="${fT(x+135,y+12,36)}"><text x="20" y="20" font-size="9" font-weight="900" text-anchor="middle" fill="#123">CH2</text></g>`;
-      [[x+95,c1],[x+155,c2],[x+60,pw]].forEach(([cx,on],i)=>{const l=P(cx,y+56,7);s+=`<circle cx="${l[0]}" cy="${l[1]}" r="4" fill="${on?(i===2?'#3cff7a':'#ff4a3a'):'#3a2a2a'}" stroke="#2b2620" stroke-width="1.2"/>`});
-      s+=box(x+4,y+74,6,98,14,7,['#2f6fd6','#2458b0','#1d4a95'])+box(x+112,y+74,6,60,14,7,['#2f6fd6','#2458b0','#1d4a95'])+box(x+184,y+26,6,14,60,7,['#2f6fd6','#2458b0','#1d4a95']);
-      return {svg:s,terms:{DCp:{x:x+10,y:y+88,z:10,pol:'+',kind:'dc',label:'DC+'},DCn:{x:x+30,y:y+88,z:10,pol:'-',kind:'dc',label:'DC−'},GND:{x:x+52,y:y+88,z:10,pol:'-',kind:'dc',label:'GND'},S1:{x:x+72,y:y+88,z:10,pol:'sig',kind:'any',label:'S1'},S2:{x:x+92,y:y+88,z:10,pol:'sig',kind:'any',label:'S2'},
-        NO1:{x:x+120,y:y+88,z:10,pol:'',kind:'any',label:'NO1'},COM1:{x:x+142,y:y+88,z:10,pol:'',kind:'any',label:'COM1'},NC1:{x:x+164,y:y+88,z:10,pol:'',kind:'any',label:'NC1'},
-        NO2:{x:x+198,y:y+78,z:10,pol:'',kind:'any',label:'NO2'},COM2:{x:x+198,y:y+56,z:10,pol:'',kind:'any',label:'COM2'},NC2:{x:x+198,y:y+34,z:10,pol:'',kind:'any',label:'NC2'}},top:[x+100,y+40,36]}}},
+  tuya2ch:{name:'투야 2CH 와이파이 릴레이',short:'투야 2CH',role:'와이파이 칩과 릴레이 2개가 한 보드에 들어 있어요. <b>입력</b>(AC/DC 7~32V)은 보드를 살리는 전원 자리, <b>채널 CH1·CH2</b>(COM·NO·NC)는 보드 속 스위치 두 개예요. 채널은 전기를 만들지 않고, 들어온 전기를 지나가게 할지 말지만 정해요.',life:'스마트 플러그, 스마트팜 모형의 펌프·성장등 원격 제어.',warn:'입력에는 7~32V만! 220V는 채널(COM·NO) 쪽에만 연결해요. 와이파이는 2.4GHz, 접점 정격(예: 10A 250V)을 넘지 않게.',
+    draw(p){const x=p.wx,y=p.wy,c1=!!p.st.c1,c2=!!p.st.c2,pw=!!p.st.pw;const BL=['#2f6fd6','#2458b0','#1d4a95'];
+      let s=shadow(x,y,232,110)+box(x,y+32,0,16,46,16,BL)+box(x+16,y,0,196,110,22,['#f6f6f2','#dedfd8','#cfd0c8'])+box(x+212,y+4,0,16,50,16,BL)+box(x+212,y+58,0,16,50,16,BL);
+      s+=`<g transform="${fT(x+16,y,22)} translate(4 20)"><rect x="6" y="6" width="170" height="58" rx="4" fill="none" stroke="#c9c9c0" stroke-width="1.2"/>
+        <rect x="10" y="14" width="14" height="34" rx="2" fill="none" stroke="#777" stroke-width="1"/><text x="17" y="31" font-size="6" font-weight="800" fill="#666" text-anchor="middle" transform="rotate(90 17 31)">Input</text>
+        ${[[52,'Mode'],[76,'R2'],[100,'R1']].map(([bx,t])=>`<circle cx="${bx}" cy="14" r="4.2" fill="#2b2620"/><text x="${bx}" y="25" font-size="5" font-weight="800" text-anchor="middle" fill="#666">${t}</text>`).join('')}
+        <circle cx="124" cy="34" r="3.6" fill="${pw?'#ff3b2f':'#5a3030'}" stroke="#2b2620" stroke-width=".8"/>
+        <text x="34" y="38" font-size="5.2" font-weight="700" fill="#666">DC/AC 7V-32V · 10A</text>
+        <text x="34" y="54" font-size="8" font-weight="900" fill="#888">2CH Smart Switch</text>
+        <rect x="140" y="44" width="18" height="9" rx="2" fill="#888"/><text x="149" y="51" font-size="5.5" font-weight="900" fill="#fff" text-anchor="middle">tuya</text>
+        <text x="163" y="20" font-size="6" font-weight="900" fill="${c1?'#d0453a':'#999'}" text-anchor="middle">R1</text><text x="163" y="54" font-size="6" font-weight="900" fill="${c2?'#d0453a':'#999'}" text-anchor="middle">R2</text></g>`;
+      const wc=P(x+66,y+74,22);s+=`<g transform="translate(${wc[0]} ${wc[1]-2})"><path d="M-7 0a10 10 0 0 1 14 0M-4 3a5 5 0 0 1 8 0" fill="none" stroke="${pw?'#ff6a00':'#bbb'}" stroke-width="1.8" stroke-linecap="round"/></g>`;
+      const T=(xx,yy,lab,pol)=>({x:xx,y:yy,z:16,pol:pol||'',kind:pol?'dc':'any',label:lab});
+      return {svg:s,terms:{DCp:T(x+8,y+42,'입력+','+'),DCn:T(x+8,y+68,'입력−','-'),
+        NC1:T(x+220,y+12,'NC1'),COM1:T(x+220,y+29,'COM1'),NO1:T(x+220,y+46,'NO1'),
+        NC2:T(x+220,y+66,'NC2'),COM2:T(x+220,y+83,'COM2'),NO2:T(x+220,y+100,'NO2')},top:[x+110,y+55,22]}}},
   tuya:{name:'투야 와이파이 모듈',short:'투야 모듈',role:'와이파이로 스마트폰 앱 명령을 받아 S1·S2 단자로 신호(5V)를 내보내요. 신호를 받은 릴레이가 큰 전기를 켜고 꺼요.',life:'스마트 플러그, 스마트 전등 스위치, 스마트팜 원격 제어.',warn:'와이파이(2.4GHz)가 끊기면 앱 명령이 안 와요. 꼭 필요한 장치는 수동 스위치도 함께!',
     draw(p){const x=p.wx,y=p.wy,on=!!p.st.pw;let s=shadow(x,y,86,40)+box(x,y,0,86,40,18,['#ffffff','#e6e6e6','#d6d6d6']);
       const c=P(x+43,y+20,18);s+=`<g transform="translate(${c[0]} ${c[1]-4})"><path d="M-12 0a17 17 0 0 1 24 0M-7 5a10 10 0 0 1 14 0" fill="none" stroke="${on?'#ff6a00':'#bbb'}" stroke-width="2.6" stroke-linecap="round"/><circle cx="0" cy="10" r="2.6" fill="${on?'#ff6a00':'#bbb'}"/></g>`;
       s+=`<g transform="${fL(x,y+40,18)}"><text x="43" y="12" font-size="8" font-weight="900" text-anchor="middle" fill="#ff6a00">tuya</text></g>`;
       return {svg:s,terms:{VCC:{x:x+8,y:y+40,z:4,pol:'+',kind:'dc',label:'VCC'},GND:{x:x+30,y:y+40,z:4,pol:'-',kind:'dc',label:'GND'},S1:{x:x+56,y:y+40,z:4,pol:'sig',kind:'dc',label:'S1'},S2:{x:x+78,y:y+40,z:4,pol:'sig',kind:'dc',label:'S2'}},top:[x+43,y+20,18]}}}
 });
+Object.assign(PARTS,{
+  power15:{name:'15V 아답터 (보드 전원)',short:'아답터 15V',role:'220V를 15V 직류로 바꿔 투야 보드의 <b>입력</b>에 넣어 주는 전원이에요. 빨간선 +, 검정선 −.',life:'공유기·모니터 아답터처럼 명판에 OUTPUT 15V가 적혀 있어요.',warn:'+와 −를 바로 이으면 합선! 펌프 정격(12V 등)도 함께 확인해요.',
+    draw(p){const d=PARTS.power12.draw(p);d.svg=d.svg.replace('12V ⎓','15V ⎓');return d}},
+  ac220:{name:'220V 콘센트 전원 (코드)',short:'220V',role:'벽 콘센트에서 오는 220V 교류예요. 코드 안에 갈색(L)과 파랑(N) 선이 있어요.',life:'모든 가전제품의 전원.',warn:'220V는 감전 위험! 전원이 들어간 상태에서 단자를 만지지 않아요.',
+    draw(p){const x=p.wx,y=p.wy;let s=shadow(x,y,40,40)+box(x,y,0,40,40,30,['#f4f2ee','#e1ddd4','#d2cdc2']);
+      s+=`<g transform="${fT(x,y,30)}"><circle cx="13" cy="20" r="4" fill="#2b2620"/><circle cx="27" cy="20" r="4" fill="#2b2620"/></g><g transform="${fL(x,y+40,30)}"><text x="20" y="18" font-size="9" font-weight="900" text-anchor="middle" fill="#c9412f">220V ~</text></g>`;
+      return {svg:s,terms:{L:{x:x+40,y:y+30,z:12,pol:'L',kind:'ac',label:'L 갈색'},N:{x:x+40,y:y+10,z:12,pol:'N',kind:'ac',label:'N 파랑'}},top:[x+20,y+20,30],hit:[x,y,40,40]}}},
+  led220:{name:'LED 성장등 (220V 20W)',short:'성장등 220V',role:'220V로 켜는 LED 성장등이에요. 전원선은 갈색(L)·파랑(N) 두 가닥. 투야 CH1으로 켜려면 <b>갈색선을 잘라</b> 한쪽은 COM1, 한쪽은 NO1에 물려요.',life:'실내 재배기, 스마트팜 모형의 성장등.',warn:'파랑(N)이 아니라 갈색(L)을 끊어요. 잘린 끝은 단자에 끝까지 넣고 조여요.',
+    draw(p){const d=PARTS.growled.draw(p);d.svg=d.svg.replace('12V 12W','220V 20W');d.terms={L:Object.assign({},d.terms.p,{pol:'L',kind:'ac',label:'L 갈색'}),N:Object.assign({},d.terms.n,{pol:'N',kind:'ac',label:'N 파랑'})};return d}}
+});
 const PALX={
   power12:{type:'power12'},power5:{type:'power5'},switch:{type:'switch',st:{on:false}},lamp:{type:'lamp'},pump:{type:'pump'},growled:{type:'growled'},
-  relay12:{type:'relay',st:{v:12},name:'릴레이 12V',sub:'코일 12V'},relay5:{type:'relay',st:{v:5},name:'릴레이 5V',sub:'코일 5V'},relay2ch:{type:'relay2ch'},tuya:{type:'tuya'},tuya2ch:{type:'tuya2ch'},swm:{type:'switch',st:{on:false},name:'수동 스위치',sub:'S1 입력용'}
+  relay12:{type:'relay',st:{v:12},name:'릴레이 12V',sub:'코일 12V'},relay5:{type:'relay',st:{v:5},name:'릴레이 5V',sub:'코일 5V'},relay2ch:{type:'relay2ch'},tuya:{type:'tuya'},tuya2ch:{type:'tuya2ch'},swm:{type:'switch',st:{on:false},name:'수동 스위치',sub:'S1 입력용'},power15:{type:'power15'},ac220:{type:'ac220'},led220:{type:'led220'}
 };
 const palName=k=>PALX[k].name||PARTS[PALX[k].type].short;
 const palSub=k=>PALX[k].sub||PARTS[PALX[k].type].name;
-const showSt=k=>k==='lamp'?{lit:'full'}:k==='switch'?{on:1}:k==='growled'?{lit:1}:k==='relay'?{on:1}:k==='tuya'||k==='tuya2ch'?{pw:1}:{};
+const showSt=k=>k==='lamp'?{lit:'full'}:k==='switch'?{on:1}:k==='growled'||k==='led220'?{lit:1}:k==='relay'?{on:1}:k==='tuya'||k==='tuya2ch'?{pw:1}:{};
 
 /* =================== 회로 계산 =================== */
-const LOADR={lamp:24,pump:24,growled:12};
+const LOADR={lamp:24,pump:24,growled:12,led220:2420};
+const TERMS2=t=>t==='lamp'?['a','b']:t==='led220'?['L','N']:['p','n'];
 function solve(parts,wires,over){
   const st=(p,k)=>over&&over[p.id]&&k in over[p.id]?over[p.id][k]:p.st[k];
   const idx={};let N=0;parts.forEach(p=>Object.keys(p.terms).forEach(t=>{idx[p.id+'.'+t]=N++}));
@@ -470,10 +485,12 @@ function solve(parts,wires,over){
       if(p.type==='switch'&&st(p,'on'))addG(id+'.a',id+'.b',200);
       if(p.type==='power12')src(id+'.p',id+'.n',12,0.05);
       if(p.type==='power5')src(id+'.p',id+'.n',5,0.05);
-      if(LOADR[p.type]){const [a,b]=p.type==='lamp'?['a','b']:['p','n'];addG(id+'.'+a,id+'.'+b,1/LOADR[p.type])}
+      if(LOADR[p.type]){const [a,b]=TERMS2(p.type);addG(id+'.'+a,id+'.'+b,1/LOADR[p.type])}
+      if(p.type==='power15')src(id+'.p',id+'.n',15,0.05);
+      if(p.type==='ac220')src(id+'.L',id+'.N',220,0.05);
       if(p.type==='relay'){if(!st(p,'burnt'))addG(id+'.A1',id+'.A2',1/((st(p,'v')||12)===12?400:70));addG(id+'.COM',id+(s.on?'.NO':'.NC'),200)}
       if(p.type==='relay2ch'){addG(id+'.VCC',id+'.GND',1/240);addG(id+'.IN1',id+'.GND',1e-4);addG(id+'.IN2',id+'.GND',1e-4);addG(id+'.COM1',id+(s.c1?'.NO1':'.NC1'),200);addG(id+'.COM2',id+(s.c2?'.NO2':'.NC2'),200)}
-      if(p.type==='tuya2ch'){addG(id+'.DCp',id+'.DCn',1/240);addG(id+'.GND',id+'.DCn',200);src(id+'.S1',id+'.GND',3.3,1000);src(id+'.S2',id+'.GND',3.3,1000);addG(id+'.COM1',id+(s.c1?'.NO1':'.NC1'),200);addG(id+'.COM2',id+(s.c2?'.NO2':'.NC2'),200)}
+      if(p.type==='tuya2ch'){addG(id+'.DCp',id+'.DCn',1/240);addG(id+'.COM1',id+(s.c1?'.NO1':'.NC1'),200);addG(id+'.COM2',id+(s.c2?'.NO2':'.NC2'),200)}
       if(p.type==='tuya'){addG(id+'.VCC',id+'.GND',1/240);
         ['1','2'].forEach(k=>{if(s.pw&&st(p,'ch'+k))src(id+'.S'+k,id+'.GND',5,100);else addG(id+'.S'+k,id+'.GND',1e-4)})}
     });
@@ -483,16 +500,19 @@ function solve(parts,wires,over){
       if(p.type==='relay'){const rv=st(p,'v')||12,on=!st(p,'burnt')&&Math.abs(v(id+'.A1')-v(id+'.A2'))>=rv*0.7;if(on!==s.on){s.on=on;ch=true}}
       if(p.type==='relay2ch'){const pw=v(id+'.VCC')-v(id+'.GND')>=10;const c1=pw&&v(id+'.IN1')-v(id+'.GND')>=3,c2=pw&&v(id+'.IN2')-v(id+'.GND')>=3;if(c1!==s.c1||c2!==s.c2){s.c1=c1;s.c2=c2;ch=true}}
       if(p.type==='tuya'){const pw=v(id+'.VCC')-v(id+'.GND')>=10;if(pw!==s.pw){s.pw=pw;ch=true}}
-      if(p.type==='tuya2ch'){const pw=v(id+'.DCp')-v(id+'.DCn')>=7,i1=v(id+'.S1')-v(id+'.GND')<1,i2=v(id+'.S2')-v(id+'.GND')<1;const c1=pw&&(!!st(p,'ch1')||i1),c2=pw&&(!!st(p,'ch2')||i2);if(pw!==s.pw||c1!==s.c1||c2!==s.c2){s.pw=pw;s.c1=c1;s.c2=c2;s.i1=i1;s.i2=i2;ch=true}}
+      if(p.type==='tuya2ch'){const vin=Math.abs(v(id+'.DCp')-v(id+'.DCn')),pw=vin>=7&&vin<=40,i1=false,i2=false;const c1=pw&&!!st(p,'ch1'),c2=pw&&!!st(p,'ch2');if(pw!==s.pw||c1!==s.c1||c2!==s.c2){s.pw=pw;s.c1=c1;s.c2=c2;s.i1=i1;s.i2=i2;ch=true}}
     });
     if(!ch)break;
   }
   const v=r=>V[idx[r]];
   res={V:{},I:{},lit:{},src:{},short:false,state:state,burn:{},coilV:{},vAt:v};
   parts.forEach(p=>{const id=p.id;
-    if(p.type==='power12'||p.type==='power5'){const vv=p.type==='power12'?12:5,I=(vv-(v(id+'.p')-v(id+'.n')))/0.05;res.src[id]={V:vv,I:I};if(I>10)res.short=true}
-    if(LOADR[p.type]){const [a,b]=p.type==='lamp'?['a','b']:['p','n'];const vd=v(id+'.'+a)-v(id+'.'+b);res.V[id]=vd;res.I[id]=vd/LOADR[p.type];const av=Math.abs(vd);
-      res.lit[id]=p.type==='lamp'?(av>=10?'full':av>=4?'dim':false):av>=10}
+    if(p.type==='power12'||p.type==='power5'||p.type==='power15'){const vv=p.type==='power12'?12:p.type==='power15'?15:5,I=(vv-(v(id+'.p')-v(id+'.n')))/0.05;res.src[id]={V:vv,I:I};if(I>10)res.short=true}
+    if(p.type==='ac220'){const I=(220-(v(id+'.L')-v(id+'.N')))/0.05;res.src[id]={V:220,I:I};if(I>10)res.short=true}
+    if(p.type==='tuya2ch'&&Math.abs(v(id+'.DCp')-v(id+'.DCn'))>40)res.burn[id]=true;
+    if(LOADR[p.type]){const [a,b]=TERMS2(p.type);const vd=v(id+'.'+a)-v(id+'.'+b);res.V[id]=vd;res.I[id]=vd/LOADR[p.type];const av=Math.abs(vd);
+      res.lit[id]=p.type==='lamp'?(av>=10?'full':av>=4?'dim':false):p.type==='led220'?av>=150:av>=10;
+      if((p.type==='pump'||p.type==='growled')&&av>30){res.burn[id]=true;res.lit[id]=false}}
     if(p.type==='relay'){const cv=Math.abs(v(id+'.A1')-v(id+'.A2'));res.coilV[id]=cv;if(cv>(p.st.v||12)*1.6)res.burn[id]=true}
   });
   return res;
@@ -519,12 +539,12 @@ const LESSONS=[
    place:{power5:[[0,140]],switch:[[110,40]],relay5:[[240,100]],power12:[[100,300]],pump:[[400,240]]},labels:{power5:'전원 5V',switch:'스위치',relay5:'릴레이 5V',power12:'전원 12V',pump:'펌프'},
    steps:['부품 고르기','5V 제어 회로 잇기','12V 펌프를 접점으로 켜기','문제 풀기'],
    wrongPick:{relay12:'제어 전원이 5V예요. 코일 12V 릴레이는 5V로는 붙지 않아요.'}},
-  {step:'game2',no:3,name:'투야 2CH 릴레이',title:'앱으로도, 손으로도 켜기',
-   story:'스마트팜 모형의 <b>투야 2CH 와이파이 릴레이</b>는 와이파이와 릴레이 2개가 한 보드에 있어요. 전원과 펌프·성장등을 연결해 <b>앱 CH1·CH2로 따로</b> 켜 보고, 와이파이가 끊길 때를 대비해 <b>S1 입력에 수동 스위치</b>도 달아 보세요.',
-   need:{power12:1,tuya2ch:1,swm:1,pump:1,growled:1},pal:['power12','tuya2ch','swm','pump','growled','relay12'],
-   place:{power12:[[-60,380]],tuya2ch:[[120,170]],swm:[[-40,130]],pump:[[470,40]],growled:[[420,360]]},labels:{power12:'전원 12V',tuya2ch:'투야 2CH 릴레이',swm:'수동 스위치',pump:'펌프',growled:'성장등'},
-   steps:['부품 고르기','보드 전원·부하 잇고 앱으로 켜기','S1에 수동 스위치 달기','문제 풀기'],
-   wrongPick:{relay12:'투야 2CH 보드 안에 릴레이 2개가 이미 들어 있어요. 따로 필요 없어요.'}},
+  {step:'game2',no:3,name:'투야 2CH 릴레이',title:'입력과 채널, 전기 기준이 달라요',
+   story:'스마트팜 모형의 <b>투야 2CH 와이파이 릴레이</b>를 실물과 똑같이 결선해요. 먼저 조건을 확인하세요.<br>① <b>입력</b>: 보드를 켜는 전원 자리 — <b>15V 아답터</b>만 (빨강 +, 검정 −)<br>② <b>CH1</b>: <b>220V 성장등</b> — 콘센트 <b>갈색(L)</b>을 끊어 COM1 → NO1 로 지나가게<br>③ <b>CH2</b>: <b>15V 펌프</b> — 채널은 전기를 만들지 않으니 <b>입력+ 에서 COM2로 점퍼</b>, NO2 → 펌프 빨강, 펌프 검정 → 입력−',
+   need:{power15:1,tuya2ch:1,ac220:1,led220:1,pump:1},pal:['power15','tuya2ch','ac220','led220','pump','growled','power12','relay12'],
+   place:{power15:[[-80,400]],tuya2ch:[[90,150]],ac220:[[-60,40]],pump:[[500,40]],led220:[[470,360]]},labels:{power15:'아답터 15V',tuya2ch:'투야 2CH',ac220:'220V 콘센트',pump:'펌프',led220:'성장등 220V'},
+   steps:['부품 고르기','입력: 보드에 15V 넣기','채널: 성장등·펌프 잇고 앱으로 켜기','문제 풀기'],
+   wrongPick:{relay12:'투야 2CH 보드 안에 릴레이 2개가 이미 들어 있어요. 따로 필요 없어요.',growled:'우리 모형의 성장등은 220V예요. 12V 성장등이 아니라 220V 성장등을 골라요.',power12:'우리 보드에는 15V 아답터를 써요.'}},
   {step:'game3',no:4,name:'NO일까 NC일까',title:'상황에 맞는 접점 고르기',
    story:'왼쪽 회로에서 스위치를 켰다 껐다 하며 <b>NO 전구</b>와 <b>NC 전구</b>의 변화를 다시 확인하고, 스마트팜 상황마다 어떤 접점을 써야 할지 골라 보세요.',
    fixed:true,steps:['ON·OFF 관찰','상황별 접점 고르기','문제 풀기']},
@@ -549,7 +569,9 @@ const LQ={
     {t:'ctrl',q:'릴레이 접점(COM-NO)에 연결하는 것은?',o:['켜고 끌 부하(펌프·전등)의 전기 길','제어 신호선','코일 전원','접지선만'],x:'접점은 부하 회로의 스위치 역할이에요.'}],
   game2:[
     {t:'relay',q:'투야 앱에서 CH1을 켜면 보드 안에서 일어나는 일은?',o:['1번 릴레이가 붙어 COM1이 NO1과 연결된다','2번 릴레이가 붙는다','보드 전원이 꺼진다','펌프와 성장등이 함께 켜진다'],x:'채널(CH)마다 릴레이가 따로 있어서 부하를 따로 제어할 수 있어요.'},
-    {t:'ctrl',q:'와이파이가 끊겨도 펌프를 켤 수 있게 하는 방법은?',o:['S1 입력에 수동 스위치를 연결해 둔다','앱을 다시 설치한다','전원을 높인다','성장등을 끈다'],x:'중요한 설비는 수동/자동을 함께 둬요(5회차에서 자세히).'}],
+    {t:'ctrl',q:'투야 보드의 입력 단자에 연결하는 것은?',o:['보드를 켜는 15V 아답터 (빨강 +, 검정 −)','220V 성장등','펌프만','와이파이 공유기'],x:'입력은 보드(와이파이·릴레이 코일)를 살리는 밥이에요. 7~32V만!'},
+    {t:'ctrl',q:'CH2의 COM2에 입력 +를 미리 연결(점퍼)하는 이유는?',o:['채널(접점)은 전기를 만들지 않아서, 펌프에 줄 15V를 COM2로 넣어 주려고','보드 전원을 넣으려고','와이파이를 켜려고','합선을 일부러 만들려고'],x:'채널은 스위치일 뿐이에요. 지나갈 전기를 COM에 넣어 줘야 NO로 나가요.'},
+    {t:'safety',q:'220V 성장등을 CH1에 연결할 때 잘라서 COM1·NO1에 물리는 선은?',o:['갈색(L)','파랑(N)','녹황(접지)','아무 선이나'],x:'L선을 끊어야 꺼졌을 때 성장등에 전압이 남지 않아요.'}],
   game3:[
     {t:'contact',q:'정전이나 고장으로 릴레이 코일에 전기가 끊기면 NC에 연결된 부하는?',o:['NC가 닫혀 있으니 (부하 전원이 있다면) 켜진다','반드시 꺼진다','타 버린다','깜빡인다'],x:'그래서 "고장 나면 어느 상태가 안전한가"를 생각해 NO·NC를 골라요.'}]
 };
@@ -558,8 +580,8 @@ const QS=[
   {t:'relay',q:'릴레이가 동작할 때 들리는 소리와 그 이유는?',o:['"딸깍" – 전자석이 접점을 당기는 소리','"윙" – 모터 소리','"삐" – 경고음','소리가 나지 않는다'],x:'기계식 릴레이는 접점이 움직여서 소리가 나요.'},
   {t:'contact',q:'NC 접점의 우리말 이름은?',o:['B접점(평소 닫힘)','A접점(평소 열림)','공통 단자','코일'],x:'NO = A접점, NC = B접점.'},
   {t:'contact',q:'버튼을 누르면 켜지는 회로에 쓰는 접점은?',o:['NO','NC','A2','GND'],x:'신호가 있을 때 닫히는 NO.'},
-  {t:'ctrl',q:'투야 2CH 보드의 COM1-NO1에 펌프를 연결했어요. 앱에서 CH1을 끄면?',o:['릴레이가 떨어져 펌프가 멈춘다','펌프가 더 세게 돈다','성장등이 켜진다','변화 없다'],x:'신호가 끊기면 코일이 풀려 NO가 열려요.'},
-  {t:'ctrl',q:'투야 2CH 보드의 DC+·DC−는 무엇을 연결하는 단자인가?',o:['보드(와이파이·릴레이 코일) 동작 전원','부하로 가는 출력','220V 입력','접지선'],x:'DC+·DC−는 보드 자체 전원이에요. 부하는 COM·NO 쪽으로!'},
+  {t:'ctrl',q:'투야 2CH 보드의 COM2-NO2에 펌프를 연결했어요. 앱에서 CH2를 끄면?',o:['릴레이가 떨어져 펌프가 멈춘다','펌프가 더 세게 돈다','성장등이 켜진다','변화 없다'],x:'신호가 끊기면 코일이 풀려 NO가 열려요.'},
+  {t:'ctrl',q:'투야 보드의 입력과 채널(COM·NO)을 바르게 비교한 것은?',o:['입력은 보드를 켜는 전원, 채널은 부하 전기가 지나가는 스위치','둘 다 보드 전원이다','입력에 220V, 채널에 15V를 넣는다','채널에 전기를 넣으면 보드가 켜진다'],x:'입력 = 보드의 밥(15V), 채널 = 보드가 대신 눌러 주는 스위치예요.'},
   {t:'safety',q:'릴레이 접점에 연결할 부하를 고를 때 확인할 것은?',o:['접점 정격(예: 10A 250V)보다 작은지','릴레이 색깔','모듈 크기','LED 개수'],x:'접점 정격을 넘으면 접점이 녹아 붙거나 불이 날 수 있어요.'}
 ];
 
@@ -577,7 +599,7 @@ function viewLogin(){
   app.innerHTML=`<div class="page">
   <section class="box" style="display:grid;grid-template-columns:1fr minmax(0,420px);gap:16px;align-items:center">
     <div><span class="chip">${SES_TITLE} · 100분</span><h2 style="font-size:26px;margin-top:8px">작은 전기로 큰 전기를, 릴레이</h2>
-    <p class="mute">릴레이 속 코일과 접점(NO·NC)을 확인하고, 5V 신호로 12V 펌프를 켜고, 투야 2CH 와이파이 릴레이로 스마트폰과 수동 스위치에서 펌프와 성장등을 켜 봐요.</p>
+    <p class="mute">릴레이 속 코일과 접점(NO·NC)을 확인하고, 5V 신호로 12V 펌프를 켜고, 투야 2CH 와이파이 릴레이에서 입력(15V)과 채널(220V 성장등·15V 펌프)을 구분해 실물처럼 결선해 봐요.</p>
     <p class="small"><a href="electric-basic-3.html">← 3회차로 가기</a></p></div>
     <svg viewBox="0 0 500 300" style="width:100%">${gridDefs()}<rect width="500" height="300" fill="url(#isogrid)"/>${art}</svg>
   </section>
@@ -664,6 +686,7 @@ function termOf(ref){const [pid,t]=ref.split('.');return S.parts.find(q=>q.id===
 function termScreen(ref){const T=termOf(ref);return P(T.x,T.y,T.z)}
 function qpts(a,b,sag,n){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2+sag];const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*a[0]+2*u*t*m[0]+t*t*b[0],u*u*a[1]+2*u*t*m[1]+t*t*b[1]])}return o}
 function wireColor(w){const pol=[termOf(w.a).pol,termOf(w.b).pol];
+  if(pol.includes('L'))return '#8a4b20';if(pol.includes('N'))return '#2f6fd6';
   if(pol.includes('sig'))return '#f2b632';if(pol.includes('coil'))return '#7b4fb0';if(pol.includes('+'))return '#d0453a';if(pol.includes('-'))return '#3b3f46';return '#c4702a'}
 function applyRes(){S.res=solve(S.parts,S.wires);const s=S.res.state;
   S.parts.forEach(p=>{if(LOADR[p.type])p.st.lit=S.res.lit[p.id]||false;if(p.type==='relay')p.st.on=s[p.id].on;if(p.type==='relay2ch'){p.st.c1=s[p.id].c1;p.st.c2=s[p.id].c2}if(p.type==='tuya')p.st.pw=s[p.id].pw;if(p.type==='tuya2ch'){p.st.pw=s[p.id].pw;p.st.c1=s[p.id].c1;p.st.c2=s[p.id].c2}})}
@@ -688,21 +711,21 @@ function renderCanvas(){
   });
   if(!S.L.fixed)S.parts.forEach(p=>Object.keys(p.terms).forEach(t=>{
     const T=p.terms[t],[x,y]=P(T.x,T.y,T.z),ref=p.id+'.'+t,sel=S.sel===ref;
-    const f=T.pol==='+'?'#d0453a':T.pol==='-'?'#3b3f46':T.pol==='sig'?'#f2b632':T.pol==='coil'?'#7b4fb0':'#e6b74a';
+    const f=T.pol==='+'?'#d0453a':T.pol==='-'?'#3b3f46':T.pol==='sig'?'#f2b632':T.pol==='coil'?'#7b4fb0':T.pol==='L'?'#8a4b20':T.pol==='N'?'#2f6fd6':'#e6b74a';
     s+=`<g class="term" data-t="${ref}"><circle cx="${x}" cy="${y}" r="15" fill="transparent"/>${sel?`<circle class="selring" cx="${x}" cy="${y}" r="14" fill="none" stroke="#3f9a8c" stroke-width="4"/>`:''}<circle cx="${x}" cy="${y}" r="7" fill="${f}" stroke="#2b2620" stroke-width="2"/>${T.label?`<text x="${x+9}" y="${y+16}" font-size="10.5" font-weight="900" fill="${f==='#e6b74a'?'#8a6a12':f}" stroke="#fffdf6" stroke-width="3" paint-order="stroke">${T.label}</text>`:''}</g>`;
   }));
   S.parts.forEach(p=>{const d=PARTS[p.type].draw(p);const [x,y]=P(...d.top);const nm=(S.labelsFix&&S.labelsFix[p.id])||(S.L.labels&&S.L.labels[p.key])||PARTS[p.type].short;s+=labelBox(x,y,nm);
     if(live&&S.res.V[p.id]!==undefined&&Math.abs(S.res.I[p.id])>0.0005){const t=`${Math.abs(S.res.V[p.id]).toFixed(0)}V · ${fmtI(S.res.I[p.id])}`,tw=t.length*7.6+14,ty=y-46;s+=`<rect x="${x-tw/2}" y="${ty-42}" width="${tw}" height="22" rx="11" fill="#2b2620"/><text x="${x}" y="${ty-26}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9ff0d8" font-family="ui-monospace,Menlo,Consolas,monospace">${t}</text>`}
     if(p.type==='relay'&&S.res){const cv2=S.res.coilV[p.id]||0;const t=`코일 ${cv2.toFixed(1)}V`,tw=t.length*8+14,ty=y-46;s+=`<rect x="${x-tw/2}" y="${ty-42}" width="${tw}" height="22" rx="11" fill="#7b4fb0"/><text x="${x}" y="${ty-26}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${t}</text>`}});
-  if(S.res&&S.res.short){const src=S.parts.find(p=>p.type==='power12'||p.type==='power5');const T=src.terms.p;const [x,y]=P(T.x,T.y,T.z);s+=`<g class="spark"><path d="M${x} ${y-26}l6 18 18-6-12 14 14 12-18-2-4 18-6-16-16 8 8-16-16-10 18 0z" fill="#ffd34d" stroke="#c9412f" stroke-width="2"/></g>`}
+  if(S.res&&S.res.short){const src=S.parts.find(p=>['power12','power5','power15','ac220'].includes(p.type));const T=src.terms.p||src.terms.L;const [x,y]=P(T.x,T.y,T.z);s+=`<g class="spark"><path d="M${x} ${y-26}l6 18 18-6-12 14 14 12-18-2-4 18-6-16-16 8 8-16-16-10 18 0z" fill="#ffd34d" stroke="#c9412f" stroke-width="2"/></g>`}
   cv.innerHTML=s+'</g>';
-  if(!S.vb){const xs=[],ys=[];S.parts.forEach(p=>{const W=p.type==='relay2ch'||p.type==='tuya2ch'?210:100;[[p.wx-40,p.wy,0],[p.wx+W,p.wy+80,0],[p.wx,p.wy+80,0],[p.wx+W,p.wy,0]].forEach(q=>{const r=P(...q);xs.push(r[0]);ys.push(r[1])});const t=P(...PARTS[p.type].draw(p).top);ys.push(t[1]-90)});
+  if(!S.vb){const xs=[],ys=[];S.parts.forEach(p=>{const W=p.type==='relay2ch'||p.type==='tuya2ch'?235:100;[[p.wx-40,p.wy,0],[p.wx+W,p.wy+80,0],[p.wx,p.wy+80,0],[p.wx+W,p.wy,0]].forEach(q=>{const r=P(...q);xs.push(r[0]);ys.push(r[1])});const t=P(...PARTS[p.type].draw(p).top);ys.push(t[1]-90)});
     const b={x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)},pad=40;const w=Math.max(b.w+pad*2,480),h=Math.max(b.h+pad*2+30,360);S.vb=[b.x+b.w/2-w/2,b.y+b.h/2-h/2+10,w,h].map(v=>v.toFixed(0)).join(' ')}
   cv.setAttribute('viewBox',S.vb);S.dropAnim=false;
   const m=document.getElementById('meter');const srcs=S.res?Object.entries(S.res.src):[];
   if(srcs.length){m.hidden=false;m.innerHTML=`<b>전원 전류</b>`+srcs.map(([id,x])=>`<span>${x.V}V · ${live?fmtI(x.I):'0mA'}</span>`).join('')}else m.hidden=true;
   const ph=document.getElementById('phone');
-  if(S.parts.some(p=>p.type==='tuya'||p.type==='tuya2ch')){const t=S.parts.find(p=>p.type==='tuya'||p.type==='tuya2ch');ph.hidden=false;ph.innerHTML=`<div class="ph-top">${t.st.pw?'📶 온라인':'⚠ 모듈 전원 없음'}</div><b>스마트팜</b><button data-ch="c1" class="${S.app.c1?'on':''}">CH1 펌프 <i>${S.app.c1?'ON':'OFF'}</i></button><button data-ch="c2" class="${S.app.c2?'on':''}">CH2 성장등 <i>${S.app.c2?'ON':'OFF'}</i></button>`}else ph.hidden=true;
+  if(S.parts.some(p=>p.type==='tuya'||p.type==='tuya2ch')){const t=S.parts.find(p=>p.type==='tuya'||p.type==='tuya2ch');ph.hidden=false;ph.innerHTML=`<div class="ph-top">${t.st.pw?'📶 온라인':'⚠ 입력 전원 없음'}</div><b>스마트팜</b><button data-ch="c1" class="${S.app.c1?'on':''}">CH1 성장등 <i>${S.app.c1?'ON':'OFF'}</i></button><button data-ch="c2" class="${S.app.c2?'on':''}">CH2 펌프 <i>${S.app.c2?'ON':'OFF'}</i></button>`}else ph.hidden=true;
   const tips=S.L.fixed?['스위치를 눌러 ON/OFF 해 보세요']:(S.step===1||S.step===2)?['단자를 차례로 눌러 선 잇기','선을 누르면 삭제',S.parts.some(p=>p.type==='tuya'||p.type==='tuya2ch')?'왼쪽 아래 앱 버튼으로 켜기':'스위치 누르면 ON/OFF']:[];
   document.getElementById('hb').innerHTML=tips.map(t=>`<span>${t}</span>`).join('');
 }
@@ -731,7 +754,10 @@ function afterChange(){
     toast('⚡ 합선! 부하를 거치지 않고 +와 −가 이어졌어요.','bad');
     setTimeout(()=>{S.flashShort=false;undo();renderAll()},1400);return}
   const bn=Object.keys(r.burn);
-  if(bn.length){S.burns++;bn.forEach(id=>S.parts.find(p=>p.id===id).st.burnt=true);toast(`💥 코일 ${(r.coilV[bn[0]]||0).toFixed(0)}V! 5V 릴레이에 12V를 걸어 코일이 탔어요. (릴레이를 누르면 새것으로)`,'bad');undo();renderAll();return}
+  if(bn.length){S.burns++;const bp=S.parts.find(p=>p.id===bn[0]);
+    if(bp.type==='tuya2ch'){toast('💥 입력에 220V! 입력은 보드를 켜는 전원 자리라 7~32V(15V)만 넣어요. 220V는 채널(COM·NO) 쪽으로!','bad');S.msg='⚠️ <b>입력 = 보드의 밥</b>(15V), <b>채널 = 스위치</b>. 220V 콘센트는 COM1 쪽에 연결해요.';undo();renderAll();return}
+    if(bp.type==='pump'||bp.type==='growled'){toast('💥 펌프에 220V가 들어갔어요! CH2 COM2에는 입력+ (15V)를 연결해요.','bad');undo();renderAll();return}
+    bn.forEach(id=>S.parts.find(p=>p.id===id).st.burnt=true);toast(`💥 코일 ${(r.coilV[bn[0]]||0).toFixed(0)}V! 5V 릴레이에 12V를 걸어 코일이 탔어요. (릴레이를 누르면 새것으로)`,'bad');undo();renderAll();return}
   checkMission(r);renderAll();
 }
 function undo(){if(!S.lastAct)return;if(S.lastAct.k==='wire')S.wires.pop();else if(S.lastAct.k==='sw')S.lastAct.p.st.on=!S.lastAct.p.st.on;S.lastAct=null}
@@ -759,20 +785,32 @@ function checkMission(r){
     if(!on.pu){const pv=Math.abs(r.V[pu.id]||0);S.msg=pv>3&&pv<9?'펌프에 5V밖에 안 와요! 펌프는 12V 전원으로 돌려야 해요. 12V + → COM, NO → 펌프 + , 펌프 − → 12V − 로!':'이제 12V 쪽: 12V + → COM, NO → 펌프 +, 펌프 − → 12V − 로 이어요.';if(pv>3&&pv<9&&!S.mixShown){S.mixV++;S.mixShown=true}return}
     if(off.pu){S.msg='스위치를 꺼도 펌프가 돌아요. 펌프는 NO 접점을 거쳐야 해요.';return}
     S.step=3;S.tab='over';toast('💧 5V 스위치로 12V 펌프를 켰어요! 제어 회로와 부하 회로가 나뉘었어요.','good')}
-  if(L.step==='game2'){const ty=S.parts.find(p=>p.type==='tuya2ch'),pu=S.parts.find(p=>p.type==='pump'),gl=S.parts.find(p=>p.type==='growled'),sw=S.parts.find(p=>p.type==='switch');
-    if(!r.state[ty.id].pw){S.msg='먼저 전원 12V + → 보드 DC+, 12V − → 보드 DC− 로 전원을 넣어요. (와이파이 표시가 주황색으로 켜져요)';return}
-    const st=(c1,c2,m)=>{const x=solve(S.parts,S.wires,{[ty.id]:{ch1:c1,ch2:c2},[sw.id]:{on:m}});return {p:!!x.lit[pu.id],g:!!x.lit[gl.id]}};
-    const a=st(true,false,false),b=st(false,true,false),z=st(false,false,false);
-    if(!(a.p&&!a.g&&b.g&&!b.p&&!z.p&&!z.g)){S.msg='이제 부하: 12V + → COM1·COM2, NO1 → 펌프 +, NO2 → 성장등 +, 펌프 −·성장등 − → 12V − 로 잇고 앱 버튼으로 확인해요.';return}
-    S.app.seen[(S.app.c1?1:0)+''+(S.app.c2?1:0)]=1;
-    if(!(S.app.seen['10']||S.app.seen['11'])||!(S.app.seen['01']||S.app.seen['11'])){S.msg='배선 완성! 앱에서 CH1과 CH2를 각각 눌러 펌프와 성장등이 따로 켜지는지 확인하세요.';return}
+  if(L.step==='game2'){const ty=S.parts.find(p=>p.type==='tuya2ch'),pu=S.parts.find(p=>p.type==='pump'),gl=S.parts.find(p=>p.type==='led220'),ac=S.parts.find(p=>p.type==='ac220');
+    if(r.burn[ty.id]){S.msg='⚠️ 입력에 220V가 들어갔어요! <b>입력은 보드를 켜는 전원 자리</b>라 7~32V(우리는 15V)만 넣어요. 220V는 채널(COM·NO) 쪽에만!';if(!S.bInShown){S.burns++;S.bInShown=true}return}
+    S.bInShown=false;
+    if(!r.state[ty.id].pw){S.msg='① <b>입력</b>부터: 아답터 15V 빨강(+) → 보드 <b>입력+</b>, 검정(−) → <b>입력−</b>. 보드가 살아나면 와이파이 표시가 주황색으로 켜져요.';return}
     S.step=Math.max(S.step,2);
-    const m=st(false,false,true);
-    if(!(m.p&&!m.g)){S.msg='📶 와이파이가 끊기면? 수동 스위치를 S1과 GND 사이에 연결해 손으로도 펌프를 켤 수 있게 하세요.';return}
-    if(!sw.st.on){S.msg='수동 스위치를 눌러 ON 해 보세요. 앱 없이도 펌프가 돌아야 해요.';return}
-    S.step=3;S.tab='over';toast('📱+✋ 앱으로도, 손으로도 펌프를 켰어요! 스마트팜 모형과 같은 구조예요.','good')}
+    const st=(c1,c2)=>solve(S.parts,S.wires,{[ty.id]:{ch1:c1,ch2:c2}});
+    const A=st(true,false),B=st(false,true),Z=st(false,false);
+    const lit=(x,p)=>!!x.lit[p.id],burnt=x=>x.burn[pu.id];
+    if(burnt(A)||burnt(B)||burnt(Z)){S.msg='⚠️ 펌프에 220V가 갈 수 있어요! 220V 콘센트는 CH1에만, CH2의 COM2에는 <b>입력+ (15V)</b>를 연결해요.';if(!S.bPuShown){S.burns++;S.bPuShown=true}return}
+    S.bPuShown=false;
+    if(!lit(A,gl)){const gv=Math.abs(A.V[gl.id]||0);S.msg=gv>3&&gv<40?'성장등에 15V밖에 안 와요. 성장등은 <b>220V</b>로 켜요. 220V 콘센트 갈색(L) → COM1, NO1 → 성장등 갈색(L), 콘센트 파랑(N) → 성장등 파랑(N).':'② <b>CH1</b>: 220V 콘센트 갈색(L) → <b>COM1</b>, <b>NO1</b> → 성장등 갈색(L), 콘센트 파랑(N) → 성장등 파랑(N) 로 바로. 그리고 앱에서 CH1을 눌러 봐요.';return}
+    if(lit(Z,gl)){S.msg='CH1을 꺼도 성장등이 켜져 있어요. 갈색선이 꼭 <b>COM1 → NO1</b>을 지나가야 해요.';return}
+    if(Math.abs(Z.vAt(gl.id+'.L')-Z.vAt(ac.id+'.N'))>100){S.msg='지금은 <b>파랑(N)</b>을 끊었어요. 꺼져 있어도 성장등에 220V가 남아 위험해요. <b>갈색(L)</b>을 끊어 COM1·NO1에 물려요.';if(!S.nShown){S.mixV++;S.nShown=true}return}
+    if(lit(A,pu)){S.msg='CH1을 켰는데 펌프도 돌아요. 펌프는 <b>CH2</b>(NO2)로 따로 연결해요.';return}
+    if(!lit(B,pu)){S.msg='③ <b>CH2</b>: 채널은 스스로 전기를 만들지 않아요! <b>입력+ 에서 선을 내려 COM2에 먼저 연결</b>(점퍼)하고, NO2 → 펌프 빨강(+), 펌프 검정(−) → 입력− 로 이어요.';return}
+    if(lit(Z,pu)){S.msg='CH2를 꺼도 펌프가 돌아요. 펌프 빨강선은 COM2가 아니라 <b>NO2</b>에!';return}
+    S.app.seen[(S.app.c1?1:0)+''+(S.app.c2?1:0)]=1;
+    if(!(S.app.seen['10']||S.app.seen['11'])||!(S.app.seen['01']||S.app.seen['11'])){S.msg='배선 완성! 왼쪽 아래 앱에서 <b>CH1</b>과 <b>CH2</b>를 각각 눌러 성장등과 펌프가 따로 켜지는지 확인하세요.';return}
+    S.step=3;S.tab='over';toast('📱 입력은 15V, CH1은 220V, CH2는 15V — 기준이 다른 전기를 한 보드로 제어했어요!','good')}
 }
 
+const IOBOX=`<table class="tbl" style="margin:8px 0"><tr><th></th><th>입력 (INPUT)</th><th>채널 (CH1·CH2)</th></tr>
+<tr><td><b>하는 일</b></td><td>보드를 살리는 <b>전원</b> 자리 (와이파이·릴레이 코일이 쓰는 밥)</td><td>보드 속 <b>스위치(접점)</b> 두 개 — 지나가게 할지 말지만 정함</td></tr>
+<tr><td><b>전기</b></td><td>AC/DC 7~32V → 우리는 <b>15V</b></td><td><b>스스로 전기 없음</b>. 넣어 준 전기가 지나감 (CH1: 220V, CH2: 15V)</td></tr>
+<tr><td><b>결선</b></td><td>아답터 빨강 → 입력+<br>검정 → 입력− (펌프 검정도 여기)</td><td>CH1: 갈색(L) 끊어 COM1·NO1<br>CH2: 입력+ → COM2 점퍼, NO2 → 펌프 빨강</td></tr></table>
+<div class="note tip">헷갈리면 이렇게: <b>입력 = 보드의 밥</b>, <b>채널 = 보드가 대신 눌러 주는 스위치</b>. 스위치는 전기를 만들지 않아요!</div>`;
 /* ---------- 오른쪽 패널 ---------- */
 function renderPanel(){
   const pb=document.getElementById('pb');if(!pb)return;
@@ -781,7 +819,7 @@ function renderPanel(){
 }
 function stepList(){return `<ul class="steps">${S.L.steps.map((t,i)=>`<li class="${i<S.step?'ok':i===S.step?'cur':''}"><i>${i<S.step?'✓':i+1}</i>${t}</li>`).join('')}</ul>`}
 function panelOver(){
-  const L=S.L;let h=`<h2>${L.title}</h2><p>${L.story}</p>${stepList()}`;
+  const L=S.L;let h=`<h2>${L.title}</h2><p>${L.story}</p>${L.step==='game2'?IOBOX:''}${stepList()}`;
   if(L.fixed){
     if(S.step<1)return h+`<div class="note tip">스위치를 눌러 ON, 다시 눌러 OFF. 릴레이 접점이 어떻게 바뀌는지, NO 전구와 NC 전구가 언제 켜지는지 보세요.</div>`;
     if(S.step<2){const order=shuffle(CARDS.map((_,i)=>i),hash(user.sid+'s4c'));
@@ -827,7 +865,7 @@ function finishLesson(){
   const add=(k,ok,wr)=>{tp[k].ok+=ok;tp[k].wrong+=wr};let mistakes=0;
   if(L.step==='intro'){add('relay',1,S.pickWrong);add('contact',1,0);add('safety',S.shorts?0:1,S.shorts);mistakes=S.shorts}
   if(L.step==='game1'){add('ctrl',S.mixV||S.pickWrong?0:1,S.mixV+S.pickWrong);add('safety',S.burns||S.shorts?0:1,S.burns+S.shorts);mistakes=S.burns+S.shorts+S.mixV}
-  if(L.step==='game2'){add('relay',1,S.pickWrong);add('ctrl',1,0);add('safety',S.shorts?0:1,S.shorts);mistakes=S.shorts+S.pickWrong}
+  if(L.step==='game2'){add('relay',1,S.pickWrong);add('ctrl',S.burns?0:1,S.burns);add('safety',S.shorts||S.mixV?0:1,S.shorts+S.mixV);mistakes=S.shorts+S.pickWrong+S.burns+S.mixV}
   if(L.step==='game3'){mistakes=Object.keys(S.cards.bad).length}
   const topics={};TOPICS.forEach(k=>{if(tp[k].ok+tp[k].wrong>0)topics[k]=tp[k]});
   finishStep(L.step,{topics:topics,mistakes:mistakes,seconds:sec,detail:`선택오답${S.pickWrong} 합선${S.shorts} 코일탐${S.burns} 전압혼동${S.mixV}`});
@@ -841,7 +879,7 @@ function panelParts(){
   const keys=S.placed?[...new Set(S.parts.map(p=>p.key))]:L.pal;
   h+=keys.map(k=>{const X=PALX[k],p=PARTS[X.type];return `<div class="pcard">${mini(X.type,Object.assign({},showSt(X.type),X.st||{}))}<div><b>${X.name||p.name}</b><p>${p.role}</p><p class="mute"><b>생활 속</b> ${p.life}</p><p style="color:#7a1f15"><b>주의</b> ${p.warn}</p></div></div>`}).join('');
   h+=`<h3>릴레이 단자 읽기</h3><table class="tbl"><tr><th>단자</th><th>뜻</th></tr><tr><td>A1 · A2</td><td>코일 (전자석) – 제어 쪽</td></tr><tr><td>COM</td><td>공통 – 부하 전원이 들어오는 곳</td></tr><tr><td>NO (A접점)</td><td>평소 열림 → 코일 ON이면 닫힘</td></tr><tr><td>NC (B접점)</td><td>평소 닫힘 → 코일 ON이면 열림</td></tr></table>`;
-  if(L.step==='game2')h+=`<h3>투야 2CH 보드 단자</h3><table class="tbl"><tr><td>DC+ · DC−</td><td>보드 전원 (7~32V, 여기선 12V)</td></tr><tr><td>S1 · S2 · GND</td><td>수동 스위치 입력 (S와 GND를 이으면 켜짐)</td></tr><tr><td>COM1 · NO1 · NC1</td><td>CH1 릴레이 접점</td></tr><tr><td>COM2 · NO2 · NC2</td><td>CH2 릴레이 접점</td></tr></table><p class="small mute">보드 제품마다 단자 이름(K1·K2, IN 등)과 입력 방식(누를 때 토글/누르는 동안 켜짐)이 조금씩 달라요. 실물 보드의 인쇄된 글자를 꼭 확인하세요.</p>`;
+  if(L.step==='game2')h+=`<h3>투야 2CH 보드 단자</h3><table class="tbl"><tr><td>Input (입력 2칸)</td><td>보드 전원 (DC/AC 7~32V, 우리는 15V 아답터). 옆의 USB 단자로 5V를 넣어도 보드는 켜져요</td></tr><tr><td>Manual R1 · R2</td><td>보드 위 버튼 — 와이파이 없이 손으로 CH1·CH2를 켜고 꺼요</td></tr><tr><td>Mode</td><td>동작 방식(누를 때마다 켜짐/꺼짐 등) 바꾸기·앱 연결</td></tr><tr><td>NC · COM · NO (위 블록)</td><td>CH1(R1) 릴레이 접점</td></tr><tr><td>NC · COM · NO (아래 블록)</td><td>CH2(R2) 릴레이 접점</td></tr></table><p class="small">보드 속 릴레이는 <b>SRD-05VDC</b>(코일 5V, 접점 10A 250VAC·10A 30VDC)예요. 입력 15V를 보드가 5V로 낮춰 코일을 움직여요 — 2번 레슨의 "5V로 큰 전기 켜기"가 이 보드 안에 들어 있는 거예요.</p><p class="small">우리 실물 보드는 뒷면에 <b>빨간 점퍼선</b>을 납땜해 입력+와 펌프 쪽 COM을 미리 이어 두었어요. 그래서 그 Input 단자에는 꼭 아답터 <b>빨강(+)</b>을 물려야 해요.</p><p class="small mute">Input에는 +·− 표시가 없어요. 점퍼선이 붙은 쪽이 +예요. 거꾸로 물리면 펌프가 반대로 돌아 물이 안 나올 수 있어요.</p>`;
   return h;
 }
 /* ---------- 회로 탭 ---------- */
@@ -855,7 +893,7 @@ function panelCirc(){
   let svg=`<text x="70" y="16" font-size="11" font-weight="900" fill="#7b4fb0">제어 회로</text><text x="250" y="16" font-size="11" font-weight="900" fill="#c4702a">부하 회로</text><line x1="160" y1="20" x2="160" y2="165" stroke="#d6c7a6" stroke-dasharray="4 4"/>`;
   svg+=W('M30 40H60M96 40H120V70')+`<circle cx="60" cy="40" r="3" fill="#2b2620"/><circle cx="96" cy="40" r="3" fill="#2b2620"/><line x1="60" y1="40" x2="92" y2="28" stroke="#2b2620" stroke-width="3"/>`+coil(120,80)+W('M120 90V140H30V40')+`<text x="24" y="100" font-size="10" font-weight="900">${L.step==='game1'?'5V':'12V'}</text>`;
   svg+=W('M190 40H220')+no(220,40)+W('M260 40H300')+lamp(312,40)+W('M324 40H350V140H190V40')+W('M200 40V90H220')+nc(220,90)+W('M260 90H300')+lamp(312,90)+W('M324 90H350')+`<text x="184" y="160" font-size="10" font-weight="900">${L.step==='game1'?'12V':'12V'}</text><path d="M120 70 Q160 40 230 34" fill="none" stroke="#7b4fb0" stroke-width="1.6" stroke-dasharray="3 3"/>`;
-  const txt=L.step==='game2'?`<p>투야 2CH 보드 안에는 <b>와이파이 칩(제어)</b>과 <b>릴레이 2개(접점)</b>가 함께 있어요. 앱 명령 → 와이파이 칩 → 릴레이 코일 → 접점(COM·NO) → 펌프·성장등.</p><p><b>S1·S2 입력</b>은 와이파이 대신 손 스위치로 같은 릴레이를 움직이는 길이에요. 5회차에서는 이렇게 <b>수동/자동</b>을 함께 쓰는 시퀀스 회로를 배워요.</p>`
+  const txt=L.step==='game2'?`<p>투야 2CH 보드 안에는 <b>와이파이 칩(제어)</b>과 <b>릴레이 2개(접점)</b>가 함께 있어요. <b>입력 15V</b>가 와이파이 칩과 코일을 살리고(제어 회로), 앱 명령이 오면 코일이 접점을 붙여요.</p><p>접점 쪽(부하 회로)은 입력과 <b>전기 기준이 달라요</b>. CH1에는 <b>220V</b>가, CH2에는 점퍼로 빌려 온 <b>15V</b>가 지나가요. 두 부하 회로는 서로 섞이지 않게 따로 연결해요.</p>`
    :`<p>왼쪽 <b style="color:#7b4fb0">제어 회로</b>는 코일(R)을 켜고 끄는 작은 전기, 오른쪽 <b style="color:#c4702a">부하 회로</b>는 전구·펌프가 쓰는 큰 전기예요. 두 회로는 <b>전선으로 이어져 있지 않고</b>, 코일의 자력으로만 연결돼요(점선).</p><p>코일이 켜지면 <b>NO는 닫히고 NC는 열려요</b>. 회로도에는 항상 코일이 꺼진 "평소 상태"로 그려요.</p>`;
   return `<h2>회로</h2><svg viewBox="0 0 370 170" style="width:100%;background:#fffdf6;border:1.5px solid var(--line);border-radius:12px">${svg}</svg>${txt}`;
 }
@@ -870,7 +908,8 @@ function panelCalc(){
 → 220V 쪽 최대 약 2,200W
 → 12V 쪽 최대 약 120W</div>`;
   if(L.step==='game1')h+=`<p>5V 릴레이에 12V를 걸면 I = 12 ÷ 70 ≈ <em>171mA</em>, 전력 = 2W. 코일 정격의 약 6배라 과열돼요.</p>`;
-  if(L.step==='game2')h+=`<p>보드 약 0.05A + 펌프 0.5A + 성장등 1A ≈ 1.6A → 12V 전원(아답터)은 <b>2A 이상</b>이 좋아요.</p>`;
+  if(L.step==='game2')h+=`<div class="code">15V 쪽: 보드 약 0.06A + 펌프 약 0.6A ≈ <em>0.7A</em> → 15V 아답터 1A 이상
+220V 쪽: 성장등 20W ÷ 220V ≈ <em>0.09A</em> → 접점 10A 250V 안에 여유</div><p>입력(15V)과 CH1(220V)은 <b>전압이 다른 두 세상</b>이에요. 릴레이 접점 덕분에 15V 보드로 220V 성장등을 안전하게 켜요.</p>`;
   return h;
 }
 
@@ -917,6 +956,6 @@ function viewDone(){
 setHeader();viewLogin();
 
 </script>
-<script src="level.js?v=4"></script><script src="parts-lib.js?v=1"></script><script src="hub.js?v=4"></script><script src="review.js?v=1"></script>
+<script src="level.js?v=4"></script><script src="parts-lib.js?v=2"></script><script src="hub.js?v=5"></script><script src="review.js?v=2"></script>
 </body>
 </html>
