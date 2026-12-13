@@ -1323,13 +1323,13 @@
     function updateMissionPart(idx, partId) {
       state.missions[idx] = {
         partId,
-      // 10개 외부 부품 타겟 핀 그리기 (18번 휠형 조건부 포함)
-      const layer = document.getElementById('camera-targets-layer');
-      layer.innerHTML = '';
-      const staticCoords = {
-        '01': { x: 226, y: 360 }, '02': { x: 224, y: 215 }, '03': { x: 348, y: 188 },
-        '07': { x: 642, y: 290 }, '08': { x: 176, y: 332 }, '09': { x: 382, y: 258 },
-        '10': { x: 302, y: 152 }, '11': { x: 216, y: 210 }, '18': { x: 492, y: 362 }, '20': { x: 188, y: 282 }
+        step1Done: false,
+        step1Correct: false,
+        verifiedVisual: false,
+        userName: '',
+        userFunc: '',
+        userReason: '',
+        checked: false
       };
       renderMissions();
       renderTreasureMap();
@@ -1383,13 +1383,13 @@
         `도면에서 <strong class="text-safety-400">${part.id}번 부품</strong>의 위치를 직접 클릭해 카메라로 인증하세요!`;
       document.getElementById('camera-feedback').textContent = '';
 
-      // 9개 외부 부품 타겟 핀 그리기
+      // 10개 외부 부품 타겟 핀 그리기 (18번 휠형 조건부 포함)
       const layer = document.getElementById('camera-targets-layer');
       layer.innerHTML = '';
       const staticCoords = {
         '01': { x: 226, y: 360 }, '02': { x: 224, y: 215 }, '03': { x: 348, y: 188 },
         '07': { x: 642, y: 290 }, '08': { x: 176, y: 332 }, '09': { x: 382, y: 258 },
-        '10': { x: 302, y: 152 }, '11': { x: 216, y: 210 }, '20': { x: 188, y: 282 }
+        '10': { x: 302, y: 152 }, '11': { x: 216, y: 210 }, '18': { x: 492, y: 362 }, '20': { x: 188, y: 282 }
       };
 
       Object.entries(staticCoords).forEach(([id, pos]) => {
