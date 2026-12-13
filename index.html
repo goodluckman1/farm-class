@@ -29,9 +29,11 @@ a.card:hover,a.card:focus-visible{box-shadow:5px 5px 0 var(--c)}
 <div id="list"></div>
 </main>
 <script>
+/* 굴착기 아이콘 (🚜 이모지는 트랙터 모양이라 직접 그림) */
+const EXC = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" style="height:1.3em;width:auto;vertical-align:-.3em" aria-hidden="true"><g stroke="#2b2620" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="62" width="62" height="16" rx="8" fill="#3f3a33"/><path d="M6 42h56v15H6z" fill="#f2b632"/><path d="M40 42V20h18l4 8v14z" fill="#f2b632"/><path d="M44 24h12l3 6v8H44z" fill="#bfe3f2"/><path d="M58 46 L86 12 L93 16 L66 50 Z" fill="#f2b632"/><path d="M86 12 L105 40 L99 44 L82 18 Z" fill="#f2b632"/><path d="M96 40 L106 42 Q117 56 100 65 L89 61 L97 50 Z" fill="#6b6255"/></g></svg>`;
 /* 수업 목록: link 가 비어 있으면 '준비 중'으로 보입니다. */
 const CLASSES = [
-{ name:'🚜 굴착기', desc:'조종 레버 시뮬레이터', link:'https://goodluckman1.github.io/excavator-sim/', color:'#b45309' },
+{ name:EXC+' 굴착기', desc:'조종 레버 시뮬레이터 · 구조 탐구 & 보물찾기', link:'excavator.html', color:'#b45309' },
 { name:'🏗️ 지게차', desc:'지게차 수업 자료', link:'', color:'#a16207' },
 { name:'⚙️ 농업기계', desc:'농업기계 수업 자료', link:'', color:'#15803d' },
 { name:'⚡ 전기', desc:'전기의 이해 기본 · 게임으로 배우는 회로와 배선', link:'electric.html', color:'#1d4ed8' },
