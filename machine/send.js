@@ -16,7 +16,7 @@ window.FarmSend = (function(){
 .farmsend .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px}
 @media(min-width:560px){.farmsend .who{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr)}}
 @media(max-width:559px){.farmsend .who label:last-child{grid-column:1/-1}}
-.farmsend .who label{font-weight:800}.farmsend .who input{font-weight:800;font-size:19px}
+.farmsend .who label{font-weight:800}.farmsend .who input,.farmsend .who select{font-weight:800;font-size:19px;height:52px}
 .farmsend input.code{max-width:180px}.farmsend input[type=file]{border-style:dashed;padding:9px;font-size:15px}
 .farmsend .pic{display:flex;gap:12px;align-items:center;margin-top:8px}.farmsend .pic img{max-width:160px;max-height:160px;border-radius:10px;display:block}
 .farmsend .pic button{background:#fff;color:#1f2328;border:2px solid #1f2328;min-height:42px;padding:0 14px}
@@ -64,7 +64,8 @@ window.FarmSend = (function(){
     const msg = el('p', { className: 'msg' }); msg.setAttribute('role', 'status');
     const say = (t, ok) => { msg.textContent = t; msg.style.color = ok ? '#1f8a4c' : '#c92a2a'; };
     const num = (label, max) => { const i = el('input', { type: 'number', inputMode: 'numeric', min: 1, max, required: true }); return [i, el('label', {}, [label, i])]; };
-    const [g, gl] = num('학년', 3), [c, cl] = num('반', 30), [n, nl] = num('번호', 60);
+    const g = el('select', { required: true }, [el('option', { value: '', textContent: '선택' }), ...[1, 2, 3].map(y => el('option', { value: String(y), textContent: y + '학년' }))]), gl = el('label', {}, ['학년', g]);
+    const [c, cl] = num('반', 30), [n, nl] = num('번호', 60);
     const name = el('input', { type: 'text', maxLength: 20, required: true, autocomplete: 'off' });
     const set = el('fieldset', { disabled: !url }, [el('div', { className: 'who' }, [gl, cl, nl, el('label', {}, ['이름', name])])]);
     const items = o.fields.map((f, i) => {
