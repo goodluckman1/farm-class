@@ -230,7 +230,7 @@ footer{margin:44px 0 34px;color:var(--ink2);font-size:14px;text-align:center}
 
 
   <section id="mission" aria-labelledby="h-mission">
-    <div class="sec-head"><h2 id="h-mission">내 사진 미션 받기</h2><span>출석번호를 넣으면 내 미션이 나와요. 사진 1장을 찍어 밴드에 올려요.</span></div>
+    <div class="sec-head"><h2 id="h-mission">내 사진 미션 받기</h2><span>출석번호를 넣으면 내 미션이 나와요. 사진 1장을 찍어 아래 기록 보내기나 밴드에 올려요.</span></div>
     <div class="mission">
       <div class="card">
         <label for="mynum" style="font-weight:800">내 출석번호</label>
@@ -606,7 +606,7 @@ function giveMission(){
     <details style="margin:0 0 4px"><summary style="cursor:pointer;font-weight:800;color:var(--yellow)">힌트: 이 부분은 무슨 일을 할까? (눌러서 보기)</summary><p style="margin:6px 0 0">${m.role}</p></details>
     <div class="cond">${CONDS[v]}</div>
     ${m.tip?`<p style="margin:0 0 8px;font-size:15px">💡 ${m.tip}</p>`:""}
-    <ul><li>실습장에서 지게차를 찾아 <b>사진 1장</b>을 찍어요.</li><li>밴드에 올릴 때 아래 캡션의 <b>역할을 내 말로 한 줄</b> 채워요.</li></ul>
+    <ul><li>실습장에서 지게차를 찾아 <b>사진 1장</b>을 찍어요.</li><li>사진을 올릴 때 아래 캡션의 <b>역할을 내 말로 한 줄</b> 채워요.</li></ul>
     <div class="cap">${cap}</div>
     ${m.id?`<button class="btn y" style="margin-top:12px;width:100%" id="mhelp">사전에서 ${m.n} 보기</button>`:""}</div>`;
   if(m.id){$("#mhelp").onclick=()=>{openPart(m.id,1,false);$("#finder").scrollIntoView({behavior:"smooth"});};}
@@ -631,8 +631,10 @@ if(window.FarmSend) FarmSend.mount("#sendBox",{lesson:"1회차",done:()=>doneIte
  {key:"고른 사건",label:"가장 자신 있는 사건 하나",options:["사건 1 앞바퀴는 왜 뒷바퀴보다 클까?","사건 2 방향을 바꾸는 바퀴가 왜 뒤에 있을까?","사건 3 뒤쪽은 왜 두툼하고 무거울까?","사건 4 지붕과 철망은 왜 있을까?"]},
  {key:"내 추리",label:"내 추리",help:"모양과 그 까닭을 이어서 써요. “왜냐하면”, “그래서”를 써 보세요.",required:true},
  {key:"부위와 역할",label:"내 사진 미션 부위와 역할",help:"친구에게 알려 주듯이 내 말로 써요.",required:true},
+ {key:"내 미션 사진",label:"내 미션 사진",help:"미션에서 받은 부위를 찍은 사진 1장을 골라요. 바로 찍어도 돼요.",photo:true},
  {key:"실물에서 확인한 것",label:"진짜 지게차를 보고 확인한 것",help:"아직 못 봤으면 비워 둬도 돼요."},
- {key:"더 궁금한 점",label:"더 궁금한 점",help:"없으면 비워 둬도 돼요."}
+ {key:"더 궁금한 점",label:"더 궁금한 점",help:"없으면 비워 둬도 돼요."},
+ {key:"학습지 사진",label:"다 쓴 학습지 사진",help:"글씨가 잘 보이게 찍어요. 종이로 냈으면 비워 둬도 돼요.",photo:true}
 ]});
 
 renderTabs();renderStage();renderCard();renderTerms();renderCalls();renderCases();renderMatch();renderDone();
