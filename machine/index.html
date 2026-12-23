@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>농업기계 · 전체 수업 | 어른아이의 수업 모음</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1e8;color:#23241f;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;line-height:1.6;word-break:keep-all}
+main{max-width:960px;margin:0 auto;padding:2rem 1rem 3rem}
+header{border-bottom:2px solid #23241f;padding-bottom:1rem;margin-bottom:1.5rem}
+header a{color:#5c5a52;text-decoration:none;font-weight:700}header a:hover{color:#23241f;text-decoration:underline}
+h1{margin:.4rem 0 0;font-size:clamp(1.6rem,6vw,2.4rem)}
+header p{margin:.3rem 0 0;color:#5c5a52}
+h2.unit{font-size:1.25rem;margin:2rem 0 .8rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{display:flex;flex-direction:column;background:#fffdf7;border:1.5px solid #23241f;border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+a.card:hover,a.card:focus-visible{box-shadow:5px 5px 0 #15803d;outline:none}
+.card img{width:100%;height:170px;object-fit:cover;display:block;border-bottom:1.5px solid #23241f}
+.card div{padding:1rem 1.1rem 1.1rem}
+.card span{font-weight:800;color:#15803d}
+.card h3{margin:.1rem 0 .3rem;font-size:1.25rem}
+.card p{margin:0 0 .7rem;color:#5c5a52}
+.card b{color:#15803d}
+.soon{border-style:dashed;opacity:.7}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="../">← 어른아이의 수업 모음</a>
+<h1>⚙️ 농업기계</h1>
+<p>오늘 배울 회차를 골라 눌러 보세요.</p>
+</header>
+<div id="list"></div>
+</main>
+<script>
+/* 차시 목록: 새 차시를 만들면 아래에 한 줄씩 더하면 됩니다.
+ * link 가 비어 있으면 '준비 중'으로 보입니다. img 는 없어도 됩니다.
+ * 1회차는 학습지 QR이 forklift/ 주소로 인쇄되어 있어서 그 자리에 둡니다. 2회차부터는 machine/2/, machine/3/ … 에 둡니다.
+ */
+const LESSONS = [
+{ unit:'지게차', no:'1회차', title:'지게차 사전', desc:'부위 찾기 · 고장 접수 · 설계자 탐정 노트', link:'../forklift/', img:'../forklift/images/side.jpg' },
+];
+const list = document.getElementById('list'), grids = {};
+for (const l of LESSONS) {
+  if (!grids[l.unit]) {
+    const h = document.createElement('h2'); h.className = 'unit'; h.textContent = l.unit;
+    grids[l.unit] = document.createElement('div'); grids[l.unit].className = 'grid';
+    list.append(h, grids[l.unit]);
+  }
+  const card = document.createElement(l.link ? 'a' : 'div');
+  card.className = l.link ? 'card' : 'card soon';
+  if (l.link) card.href = l.link;
+  card.innerHTML = `${l.img ? `<img src="${l.img}" alt="">` : ''}<div><span>${l.no}</span><h3>${l.title}</h3><p>${l.desc}</p><b>${l.link ? '들어가기 →' : '준비 중'}</b></div>`;
+  grids[l.unit].append(card);
+}
+</script>
+</body>
+</html>

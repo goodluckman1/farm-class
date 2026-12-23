@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2328">
+<title>지게차 사전 · 1회차 · 어른아이의 수업 모음</title>
+<meta name="claude:search" content="학교 지게차 사진 위의 번호를 눌러 부위의 이름과 역할을 한 칸씩 알아가는 학생용 교육 사전 페이지. 사진 탭, 고장 접수 퀴즈, 용어 검색이 있다. 노란색과 검정색의 안전 표지 느낌의 밝은 모바일 화면이다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#1f2328; --ink2:#4a5057; --paper:#f6f3ea; --card:#ffffff; --line:#e3ddcc;
+  --yellow:#f6b900; --yellow-d:#c99700; --orange:#e8590c; --green:#1f8a4c; --red:#c92a2a;
+  --radius:18px; --shadow:0 2px 0 rgba(31,35,40,.06),0 10px 28px rgba(31,35,40,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.6;font-size:17px;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* 상단 */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;
+  background:repeating-linear-gradient(-45deg,var(--yellow) 0 18px,var(--ink) 18px 36px)}
+.hero .wrap{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:34px}
+.crumb{font-size:14px;opacity:.8;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.crumb:hover{opacity:1}
+.hero h1{margin:14px 0 4px;font-size:clamp(28px,6vw,44px);letter-spacing:-.02em;line-height:1.2}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p{margin:0;max-width:640px;opacity:.9}
+.tag{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-size:13px;
+  padding:3px 10px;border-radius:999px;letter-spacing:.02em;margin-bottom:6px}
+
+/* 섹션 */
+section{margin:34px 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:24px;letter-spacing:-.02em}
+.sec-head span{color:var(--ink2);font-size:15px}
+
+/* 사진 찾기 */
+.finder{display:grid;gap:18px}
+@media(min-width:920px){.finder{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;white-space:nowrap;min-height:44px}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.stage{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#000;line-height:0;user-select:none}
+.stage img{width:100%;height:auto;display:block}
+.stage.narrow{max-width:420px;margin:0 auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;
+  background:var(--yellow);border:3px solid var(--ink);color:var(--ink);font-weight:900;font-size:19px;line-height:1;
+  display:grid;place-items:center;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.4);transition:transform .15s}
+.pin::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--yellow);opacity:0;animation:ping 2.4s infinite}
+@keyframes ping{0%{transform:scale(.7);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}
+.pin:hover{transform:translate(-50%,-50%) scale(1.1)}
+.pin[aria-pressed="true"]{background:var(--orange);color:#fff}
+.pin[aria-pressed="true"]::before{border-color:var(--orange)}
+.box{position:absolute;border:4px dashed var(--orange);border-radius:10px;background:rgba(232,89,12,.16);
+  box-shadow:0 0 0 9999px rgba(0,0,0,0);pointer-events:none;animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{50%{background:rgba(232,89,12,.30)}}
+.caption{font-size:14px;color:var(--ink2);margin:8px 2px 0}
+
+/* 카드 */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;border:1px solid var(--line)}
+.card.empty{display:grid;place-items:center;text-align:center;min-height:200px;color:var(--ink2);border-style:dashed;box-shadow:none;background:transparent}
+.card .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--yellow);font-weight:900;margin-right:8px}
+.card h3{margin:0 0 4px;font-size:22px;display:flex;align-items:center}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.step{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fffdf7}
+.step h4{margin:0 0 4px;font-size:14px;letter-spacing:.04em;color:var(--ink2);display:flex;gap:8px;align-items:center}
+.step h4 b{background:var(--yellow);color:var(--ink);border-radius:999px;padding:1px 9px;font-size:13px}
+.step p{margin:0}
+.step.locked{opacity:.5;border-style:dashed}
+.step.answer{border-color:var(--green);background:#f1faf4}
+.answer-name{font-size:26px;font-weight:900;letter-spacing:-.02em;color:var(--green);margin:0 0 2px}
+.answer-name small{font-size:14px;font-weight:600;color:var(--ink2);margin-left:6px}
+.next{margin-top:12px;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;font-size:17px}
+.next:hover{background:#000}
+.tipbox{margin-top:10px;background:#fff6d6;border-radius:12px;padding:10px 12px;font-size:15px}
+.safe{margin-top:10px;background:#ffe9e0;border-left:6px solid var(--orange);border-radius:10px;padding:10px 12px;font-size:15px}
+
+/* 용어 */
+.search{width:100%;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;font:inherit;background:#fff;min-height:48px}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px;list-style:none;padding:0}
+.term{width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:64px}
+.term:hover{border-color:var(--ink)}
+.term b{display:block;font-size:18px}
+.term span{font-size:14px;color:var(--ink2)}
+
+/* 신고 센터 */
+.calls{display:grid;gap:14px}
+@media(min-width:760px){.calls{grid-template-columns:1fr 1fr}}
+.call{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);padding:18px;position:relative;overflow:hidden}
+.call .no{display:inline-block;font-weight:800;font-size:13px;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px}
+.call .no.hard{background:var(--orange)}
+.call q{display:block;margin:10px 0 12px;font-size:18px;font-weight:700;quotes:none}
+.opts{display:grid;gap:8px}
+.opt{border:2px solid var(--ink);background:#fff;border-radius:12px;min-height:48px;font-weight:700;padding:8px 12px;text-align:left}
+.opt:hover{background:#fff6d6}
+.opt.wrong{border-color:var(--red);background:#fff0f0;color:var(--red)}
+.opt.right{border-color:var(--green);background:#e7f7ed;color:var(--green)}
+.fb{margin-top:10px;font-size:15px;min-height:1px}
+.fb .stamp{display:inline-block;border:3px solid var(--green);color:var(--green);font-weight:900;padding:2px 12px;border-radius:8px;transform:rotate(-4deg);margin-bottom:6px}
+.fb button{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;margin-top:6px}
+.done-bar{margin-top:16px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:16px 18px;display:none}
+.done-bar.on{display:block}
+.done-bar b{color:var(--yellow)}
+
+
+/* 설계 탐정 */
+.navchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.navchips a{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.navchips a:hover{background:var(--yellow);color:var(--ink)}
+.cases{display:grid;gap:16px;align-items:start}
+@media(min-width:900px){.cases{grid-template-columns:1fr 1fr}}
+.case{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:10px}
+.case h3{margin:0;font-size:20px;line-height:1.35}
+.case h3 small{display:block;font-size:13px;color:var(--orange);letter-spacing:.06em;margin-bottom:2px}
+.obs{background:#fffdf7;border:2px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.sim{background:#f1efe6;border-radius:14px;padding:10px;border:1px solid var(--line)}
+.sim svg{width:100%;height:auto;display:block}
+.simctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:15px}
+.simctl button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;min-height:40px}
+.simctl button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.simctl input[type=range]{flex:1;min-width:140px;accent-color:var(--orange);height:32px}
+.simnote{font-size:15px;margin-top:6px;min-height:24px;font-weight:700}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px;font-weight:700}
+.bar i{display:block;height:26px;border-radius:6px;background:var(--orange);transition:width .5s;min-width:2px}
+.bar span{min-width:92px}
+.pick{display:grid;gap:8px}
+.pick .opt{font-weight:600;font-size:16px}
+.concl{background:#f1faf4;border:2px solid var(--green);border-radius:12px;padding:10px 12px;font-size:15px}
+.concl b{color:var(--green)}
+.warm{display:grid;gap:12px}
+@media(min-width:760px){.warm{grid-template-columns:1fr 1fr}}
+.warm .card h3{font-size:19px}
+.warm ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+
+/* 짝짓기·미션·완료 */
+.match{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:minmax(110px,150px) 1fr;gap:8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.mrow.ok{border-color:var(--green);background:#f1faf4}.mrow.no{border-color:var(--red);background:#fff0f0}
+.mrow b{font-size:17px}
+.mrow select{font:inherit;padding:8px;border:2px solid var(--ink);border-radius:10px;background:#fff;min-height:44px;width:100%}
+.btn{border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;min-height:48px;padding:0 20px;font-size:17px}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.mission{display:grid;gap:14px}
+@media(min-width:760px){.mission{grid-template-columns:minmax(240px,320px) 1fr;align-items:start}}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.numrow input{font:inherit;width:100px;padding:10px;border:2px solid var(--ink);border-radius:12px;min-height:48px;text-align:center;font-size:20px;font-weight:800}
+.mcard{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.mcard small{color:var(--yellow);font-weight:800;letter-spacing:.06em}
+.mcard h3{margin:4px 0 6px;font-size:26px;color:#fff}
+.mcard .cond{background:var(--yellow);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:700;margin:10px 0}
+.mcard ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.cap{background:#fffdf7;color:var(--ink);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px;user-select:all}
+.donecard{border:4px solid var(--green);background:#fff;border-radius:var(--radius);padding:20px;text-align:center}
+.donecard .big{font-size:28px;font-weight:900;color:var(--green)}
+.donecard ul{list-style:none;padding:0;margin:10px 0;display:grid;gap:4px;text-align:left;max-width:360px;margin-inline:auto}
+footer{margin:44px 0 34px;color:var(--ink2);font-size:14px;text-align:center}
+:focus-visible{outline:4px solid var(--orange);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="crumb" href="../machine/">← 농업기계 전체 수업</a>
+    <h1><span class="tag">1회차 · OT</span><br>지게차 <em>사전</em></h1>
+    <p>학습지를 하다 막히면 여기로 오세요. 정답을 바로 알려주지 않고, <b>생각 → 사진 단서 → 이름과 역할</b> 순서로 한 칸씩 도와줘요.</p>
+    <nav class="navchips" aria-label="바로가기"><a href="#finder">사진에서 찾기</a><a href="#calls">고장 접수</a><a href="#match">짝짓기</a><a href="#why">왜 이렇게 생겼을까?</a><a href="#warm">몸풀기 카드</a><a href="#mission">내 사진 미션</a><a href="#send">기록 보내기</a><a href="#terms">용어 찾기</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="finder" aria-labelledby="h-finder">
+    <div class="sec-head"><h2 id="h-finder">사진에서 찾기</h2><span>학습지 사진의 번호와 같아요. 번호를 눌러 보세요.</span></div>
+    <div class="finder">
+      <div>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="stage" id="stage"></div>
+        <p class="caption" id="caption"></p>
+      </div>
+      <div id="card"></div>
+    </div>
+  </section>
+
+  <section id="calls" aria-labelledby="h-calls">
+    <div class="sec-head"><h2 id="h-calls">고장 접수 센터</h2><span>신고 전화가 왔어요. 어느 부분일까요?</span></div>
+    <div class="calls" id="callList"></div>
+    <div class="done-bar" id="doneBar" role="status">신고 4건을 모두 접수했어요! 다음은 <b>짝짓기</b>와 <b>탐정 노트</b>예요.</div>
+  </section>
+
+
+  <section id="match" aria-labelledby="h-match">
+    <div class="sec-head"><h2 id="h-match">부위와 역할 짝짓기</h2><span>왼쪽 부위의 역할을 골라요. 다 고르면 확인!</span></div>
+    <div class="match" id="matchList"></div>
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="matchBtn">확인하기</button><span id="matchMsg" aria-live="polite" style="font-weight:700"></span></div>
+  </section>
+
+  <section id="why" aria-labelledby="h-why">
+    <div class="sec-head"><h2 id="h-why">왜 이렇게 생겼을까? <small style="font-size:15px;color:var(--ink2);font-weight:500">설계자 탐정 노트</small></h2><span>모양에는 모두 이유가 있어요. 실험해 보고, 내 추리를 골라 보세요.</span></div>
+    <div class="cases" id="caseList"></div>
+  </section>
+
+  <section id="warm" aria-labelledby="h-warm">
+    <div class="sec-head"><h2 id="h-warm">몸풀기 카드</h2><span>학습지 몸풀기 문제를 풀다 막히면 열어 보세요.</span></div>
+    <div class="warm">
+      <div class="card"><h3>🟦 팔레트란?</h3>
+        <p style="margin:6px 0 0">짐을 올려 두는 <b>받침판</b>이에요. 바닥과 판 사이에 <b>구멍(틈)</b>이 있어서 <b>포크</b>가 쏙 들어가요. 지게차의 포크가 L자로 길쭉하고 끝이 얇은 이유와 연결해 보세요.</p>
+        <div class="tipbox">💡 팔레트를 들 때는 포크를 구멍 깊숙이, 끝까지 넣어요. (실습 때 선생님이 알려 줘요)</div>
+      </div>
+      <div class="card"><h3>🏷️ “3톤 지게차”의 뜻</h3>
+        <p style="margin:6px 0 0">지게차가 <b>들 수 있는 최대 무게(정격 용량·적재 용량)</b>예요. 3톤 = 3,000kg.</p>
+        <ul>
+          <li>우리 학교 지게차 <b>명판</b>(금속 표지판, 운전석 옆)에서 용량을 찾아 학습지에 적어 보세요.</li>
+          <li>3톤 <b>미만</b>은 12시간 소형건설기계 조종 교육을 받아 면허를 받을 수 있어요. 3톤 <b>이상</b>은 국가기술자격(지게차운전기능사)이 필요해요.</li>
+        </ul>
+        <p class="caption">※ 면허 제도는 바뀔 수 있어요. 취업·시험 전에는 꼭 최신 안내를 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section id="mission" aria-labelledby="h-mission">
+    <div class="sec-head"><h2 id="h-mission">내 사진 미션 받기</h2><span>출석번호를 넣으면 내 미션이 나와요. 사진 1장을 찍어 밴드에 올려요.</span></div>
+    <div class="mission">
+      <div class="card">
+        <label for="mynum" style="font-weight:800">내 출석번호</label>
+        <div class="numrow" style="margin-top:6px"><input id="mynum" type="number" inputmode="numeric" min="1" max="60" placeholder="예: 7"><button class="btn y" id="mgo">미션 받기</button></div>
+        <p class="caption" style="margin-top:10px">번호가 같으면 항상 같은 미션이 나와요. 아래 <b>기록 보내기</b>를 눌렀을 때만 선생님께 전달돼요.</p>
+        <div class="safe" style="margin-top:10px"><b>촬영 안전 규칙</b><br>· 시동이 꺼져 있고, 선생님이 허락한 자리에서만 찍어요.<br>· 포크 아래·지게차 바로 뒤에는 들어가지 않아요.<br>· 친구 얼굴이 나오지 않게 찍어요.</div>
+      </div>
+      <div id="mcard"><div class="card empty"><div><p style="font-size:42px;margin:0">📷</p><p style="margin:0">번호를 넣고 <b>미션 받기</b>를 눌러요.</p></div></div></div>
+    </div>
+  </section>
+
+  <section id="done" aria-labelledby="h-done">
+    <div class="sec-head"><h2 id="h-done">오늘의 웹 미션 확인</h2><span>모두 끝내면 확인 화면이 나와요. 캡처해서 밴드에 올려요.</span></div>
+    <div id="doneBox"></div>
+  </section>
+
+  <section id="send" aria-labelledby="h-send">
+    <div class="sec-head"><h2 id="h-send">탐정 기록 보내기</h2><span>내가 알아낸 것을 내 말로 적어 선생님께 보내요.</span></div>
+    <div id="sendBox"></div>
+  </section>
+
+  <section id="terms" aria-labelledby="h-terms">
+    <div class="sec-head"><h2 id="h-terms">용어 찾기</h2><span>이름을 알고 있다면 바로 찾아봐요. (가나다순)</span></div>
+    <input class="search" id="q" type="search" placeholder="예: 포크, 바퀴, 균형" aria-label="용어 검색">
+    <ul class="terms" id="termList"></ul>
+  </section>
+
+  <section class="card" style="border-left:8px solid var(--orange)">
+    <h3 style="font-size:20px">⚠ 우리 학교 지게차의 안전 표지</h3>
+    <p style="margin:6px 0 0">지게차 옆과 뒤에 붙은 <b>“작업 반경 내 접근 금지”</b> 스티커는, 지게차가 움직이는 동안 그 둘레에 <b>사람이 들어가면 안 된다</b>는 뜻이에요. 지게차는 뒷바퀴로 방향을 꺾기 때문에 뒤쪽 끝이 크게 돌아요. 실습장에서는 선생님이 허락한 자리에서만 기다려요.</p>
+  </section>
+
+</main>
+
+<footer>어른아이의 수업 모음 · 동래원예고등학교 농업기계 · 지게차 사전 1회차</footer>
+
+<script src="../machine/config.js"></script>
+<script src="../machine/send.js"></script>
+<script>
+const HOT = {"side": {"mast": {"boxes": [[36.12, 9.28, 9.7, 65.92]], "pin": [40.97, 19.2]}, "fork": {"boxes": [[3.39, 80.0, 33.21, 15.52]], "pin": [18.18, 87.36]}, "backrest": {"boxes": [[31.76, 43.2, 7.76, 38.08]], "pin": [35.39, 57.6]}, "headguard": {"boxes": [[51.88, 10.24, 42.06, 6.08]], "pin": [72.73, 13.28]}, "counterweight": {"boxes": [[72.73, 62.4, 25.21, 14.72]], "pin": [78.79, 69.6]}, "wheel_front": {"boxes": [[40.0, 64.48, 19.88, 27.36]], "pin": [49.94, 78.4]}, "wheel_rear": {"boxes": [[83.39, 65.6, 13.82, 18.88]], "pin": [90.18, 76.0]}}, "front": {"mast": {"boxes": [[27.86, 2.12, 11.43, 68.56], [65.71, 2.12, 11.43, 68.56]], "pin": [33.57, 30.77]}, "fork": {"boxes": [[18.75, 54.52, 20.89, 41.83], [62.14, 54.33, 13.21, 43.75]], "pin": [31.79, 84.62]}, "backrest": {"boxes": [[14.64, 35.58, 69.64, 15.58]], "pin": [48.21, 42.98]}}, "rear": {"headguard": {"boxes": [[34.06, 1.63, 58.44, 12.45]], "pin": [63.28, 7.14]}, "counterweight": {"boxes": [[10.62, 49.18, 79.69, 47.55]], "pin": [50.0, 62.24]}, "wheel_rear": {"boxes": [[9.84, 77.55, 12.34, 18.16], [76.56, 79.8, 13.44, 18.78]], "pin": [16.09, 86.73]}}, "cab": {"steering": {"boxes": [[15.45, 0.0, 51.36, 52.73]], "pin": [41.09, 16.36]}}};
+const IMG = {
+  side:{src:"images/side.jpg",label:"옆모습",alt:"우리 학교 지게차 옆모습",narrow:false},
+  front:{src:"images/front.jpg",label:"앞모습",alt:"우리 학교 지게차 앞모습",narrow:true},
+  rear:{src:"images/rear.jpg",label:"뒷모습",alt:"우리 학교 지게차 뒷모습",narrow:true},
+  cab:{src:"images/cab.jpg",label:"운전석",alt:"우리 학교 지게차 운전석에서 본 모습",narrow:false}
+};
+const VIEW_ORDER=["side","front","rear","cab"];
+
+const PARTS = [
+ {id:"mast",no:1,name:"마스트",en:"Mast",views:["side","front"],
+  think:"포크는 위아래로 쭉쭉 움직여요. 그런데 포크는 어디를 타고 올라갈까요? 엘리베이터가 오르내리는 길을 떠올려 보세요.",
+  clue:"지게차 맨 앞에 서 있는 검은 기둥이에요. 옆에서는 HYUNDAI 글씨가 세로로 보이고, 앞에서는 기둥이 양쪽에 하나씩 보여요.",
+  role:"포크가 오르내리는 길(레일) 역할을 하는 기둥이에요. 안쪽에는 포크를 들어 올리는 리프트 실린더와 체인이 들어 있고, 이 기둥 전체가 앞뒤로 기울기도 해요.",
+  tip:"엘리베이터가 오르내리는 승강로와 같아요."},
+ {id:"fork",no:2,name:"포크",en:"Fork",views:["side","front"],
+  think:"팔레트(짐을 올려놓는 나무 받침)를 들어 올릴 때, 지게차의 어느 부분이 팔레트 구멍 속으로 들어갈까요?",
+  clue:"맨 앞 바닥 쪽에 놓인 길쭉한 L자 모양 쇠판 두 개예요. 끝으로 갈수록 얇아져서 짐 밑으로 쏙 들어가요.",
+  role:"팔레트의 구멍에 끼워서 짐을 직접 받쳐 들어 올리는 부분이에요. 두 개가 한 쌍으로 움직여요.",
+  tip:"사람의 두 손바닥을 짐 밑에 쏙 넣어 받쳐 드는 모습과 같아요."},
+ {id:"backrest",no:3,name:"백레스트",en:"Backrest",views:["side","front"],
+  think:"포크에 짐을 싣고 마스트를 뒤로 기울이면, 짐이 운전자 쪽으로 쏟아질 수 있어요. 이것을 막아 주는 부분은 어디에 있을까요?",
+  clue:"포크 바로 뒤에 세워진 철망(격자) 모양의 틀이에요. 앞에서 보면 넓은 울타리처럼 보여요.",
+  role:"포크 위 짐의 뒤쪽을 받쳐서, 짐이 운전자 쪽으로 넘어지거나 쏟아지는 것을 막는 짐받이 틀이에요.",
+  tip:"책꽂이 끝에서 책이 넘어지지 않게 받쳐 주는 북엔드와 같아요."},
+ {id:"headguard",no:4,name:"헤드가드",en:"Head guard",views:["side","rear"],
+  think:"높은 곳에서 짐을 내릴 때 위에서 물건이 떨어질 수 있어요. 운전자의 머리는 무엇이 지켜 줄까요?",
+  clue:"운전석 머리 위를 덮고 있는 단단한 지붕 틀이에요. 우리 학교 지게차는 유리창이 달린 운전실이라 지붕처럼 보여요.",
+  role:"위에서 물건이 떨어질 때 운전자의 머리와 몸을 지켜 주는 보호 구조물이에요. 운전자 안전을 위한 꼭 필요한 장치예요.",
+  tip:"운전자의 안전모(헬멧)와 같아요.",
+  safe:"헤드가드와 안전벨트는 운전자를 지키는 기본 장치예요."},
+ {id:"counterweight",no:5,name:"카운터웨이트",en:"Counterweight · 평형추",views:["side","rear"],
+  think:"앞에 무거운 짐을 들면 지게차가 앞으로 쏠리지 않을까요? 시소를 떠올려 보세요. 앞이 무거우면 반대쪽에는 무엇이 필요할까요?",
+  clue:"지게차 맨 뒤쪽 아래, 노란색의 두툼하고 무거운 몸체예요. 뒤에서 보면 HYUNDAI 글씨가 있는 커다란 부분이에요.",
+  role:"앞쪽 짐의 무게와 균형을 맞추는 무거운 쇳덩이(평형추)예요. 덕분에 짐을 들어도 지게차가 앞으로 넘어지지 않아요.",
+  tip:"시소에서 반대편에 앉은 친구와 같아요. 한쪽이 무거우면 반대쪽도 무거워야 균형이 맞아요."},
+ {id:"wheel_front",no:6,name:"앞바퀴",en:"Drive wheel · 구동바퀴",views:["side"],
+  think:"지게차는 짐을 앞에 싣고 달려요. 앞바퀴와 뒷바퀴 중에서 어느 쪽이 더 큰 무게를 받을까요?",
+  clue:"마스트 바로 뒤, 운전석 아래쪽에 있는 크고 두꺼운 바퀴예요. 뒷바퀴보다 훨씬 커요.",
+  role:"엔진의 힘을 받아 지게차를 앞뒤로 움직이는 바퀴(구동바퀴)예요. 짐의 무게를 대부분 받치기 때문에 크고 튼튼해요.",
+  tip:"무거운 짐을 든 지게차는 앞바퀴가 거의 모든 무게를 받쳐요. 그래서 앞바퀴가 힘을 맡아요."},
+ {id:"wheel_rear",no:7,name:"뒷바퀴",en:"Steering wheel · 조향바퀴",views:["side","rear"],
+  think:"지게차는 좁은 통로에서도 방향을 바꿔야 해요. 방향을 바꾸는 바퀴가 앞이 아니라 뒤에 있다면 차는 어떻게 움직일까요?",
+  clue:"차체 맨 뒤 아래, 앞바퀴보다 작은 바퀴예요. 뒤에서 보면 양쪽 끝에 하나씩 보여요.",
+  role:"핸들을 돌리면 꺾이는 바퀴(조향바퀴)예요. 뒷바퀴가 꺾이기 때문에 작은 반지름으로 빙글 돌 수 있어요.",
+  tip:"회전할 때 지게차의 뒤쪽 끝이 바깥쪽으로 크게 돌아요.",
+  safe:"회전할 때는 뒤쪽 끝이 크게 돌아요. 주변에 사람이 없는지 꼭 확인해요."},
+ {id:"steering",no:8,name:"핸들(조향휠)",en:"Steering wheel",views:["cab"],
+  think:"지게차의 방향은 무엇으로 바꿀까요? 자동차와 비슷할까요, 다를까요?",
+  clue:"운전석 앞의 둥근 바퀴 모양이에요. 한쪽에 둥근 손잡이(노브)가 달려 있어서 한 손으로도 빠르게 돌릴 수 있어요.",
+  role:"방향을 바꾸는 장치예요. 이 핸들을 돌리면 뒷바퀴가 꺾여요. 자동차는 앞바퀴가 꺾이지만, 지게차는 뒷바퀴가 꺾이는 점이 달라요.",
+  tip:"핸들은 같아 보여도, 꺾이는 바퀴가 달라서 운전 느낌이 달라요."}
+];
+const BYID=Object.fromEntries(PARTS.map(p=>[p.id,p]));
+
+const CALLS=[
+ {no:1,q:"“짐을 올려놓는 L자 모양 쇠판 두 개 중에 하나가 휘어졌어요.”",opts:["마스트","포크","백레스트"],ans:"fork",hard:false,
+  why:"짐을 직접 받쳐 드는 L자 쇠판 한 쌍은 포크예요."},
+ {no:2,q:"“운전하는 사람 머리 위를 지켜 주는 틀을 점검해 주세요.”",opts:["카운터웨이트","핸들","헤드가드"],ans:"headguard",hard:false,
+  why:"머리 위에서 물건이 떨어질 때 운전자를 지키는 틀은 헤드가드예요."},
+ {no:3,q:"“차 맨 뒤쪽, 무거운 쇳덩이 덮개에 흠집이 났어요.”",opts:["뒷바퀴","카운터웨이트","마스트"],ans:"counterweight",hard:false,
+  why:"차 뒤쪽에서 앞쪽 짐과 균형을 맞추는 무거운 부분은 카운터웨이트예요."},
+ {no:4,q:"“짐이 자꾸 운전석 쪽으로 쏟아져요.”",opts:["포크","백레스트","핸들"],ans:"backrest",hard:true,
+  why:"짐의 뒤쪽을 받쳐 쏟아지는 것을 막는 틀이 백레스트예요. 생각해서 풀어야 하는 문제였어요!"}
+];
+const NAME={mast:"마스트",fork:"포크",backrest:"백레스트",headguard:"헤드가드",counterweight:"카운터웨이트",wheel_front:"앞바퀴",wheel_rear:"뒷바퀴",steering:"핸들"};
+
+const $=s=>document.querySelector(s);
+let state={view:"side",part:null,step:0};
+
+function renderTabs(){
+  $("#tabs").innerHTML=VIEW_ORDER.map(v=>`<button class="tab" role="tab" aria-selected="${v===state.view}" data-v="${v}">${IMG[v].label}</button>`).join("");
+  $("#tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{state.view=b.dataset.v;renderStage();renderTabs();});
+}
+function pinsFor(view){
+  return PARTS.filter(p=>HOT[view]&&HOT[view][p.id]);
+}
+function renderStage(){
+  const v=state.view, im=IMG[v];
+  const st=$("#stage");
+  st.className="stage"+(im.narrow?" narrow":"");
+  let html=`<img src="${im.src}" alt="${im.alt}" draggable="false">`;
+  const cur=state.part&&state.step>=2?state.part:null;
+  if(cur&&HOT[v]&&HOT[v][cur]){
+    html+=HOT[v][cur].boxes.map(b=>`<div class="box" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"></div>`).join("");
+  }
+  html+=pinsFor(v).map(p=>{const h=HOT[v][p.id];
+    return `<button class="pin" style="left:${h.pin[0]}%;top:${h.pin[1]}%" data-id="${p.id}" aria-pressed="${state.part===p.id}" aria-label="${p.no}번">${p.no}</button>`}).join("");
+  st.innerHTML=html;
+  st.querySelectorAll(".pin").forEach(b=>b.onclick=()=>openPart(b.dataset.id,1));
+  $("#caption").textContent=v==="side"?"① ~ ⑦ 번을 눌러 보세요. 번호는 학습지 사진과 같아요."
+    :v==="cab"?"⑧ 핸들을 눌러 보세요. (학습지 도전 문제)":"다른 방향에서 보면 부위가 다르게 보여요. 번호를 눌러 보세요.";
+}
+function renderCard(){
+  const c=$("#card");
+  if(!state.part){c.innerHTML=`<div class="card empty"><div><p style="font-size:42px;margin:0">👆</p><p style="margin:0">사진의 번호를 누르면<br>도움이 한 칸씩 열려요.</p></div></div>`;return;}
+  const p=BYID[state.part], s=state.step;
+  const steps=[
+    {t:"생각해 보기",b:`<p>${p.think}</p>`},
+    {t:"사진 속 단서",b:`<p>${p.clue}</p><p class="caption" style="margin:6px 0 0">👉 사진에 <b>주황색 점선 칸</b>이 나타났어요.</p>`},
+    {t:"이름과 역할",b:`<p class="answer-name">${p.name}<small>${p.en}</small></p><p>${p.role}</p><div class="tipbox">💡 ${p.tip}</div>${p.safe?`<div class="safe">⚠ ${p.safe}</div>`:""}`}
+  ];
+  const lis=steps.map((x,i)=>{
+    const open=s>=i+1;
+    return `<li class="step ${open?"":"locked"} ${i===2&&open?"answer":""}"><h4><b>${i+1}</b>${x.t}</h4>${open?x.b:"<p>아직 잠겨 있어요.</p>"}</li>`}).join("");
+  const btn=s<3?`<button class="next" id="nextBtn">${s===1?"다음 도움 보기 ▸ (사진 단서)":"정답과 역할 보기 ▸"}</button>`:`<button class="next" id="nextBtn" style="background:var(--yellow);color:var(--ink)">학습지에 이름을 적어 보세요 ✏️</button>`;
+  c.innerHTML=`<div class="card"><h3><span class="num">${p.no}</span>${s>=3?p.name:p.no+"번 부위"}</h3><ul class="steps">${lis}</ul>${btn}</div>`;
+  $("#nextBtn").onclick=()=>{ if(state.step<3){state.step++;renderStage();renderCard();} else {window.scrollTo({top:0,behavior:"smooth"});} };
+}
+function openPart(id,step,scroll){
+  const p=BYID[id]; if(!p) return;
+  if(!(HOT[state.view]&&HOT[state.view][id])) state.view=p.views[0];
+  state.part=id; state.step=step||1;
+  renderTabs();renderStage();renderCard();
+  if(scroll!==false&&window.matchMedia("(max-width:919px)").matches){$("#card").scrollIntoView({behavior:"smooth",block:"start"});}
+  history.replaceState(null,"","#"+id);
+}
+
+/* 용어 */
+function renderTerms(f=""){
+  const list=PARTS.slice().sort((a,b)=>a.name.localeCompare(b.name,"ko"))
+    .filter(p=>!f||(p.name+p.en+p.role+p.tip+p.think).toLowerCase().includes(f.toLowerCase()));
+  $("#termList").innerHTML=list.length?list.map(p=>`<li><button class="term" data-id="${p.id}"><b>${p.name}</b><span>${p.en}</span></button></li>`).join("")
+    :`<li style="grid-column:1/-1;color:var(--ink2)">찾는 말이 없어요. 다른 말로 찾아보세요.</li>`;
+  $("#termList").querySelectorAll(".term").forEach(b=>b.onclick=()=>{openPart(b.dataset.id,3,false);$("#finder").scrollIntoView({behavior:"smooth"});});
+}
+$("#q").addEventListener("input",e=>renderTerms(e.target.value.trim()));
+
+/* 신고 */
+const doneSet=new Set();
+function renderCalls(){
+  $("#callList").innerHTML=CALLS.map(c=>`
+   <article class="call" id="call${c.no}">
+     <span class="no ${c.hard?"hard":""}">${c.hard?"도전 ":"접수 "}${c.no}번</span>
+     <q>${c.q}</q>
+     <div class="opts">${c.opts.map(o=>`<button class="opt" data-n="${c.no}" data-o="${o}">${o}</button>`).join("")}</div>
+     <div class="fb" id="fb${c.no}" aria-live="polite"></div>
+   </article>`).join("");
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.n,b));
+}
+function answer(n,btn){
+  const c=CALLS.find(x=>x.no===n), fb=$("#fb"+n);
+  const pick=btn.dataset.o, right=NAME[c.ans]===pick||(c.ans==="headguard"&&pick==="헤드가드");
+  if(right){
+    btn.classList.add("right");
+    document.querySelectorAll(`#call${n} .opt`).forEach(o=>o.disabled=true);
+    fb.innerHTML=`<span class="stamp">접수 완료</span><br>${c.why}<br><button data-id="${c.ans}">사진에서 확인하기</button>`;
+    fb.querySelector("button").onclick=e=>openPart(e.target.dataset.id,3);
+    doneSet.add(n); if(doneSet.size===CALLS.length) $("#doneBar").classList.add("on"); if(typeof renderDone==='function') renderDone();
+  }else{
+    btn.classList.add("wrong");
+    fb.innerHTML=`다시 생각해 봐요. 신고 내용에서 <b>모양·위치·역할</b> 단서를 찾아보세요.<br><button data-id="${c.ans}">사진 단서 보기</button>`;
+    fb.querySelector("button").onclick=e=>openPart(e.target.dataset.id,2);
+  }
+}
+
+
+/* ===== 왜 이렇게 생겼을까 ===== */
+const CASES=[
+ {id:"a",tag:"사건 ① 앞바퀴",title:"앞바퀴가 뒷바퀴보다 훨씬 커요. 왜일까요?",
+  obs:"관찰: 옆모습 사진에서 ⑥앞바퀴와 ⑦뒷바퀴의 크기를 비교해 보세요. 지게차는 짐을 <b>앞</b>에 들어요.",
+  sim:"load", opts:[["짐을 들면 무게가 앞바퀴에 쏠려서, 튼튼한 큰 바퀴가 필요해서",1],["앞바퀴가 클수록 속도가 빨라지니까",0],["그냥 보기 좋게 만든 디자인이라서",0]],
+  hint:"아래 실험에서 ‘짐 없음’과 ‘짐 있음’을 눌러 보고, 어느 바퀴의 막대가 길어지는지 보세요.",
+  concl:"짐을 들면 무게의 대부분이 <b>앞바퀴</b>에 실려요. 그래서 앞바퀴를 크고 튼튼하게 만들었고, 무게가 실려 있어서 땅을 꽉 잡아 <b>힘을 전달하는 구동바퀴</b> 역할도 해요."},
+ {id:"b",tag:"사건 ② 뒷바퀴 조향",title:"핸들을 돌리면 왜 뒷바퀴가 꺾일까요?",
+  obs:"관찰: 승용차는 앞바퀴가 꺾여요. 지게차는 반대예요. 아래 실험에서 <b>어느 쪽 끝이 크게 도는지</b> 비교해 보세요.",
+  sim:"turn", opts:[["좁은 통로에서 앞쪽(포크)은 거의 제자리에서 돌고, 뒤쪽이 돌아서 작게 회전할 수 있어서",1],["뒷바퀴가 앞바퀴보다 힘이 세서",0],["앞바퀴는 고장이 잘 나서",0]],
+  hint:"실험 슬라이더를 움직여 보세요. 포크 쪽 점선과 뒤쪽 점선 중 어느 쪽 원이 더 큰가요?",
+  concl:"지게차는 <b>뒷바퀴로 방향을 바꾸니</b> 포크 쪽은 크게 움직이지 않고 <b>뒤꽁무니</b>가 크게 돌아요. 좁은 창고 통로에서 작게 돌 수 있는 장점이 있지만, <b>뒤쪽에 사람이 있으면 위험</b>해서 “작업 반경 내 접근 금지” 표지가 붙어 있어요."},
+ {id:"c",tag:"사건 ③ 뒤쪽의 무거운 몸체",title:"지게차 뒤쪽은 왜 두툼하고 무거울까요?",
+  obs:"관찰: ⑤카운터웨이트는 뒤쪽 아래의 무거운 쇳덩이예요. 아래 시소 실험에서 <b>카운터웨이트 있음/없음</b>을 비교해 보세요.",
+  sim:"seesaw", opts:[["앞에 든 짐의 무게와 균형을 맞춰서 앞으로 넘어지지 않게 하려고",1],["뒤쪽에 연료통이 들어가서 어쩔 수 없이",0],["뒤에서 보는 모습을 예쁘게 하려고",0]],
+  hint:"짐 슬라이더를 오른쪽으로 밀면서 ‘카운터웨이트 없음’일 때 뒷바퀴가 어떻게 되는지 보세요.",
+  concl:"앞쪽에 짐을 들면 <b>시소처럼 앞이 내려가려</b> 해요. 뒤쪽의 <b>카운터웨이트(평형추)</b>가 반대편에서 눌러 주어 균형을 잡아요. 그래서 이름이 ‘균형(counter) + 무게(weight)’예요."},
+ {id:"d",tag:"사건 ④ 지붕과 철망",title:"운전자 머리 위의 지붕과 포크 뒤의 철망은 왜 있을까요?",
+  obs:"관찰: ④헤드가드와 ③백레스트의 위치를 사진에서 찾아 보세요. 짐이 <b>어느 방향으로 떨어질 수 있는지</b> 생각해 보세요.",
+  sim:"none", opts:[["짐이 위에서 떨어지거나 뒤로 쏟아지는 두 방향에서 운전자를 지키려고",1],["비와 바람을 막으려고",0],["지게차를 튼튼해 보이게 하려고",0]],
+  hint:"포크를 높이 들었을 때 짐이 움직일 수 있는 방향은 어디일까요? (위, 뒤)",
+  concl:"높이 든 짐은 <b>위에서 떨어지거나(헤드가드가 막음)</b>, 마스트를 뒤로 기울일 때 <b>운전자 쪽으로 쏟아질(백레스트가 막음)</b> 수 있어요. 위험이 오는 방향마다 막아 주는 장치가 하나씩 있는 거예요."}
+];
+const caseDone=new Set();
+function simHTML(c){
+  if(c.sim==="load") return `<div class="sim"><div id="loadbars"></div>
+    <div class="simctl"><button data-m="0" aria-pressed="true">짐 없음</button><button data-m="1" aria-pressed="false">짐 있음</button></div>
+    <p class="caption" style="margin:4px 0 0">※ 그림 예시 값이에요. 지게차와 짐 무게에 따라 달라져요.</p></div>`;
+  if(c.sim==="turn") return `<div class="sim"><svg viewBox="-200 -125 400 250" role="img" aria-label="회전 비교 실험">
+    <g transform="translate(-105,0) scale(.8)"><g id="tcar"></g></g><g transform="translate(95,0) scale(.8)"><g id="tfork"></g></g></svg>
+    <div class="simctl"><span>회전</span><input type="range" id="tturn" min="0" max="70" value="0" aria-label="회전 각도"><button id="tre">처음으로</button></div>
+    <div class="simnote" id="tnote">슬라이더를 오른쪽으로 밀어 보세요.</div></div>`;
+  if(c.sim==="seesaw") return `<div class="sim"><svg viewBox="0 0 360 200" role="img" aria-label="시소 실험"><g id="sbody"></g></svg>
+    <div class="simctl"><button data-cw="1" aria-pressed="true">카운터웨이트 있음</button><button data-cw="0" aria-pressed="false">카운터웨이트 없음</button></div>
+    <div class="simctl"><span>짐</span><input type="range" id="sload" min="0" max="100" value="20" aria-label="짐 무게"><b id="sval">20%</b></div>
+    <div class="simnote" id="snote"></div></div>`;
+  return "";
+}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function renderCases(){
+  $("#caseList").innerHTML=CASES.map(c=>`<article class="case" id="case-${c.id}">
+    <h3><small>${c.tag}</small>${c.title}</h3>
+    <div class="obs">${c.obs}</div>
+    ${simHTML(c)}
+    <div class="pick">${shuf(c.opts.map((o,i)=>[o,i])).map(([o,i])=>`<button class="opt" data-c="${c.id}" data-i="${i}">${o[0]}</button>`).join("")}</div>
+    <div class="fb" id="cfb-${c.id}" aria-live="polite"></div>
+  </article>`).join("");
+  document.querySelectorAll(".pick .opt").forEach(b=>b.onclick=()=>pickCase(b));
+  initLoad();initTurn();initSeesaw();
+}
+function pickCase(b){
+  const c=CASES.find(x=>x.id===b.dataset.c), o=c.opts[+b.dataset.i], fb=$("#cfb-"+c.id);
+  if(o[1]){
+    b.classList.add("right");
+    document.querySelectorAll(`#case-${c.id} .pick .opt`).forEach(x=>x.disabled=true);
+    fb.innerHTML=`<div class="concl"><b>✔ 추리 성공!</b><br>${c.concl}</div>`;
+    caseDone.add(c.id); if(typeof renderDone==='function') renderDone();
+  }else{
+    b.classList.add("wrong");
+    fb.innerHTML=`<div class="tipbox">🔎 다시 생각해 봐요. ${c.hint}</div>`;
+  }
+}
+/* 하중 막대 */
+function initLoad(){
+  const box=document.querySelector("#loadbars"); if(!box) return;
+  const draw=m=>{const f=m?80:40,r=m?20:60;
+    box.innerHTML=`<div class="bar"><span>앞바퀴 ${f}%</span><i style="width:${f}%"></i></div><div class="bar"><span>뒷바퀴 ${r}%</span><i style="width:${r}%;background:#4a5057"></i></div>
+    <p class="simnote" style="margin:4px 0 0">${m?"짐을 들면 무게가 앞바퀴로 쏠려요!":"짐이 없으면 뒤쪽이 더 무거워요."}</p>`};
+  draw(0);
+  box.parentElement.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
+    box.parentElement.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(+b.dataset.m)});
+}
+/* 회전 비교 (위에서 본 모습) */
+function vehicle(kind){
+  // 위쪽이 앞. 회전 중심 C=(0,0) 은 '구동·고정 축' 선 위. 차체 중심선은 x=60
+  const body=kind==="car"
+   ? `<rect x="40" y="-85" width="40" height="105" rx="10" fill="#3b82f6"/><rect x="34" y="-70" width="8" height="18" fill="#222"/><rect x="78" y="-70" width="8" height="18" fill="#222"/><rect x="34" y="0" width="8" height="18" fill="#222"/><rect x="78" y="0" width="8" height="18" fill="#222"/>`
+   : `<rect x="38" y="-20" width="44" height="95" rx="8" fill="#f6b900" stroke="#1f2328" stroke-width="2"/><rect x="42" y="-60" width="6" height="42" fill="#222"/><rect x="72" y="-60" width="6" height="42" fill="#222"/><rect x="32" y="-14" width="10" height="24" fill="#222"/><rect x="78" y="-14" width="10" height="24" fill="#222"/><rect x="40" y="58" width="8" height="14" fill="#222"/><rect x="72" y="58" width="8" height="14" fill="#222"/>`;
+  return body;
+}
+function initTurn(){
+  const car=document.querySelector("#tcar"); if(!car) return;
+  const fork=document.querySelector("#tfork"), rng=document.querySelector("#tturn"), note=document.querySelector("#tnote");
+  const ghost=k=>`<g opacity=".18">${vehicle(k)}</g>`;
+  const setup=(g,k,label,rFar,farLabel)=>{
+    g.innerHTML=`<text x="0" y="-118" text-anchor="middle" font-size="19" font-weight="800" fill="#1f2328">${label}</text>
+     ${ghost(k)}<circle r="${rFar}" fill="none" stroke="#e8590c" stroke-width="2.5" stroke-dasharray="6 6"/>
+     <g class="mv">${vehicle(k)}</g><circle r="4" fill="#c92a2a"/>`;
+  };
+  // 승용차: 중심(뒷바퀴 축 y=0) → 앞 끝(-85)이 크게. 지게차: 중심(앞바퀴 축 y=0) → 뒤 끝(75)이 크게
+  setup(car,"car","승용차 (앞바퀴 조향)",Math.hypot(80,85));
+  setup(fork,"fork","지게차 (뒷바퀴 조향)",Math.hypot(82,75));
+  const upd=()=>{const a=+rng.value;
+    car.querySelector(".mv").setAttribute("transform",`rotate(${a})`);
+    fork.querySelector(".mv").setAttribute("transform",`rotate(${a})`);
+    note.textContent=a<8?"슬라이더를 오른쪽으로 밀어 보세요.":"주황 점선 = 가장 크게 도는 끝. 승용차는 ‘앞쪽’, 지게차는 ‘뒤쪽’이 크게 돌아요!"};
+  rng.oninput=upd; document.querySelector("#tre").onclick=()=>{rng.value=0;upd()}; upd();
+}
+/* 시소 */
+function initSeesaw(){
+  const g=document.querySelector("#sbody"); if(!g) return;
+  const ld=document.querySelector("#sload"), val=document.querySelector("#sval"), note=document.querySelector("#snote");
+  let cw=1;
+  const px=120, py=150; // 앞바퀴 축(받침점)
+  const draw=()=>{
+    const L=+ld.value, torque=L*0.9-(cw?105:25);
+    const ang=Math.max(0,Math.min(14,torque*0.55));          // 앞으로 쏠림(뒤가 들림) 각도
+    const tip=ang>0.5;
+    val.textContent=L+"%";
+    g.innerHTML=`<line x1="0" y1="${py+22}" x2="360" y2="${py+22}" stroke="#4a5057" stroke-width="3"/>
+     <g transform="rotate(${-ang} ${px} ${py+22})">
+      <rect x="${px+10}" y="${py-62}" width="150" height="62" rx="10" fill="#f6b900" stroke="#1f2328" stroke-width="2"/>
+      <rect x="${px+22}" y="${py-98}" width="70" height="40" rx="5" fill="none" stroke="#1f2328" stroke-width="4"/>
+      ${cw?`<rect x="${px+118}" y="${py-30}" width="48" height="52" rx="8" fill="#1f2328"/><text x="${px+142}" y="${py-1}" font-size="11" fill="#f6b900" text-anchor="middle" font-weight="800">추</text>`:""}
+      <rect x="${px-62}" y="${py-84}" width="8" height="106" fill="#4a5057"/>
+      <rect x="${px-92}" y="${py+8}" width="52" height="8" fill="#4a5057"/>
+      <rect x="${px-92-8}" y="${py-6-L*0.28}" width="${18+L*0.34}" height="${14+L*0.28}" fill="#b07a3a" stroke="#6b4a1f" transform="translate(${-(L*0.0)} ${(L*0.28)-(L*0.28)+0})" opacity="0"/>
+      <rect x="${px-92}" y="${py-10-L*0.35}" width="${30+L*0.2}" height="${18+L*0.35}" fill="#b07a3a" stroke="#6b4a1f" stroke-width="2"/>
+      <circle cx="${px}" cy="${py+8}" r="26" fill="#1f2328"/><circle cx="${px}" cy="${py+8}" r="10" fill="#8a9099"/>
+      <circle cx="${px+140}" cy="${py+14}" r="18" fill="#1f2328"/><circle cx="${px+140}" cy="${py+14}" r="7" fill="#8a9099"/>
+     </g>
+     <path d="M${px-14} ${py+22} L${px} ${py+6} L${px+14} ${py+22}Z" fill="#e8590c"/>`;
+    note.textContent=tip?"⚠ 앞으로 쏠려서 뒷바퀴가 떠올라요! 넘어질 수 있어요.":(cw?"카운터웨이트가 눌러 줘서 안정적이에요.":"짐이 가벼워서 아직은 괜찮아요. 짐을 늘려 보세요.");
+    note.style.color=tip?"var(--red)":"var(--green)";
+  };
+  ld.oninput=draw;
+  g.parentElement.parentElement.querySelectorAll("[data-cw]").forEach(b=>b.onclick=()=>{cw=+b.dataset.cw;
+    g.parentElement.parentElement.querySelectorAll("[data-cw]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+  draw();
+}
+
+
+/* ===== 짝짓기 ===== */
+const MATCH=[["마스트","사"],["포크","바"],["백레스트","라"],["헤드가드","마"],["카운터웨이트","다"],["앞바퀴","가"],["뒷바퀴","나"]];
+const ROLES={가:"엔진의 힘을 받아 차를 움직이고, 짐의 무게를 대부분 받쳐요.",나:"핸들을 돌리면 꺾여서 방향을 바꿔요.",다:"앞쪽 짐과 균형을 맞추는 무거운 쇳덩이예요.",라:"짐의 뒤쪽을 받쳐서 운전자 쪽으로 쏟아지지 않게 해요.",마:"위에서 물건이 떨어질 때 운전자를 지켜요.",바:"팔레트 구멍에 끼워 짐을 직접 받쳐 들어 올려요.",사:"포크가 오르내리는 길(레일)이 되는 기둥이에요."};
+const matchOK=new Set();
+function renderMatch(){
+  const opts=`<option value="">역할 고르기</option>`+Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+  $("#matchList").innerHTML=MATCH.map((m,i)=>`<div class="mrow" id="mr${i}"><b>${m[0]}</b><select data-i="${i}" aria-label="${m[0]}의 역할">${opts}</select></div>`).join("");
+  $("#matchBtn").onclick=()=>{
+    let ok=0,blank=0;
+    MATCH.forEach((m,i)=>{const v=document.querySelector(`#mr${i} select`).value, r=$("#mr"+i);
+      r.classList.remove("ok","no");
+      if(!v){blank++;return;}
+      if(v===m[1]){r.classList.add("ok");ok++;} else r.classList.add("no");});
+    const msg=$("#matchMsg");
+    if(blank){msg.textContent="아직 고르지 않은 칸이 있어요.";msg.style.color="var(--ink2)";}
+    else if(ok===MATCH.length){msg.textContent="✔ 모두 맞았어요!";msg.style.color="var(--green)";matchOK.add(1);renderDone();}
+    else{msg.textContent=`${ok}개 맞았어요. 빨간 칸은 사진 사전에서 그 부위를 눌러 역할을 다시 확인해요.`;msg.style.color="var(--red)";}
+  };
+}
+/* ===== 내 사진 미션 ===== */
+const SHOTS=[
+ {n:"마스트",role:"포크가 오르내리는 길(레일)이 되는 기둥",id:"mast"},
+ {n:"포크",role:"팔레트에 끼워 짐을 받쳐 드는 L자 쇠판",id:"fork"},
+ {n:"백레스트",role:"짐이 운전석 쪽으로 쏟아지지 않게 받치는 틀",id:"backrest"},
+ {n:"헤드가드",role:"위에서 떨어지는 물건으로부터 운전자를 지키는 틀",id:"headguard"},
+ {n:"카운터웨이트",role:"앞쪽 짐과 균형을 맞추는 무거운 쇳덩이",id:"counterweight"},
+ {n:"앞바퀴",role:"힘을 전달하고 짐 무게를 받치는 큰 바퀴",id:"wheel_front"},
+ {n:"뒷바퀴",role:"핸들에 따라 꺾여 방향을 바꾸는 바퀴",id:"wheel_rear"},
+ {n:"핸들",role:"방향을 바꾸는 장치 (운전석 유리창 밖에서 찍어요)",id:"steering"},
+ {n:"명판",role:"차의 이름과 들 수 있는 최대 무게 등이 적힌 금속 표지판",tip:"운전석 옆, 선생님이 알려 주는 자리에서 찍어요."},
+ {n:"전조등",role:"앞을 밝히는 등"},
+ {n:"후미등",role:"뒤쪽에 있는 빨간 등. 뒤에 있는 사람이나 차에 알려 줘요."},
+ {n:"경광등",role:"주황색 등. 지게차가 작동 중임을 주변에 알려요."},
+ {n:"‘작업 반경 내 접근 금지’ 스티커",role:"움직이는 지게차 둘레에 사람이 들어가면 안 된다는 표지"},
+ {n:"배기관",role:"엔진에서 나온 배기가스를 내보내는 관"}
+];
+const CONDS=["부위 전체가 한눈에 보이게 찍어요.","글자·모양이 잘 보이게 가까이(클로즈업) 찍어요.","친구들과 다른 방향(앞·옆·뒤 중 다른 쪽)에서 찍어요."];
+function giveMission(){
+  const n=parseInt($("#mynum").value,10);
+  const box=$("#mcard");
+  if(!(n>=1)){box.innerHTML=`<div class="card empty"><div>출석번호를 숫자로 넣어 주세요.</div></div>`;return;}
+  const i=(n-1)%SHOTS.length, v=Math.floor((n-1)/SHOTS.length)%CONDS.length, m=SHOTS[i];
+  const cap=`${n}번 | ${m.n} | 역할: ____________`;
+  box.innerHTML=`<div class="mcard"><small>${n}번의 미션</small><h3>📷 ${m.n}</h3>
+    <details style="margin:0 0 4px"><summary style="cursor:pointer;font-weight:800;color:var(--yellow)">힌트: 이 부분은 무슨 일을 할까? (눌러서 보기)</summary><p style="margin:6px 0 0">${m.role}</p></details>
+    <div class="cond">${CONDS[v]}</div>
+    ${m.tip?`<p style="margin:0 0 8px;font-size:15px">💡 ${m.tip}</p>`:""}
+    <ul><li>실습장에서 지게차를 찾아 <b>사진 1장</b>을 찍어요.</li><li>밴드에 올릴 때 아래 캡션의 <b>역할을 내 말로 한 줄</b> 채워요.</li></ul>
+    <div class="cap">${cap}</div>
+    ${m.id?`<button class="btn y" style="margin-top:12px;width:100%" id="mhelp">사전에서 ${m.n} 보기</button>`:""}</div>`;
+  if(m.id){$("#mhelp").onclick=()=>{openPart(m.id,1,false);$("#finder").scrollIntoView({behavior:"smooth"});};}
+  missionGot=n; renderDone();
+}
+let missionGot=0;
+$("#mgo").onclick=giveMission;
+$("#mynum").addEventListener("keydown",e=>{if(e.key==="Enter")giveMission();});
+/* ===== 완료 확인 ===== */
+const doneItems=()=>[["고장 접수 4건",doneSet.size===CALLS.length],["부위·역할 짝짓기",matchOK.size===1],["설계자 탐정 노트 4건",caseDone.size===CASES.length],["내 사진 미션 확인",missionGot>0]];
+function renderDone(){
+  const items=doneItems();
+  const all=items.every(x=>x[1]);
+  const d=new Date(); const ds=`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
+  $("#doneBox").innerHTML=all
+   ?`<div class="donecard"><div class="big">🎉 웹 미션 완료!</div><p style="margin:4px 0">${missionGot}번 · ${ds}</p><ul>${items.map(x=>`<li>✔ ${x[0]}</li>`).join("")}</ul><p class="caption" style="margin:0">이 화면을 <b>캡처</b>해서 밴드에 올려요.</p></div>`
+   :`<div class="card"><ul style="list-style:none;padding:0;margin:0;display:grid;gap:4px">${items.map(x=>`<li>${x[1]?"✔":"☐"} ${x[0]}</li>`).join("")}</ul><p class="caption" style="margin:8px 0 0">모두 ✔가 되면 완료 화면이 나와요. (이 화면은 새로고침하면 처음부터예요.)</p></div>`;
+}
+
+/* ===== 탐정 기록 보내기 (공통 파일 machine/send.js 사용, 제출 주소는 machine/config.js) ===== */
+if(window.FarmSend) FarmSend.mount("#sendBox",{lesson:"1회차",done:()=>doneItems().every(x=>x[1]),fields:[
+ {key:"고른 사건",label:"가장 자신 있는 사건 하나",options:["사건 1 앞바퀴는 왜 뒷바퀴보다 클까?","사건 2 방향을 바꾸는 바퀴가 왜 뒤에 있을까?","사건 3 뒤쪽은 왜 두툼하고 무거울까?","사건 4 지붕과 철망은 왜 있을까?"]},
+ {key:"내 추리",label:"내 추리",help:"모양과 그 까닭을 이어서 써요. “왜냐하면”, “그래서”를 써 보세요.",required:true},
+ {key:"부위와 역할",label:"내 사진 미션 부위와 역할",help:"친구에게 알려 주듯이 내 말로 써요.",required:true},
+ {key:"실물에서 확인한 것",label:"진짜 지게차를 보고 확인한 것",help:"아직 못 봤으면 비워 둬도 돼요."},
+ {key:"더 궁금한 점",label:"더 궁금한 점",help:"없으면 비워 둬도 돼요."}
+]});
+
+renderTabs();renderStage();renderCard();renderTerms();renderCalls();renderCases();renderMatch();renderDone();
+const h=location.hash.replace("#","");
+if(BYID[h]) openPart(h,1,false);
+</script>
+</body>
+</html>
