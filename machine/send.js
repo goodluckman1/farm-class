@@ -58,6 +58,7 @@ window.FarmSend = (function(){
     return f;
   }
   function mount(sel, o){
+    const only = o.fields.every(f => f.photo); // 사진만 받는 회차
     const box = document.querySelector(sel), url = (window.FARM_SUBMIT_URL || '').trim();
     document.head.append(el('style', { textContent: css }));
     const msg = el('p', { className: 'msg' }); msg.setAttribute('role', 'status');
@@ -74,11 +75,11 @@ window.FarmSend = (function(){
       return { f, inp, p };
     });
     const code = el('input', { id: 'fs-code', className: 'code', inputMode: 'numeric', autocomplete: 'off', required: true });
-    const btn = el('button', { className: 'go', textContent: '선생님께 보내기' });
+    const btn = el('button', { className: 'go', textContent: only ? '사진 보내기' : '선생님께 보내기' });
     set.append(el('label', { className: 'q', htmlFor: 'fs-code' }, ['제출 코드', el('small', { textContent: '칠판에 적힌 번호예요.' })]), code,
-      el('p', { className: 'note', textContent: '학년·반·번호·이름, 웹 미션 완료 여부, 위에 쓴 글과 사진이 선생님께만 전달되고 수업 기록에 쓰여요. 친구 얼굴이 나온 사진은 올리지 마세요. 사전을 본 횟수나 틀린 횟수는 보내지 않아요.' }), btn);
+      el('p', { className: 'note', textContent: '학년·반·번호·이름, 웹 미션 완료 여부, ' + (only ? '올린 사진이' : '위에 쓴 글과 사진이') + ' 선생님께만 전달되고 수업 기록에 쓰여요. 친구 얼굴이 나온 사진은 올리지 마세요. 사전을 본 횟수나 틀린 횟수는 보내지 않아요.' }), btn);
     const form = el('form', { className: 'farmsend' }, [set, msg]);
-    if (!url) form.prepend(el('p', { className: 'closed', textContent: '아직 제출 창이 열리지 않았어요. 오늘은 학습지에 적어서 내면 돼요.' }));
+    if (!url) form.prepend(el('p', { className: 'closed', textContent: only ? '아직 사진 제출 창이 열리지 않았어요. 열리면 선생님이 알려 주실 거예요.' : '아직 제출 창이 열리지 않았어요. 오늘은 학습지에 적어서 내면 돼요.' }));
     form.onsubmit = async e => {
       e.preventDefault(); if (!url) return;
       const bad = items.find(x => x.f.required && (x.p ? !x.p.data : !x.f.options && x.inp.value.trim().length < 8));
@@ -91,7 +92,7 @@ window.FarmSend = (function(){
         const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ lesson: o.lesson, grade: g.value, cls: c.value, no: n.value, name: name.value.trim(), code: code.value.trim(), done: o.done ? !!o.done() : false, answers, photos }) });
         const r = await res.json();
-        say(r.ok ? '✔ ' + name.value.trim() + ' 학생 기록을 보냈어요! 고쳐서 다시 보내면 마지막 글로 봐요.' : r.msg, r.ok);
+        say(r.ok ? '✔ ' + name.value.trim() + (only ? ' 학생 사진을 보냈어요! 다시 보내면 새 사진으로 봐요.' : ' 학생 기록을 보냈어요! 고쳐서 다시 보내면 마지막 글로 봐요.') : r.msg, r.ok);
       } catch (err) { say('보내지 못했어요. 인터넷을 확인하고 다시 눌러 주세요. 쓴 글은 그대로 있어요.'); }
       btn.disabled = false;
     };
