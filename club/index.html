@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>동아리 활동 | 어른아이의 수업 모음</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1e8;color:#23241f;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;line-height:1.6;word-break:keep-all}
+main{max-width:960px;margin:0 auto;padding:2rem 1rem 3rem}
+header{border-bottom:2px solid #23241f;padding-bottom:1rem;margin-bottom:1.5rem}
+header a{color:#5c5a52;text-decoration:none;font-weight:700}header a:hover{color:#23241f;text-decoration:underline}
+h1{margin:.4rem 0 0;font-size:clamp(1.6rem,6vw,2.4rem)}
+header p{margin:.3rem 0 0;color:#5c5a52}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{display:flex;flex-direction:column;background:#fffdf7;border:1.5px solid #23241f;border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+a.card:hover,a.card:focus-visible{box-shadow:5px 5px 0 #b91c1c;outline:none}
+.card img{width:100%;height:170px;object-fit:cover;display:block;border-bottom:1.5px solid #23241f}
+.card div{padding:1rem 1.1rem 1.1rem}
+.card span{font-weight:800;color:#b91c1c}
+.card h3{margin:.1rem 0 .3rem;font-size:1.25rem}
+.card p{margin:0 0 .7rem;color:#5c5a52}
+.card b{color:#b91c1c}
+.soon{border-style:dashed;opacity:.7}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="../">← 어른아이의 수업 모음</a>
+<h1>🍅 동아리 활동</h1>
+<p>오늘 할 활동을 골라 눌러 보세요.</p>
+</header>
+<div id="list"></div>
+</main>
+<script>
+/* 활동 목록: link 를 채우면 열리고, 비워 두면 '준비 중'으로 보입니다. */
+const LESSONS = [
+{ no:'1번', title:'바이브코딩 센서', desc:'자료를 준비하고 있어요.', link:'', img:'' },
+{ no:'2번', title:'자동 토마토 키우기', desc:'작은 텐트에서 토마토를 키우고, 우리 판단과 AI의 판단을 비교해요.', link:'tomato/', img:'' },
+];
+const list = document.getElementById('list'); list.className = 'grid';
+for (const l of LESSONS) {
+  const card = document.createElement(l.link ? 'a' : 'div');
+  card.className = l.link ? 'card' : 'card soon';
+  if (l.link) card.href = l.link;
+  card.innerHTML = `${l.img ? `<img src="${l.img}" alt="">` : ''}<div><span>${l.no}</span><h3>${l.title}</h3><p>${l.desc}</p><b>${l.link ? '들어가기 →' : '준비 중'}</b></div>`;
+  list.append(card);
+}
+</script>
+</body>
+</html>

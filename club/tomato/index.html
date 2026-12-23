@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동 토마토 키우기 · 동아리 활동</title>
+<style>
+:root{--ink:#23241f;--ink2:#5c5a52;--paper:#f4f1e8;--card:#fffdf7;--line:#ddd6c4;--red:#b91c1c;--green:#166534;--soft:#fdecea}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+main,.in{max-width:960px;margin:0 auto;padding:0 1rem}
+header{border-bottom:2px solid var(--ink);padding:1.6rem 0 1.2rem;background:var(--card)}
+header a{color:var(--ink2);font-weight:700;text-decoration:none}header a:hover{text-decoration:underline}
+h1{margin:.4rem 0 .2rem;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.25}
+header p{margin:0;color:var(--ink2)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+nav a{border:1.5px solid var(--ink);border-radius:8px;padding:.35rem .8rem;color:var(--ink);background:#fff;font-size:.95rem}
+section{margin:2.6rem 0;scroll-margin-top:1rem}
+h2{font-size:1.45rem;margin:0 0 .3rem}h3{font-size:1.1rem;margin:0 0 .4rem}
+.lead{margin:0 0 1rem;color:var(--ink2)}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:1.1rem}
+.urgent{background:var(--soft);border:2px solid var(--red);border-radius:12px;padding:1rem 1.1rem;margin-top:1.4rem}
+.urgent b{color:var(--red)}
+.stages{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:0;padding:0;list-style:none}
+.stages li{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:1rem}
+.stages li.now{border:2.5px solid var(--red)}.stages small{color:var(--ink2);display:block}.stages li.now small{color:var(--red);font-weight:700}
+.two{display:grid;gap:1rem}@media(min-width:760px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+.pin{cursor:pointer;outline:none}.pin circle{fill:#fff;stroke:var(--ink);stroke-width:2.5}.pin text{font-weight:800;font-size:15px;text-anchor:middle;fill:var(--ink)}
+.pin.later circle{stroke-dasharray:4 3}.pin.on circle{fill:var(--red);stroke:var(--red)}.pin.on text{fill:#fff}.pin:focus-visible circle{stroke:#1d4ed8;stroke-width:4}
+.tag{display:inline-block;font-size:.85rem;font-weight:700;border:1.5px solid currentColor;border-radius:6px;padding:0 .5rem;color:var(--red)}
+.range{display:grid;grid-template-columns:auto 1fr;gap:.1rem .8rem;align-items:center;margin:.5rem 0}
+.range b{min-width:5.6rem}.range input{width:100%;height:34px;accent-color:var(--red)}
+.dev{display:flex;justify-content:space-between;gap:.8rem;border-top:1px solid var(--line);padding:.55rem 0}
+.dev b{white-space:nowrap}.dev span{color:var(--ink2);font-size:.95rem;text-align:right}
+.dev.on b::after{content:" 켜짐";color:var(--green)}.dev.off b::after{content:" 꺼짐";color:#8a867a}
+.warn{color:var(--red);font-weight:700;margin:.7rem 0 0;min-height:1.6em}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:.6rem 1.1rem;font-weight:700;min-height:48px}
+.btn.main{background:var(--ink);color:#fff}.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:.8rem 0;padding:0}
+.facts div{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:.6rem .8rem}
+.facts dt{font-size:.88rem;color:var(--ink2)}.facts dd{margin:0;font-weight:800;font-size:1.12rem}
+.ans{border-left:5px solid var(--green);background:#eef7f0;padding:.7rem 1rem;border-radius:0 10px 10px 0;margin-top:.9rem}.ans.no{border-color:var(--red);background:var(--soft)}
+.chk{list-style:none;margin:0;padding:0}.chk label{display:flex;gap:.7rem;padding:.55rem 0;border-top:1px solid var(--line);cursor:pointer}
+.chk li:first-child label{border-top:0}.chk input{width:22px;height:22px;flex:none;margin-top:.2rem;accent-color:var(--green)}.chk input:checked+span{color:#8a867a;text-decoration:line-through}
+input[type=date]{border:2px solid var(--ink);border-radius:10px;padding:.5rem .7rem;background:#fff;min-height:48px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;font-size:.96rem;white-space:nowrap}th{background:#efe9da}tr.now td{background:var(--soft);font-weight:700}
+details{border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:.2rem 1.1rem;margin-top:.8rem}summary{font-weight:800;padding:.7rem 0;cursor:pointer}details>*:last-child{margin-bottom:1rem}
+ol,ul{padding-left:1.3rem}li{margin:.25rem 0}
+footer{color:var(--ink2);text-align:center;font-size:.9rem;padding:1rem 1rem 2.5rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a href="../">← 동아리 활동</a>
+  <h1>🍅 자동 토마토 키우기</h1>
+  <p>작은 텐트에서 토마토 한 그루를 키워요. 우리가 먼저 정하고, AI의 답과 비교해 봐요.</p>
+  <nav aria-label="바로가기"><a href="#tent">장치 자리</a><a href="#air">온도와 습도</a><a href="#today">오늘의 목표</a><a href="#water">물 줄까, 말까</a><a href="#list">할 일 점검</a><a href="#next">다음 단계</a></nav>
+</div></header>
+<main>
+  <div class="urgent"><b>물이 새거나 타는 냄새가 나면</b> 멀티탭 스위치부터 끄고 바로 선생님을 불러요. 원인은 그다음에 찾아요.</div>
+
+  <section aria-labelledby="h1s"><h2 id="h1s">어디까지 왔을까?</h2>
+    <p class="lead">한 단계가 두 주 동안 별일 없이 돌아가면 다음 단계로 올라가요.</p>
+    <ol class="stages" id="stages"></ol></section>
+
+  <section id="tent"><h2>텐트 속 장치 자리</h2>
+    <p class="lead">번호를 눌러 보세요. 점선 번호는 나중 단계에서 다는 장치예요.</p>
+    <div class="two">
+      <div class="box"><svg viewBox="0 0 360 520" role="group" aria-label="텐트 앞모습과 장치 번호">
+        <rect x="40" y="50" width="280" height="440" rx="10" fill="#fff" stroke="#23241f" stroke-width="3"/>
+        <rect x="205" y="34" width="70" height="26" rx="5" fill="#dbe7f3" stroke="#23241f" stroke-width="2"/><path d="M240 28V6m-7 8 7-9 7 9" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+        <g stroke="#23241f" stroke-width="2"><path d="M120 50v52M205 60v42M66 50v44" fill="none"/><path d="M98 102h44l14 24H84zM183 102h44l14 24h-72z" fill="#ffe58a"/><circle cx="66" cy="98" r="5" fill="#23241f"/></g>
+        <path d="M84 130 60 330M156 130l20 180M169 130l-16 180M241 130l40 200" stroke="#f3cf57" stroke-width="2" stroke-dasharray="3 7" opacity=".8"/>
+        <rect x="42" y="176" width="30" height="20" rx="4" fill="#e5e5e0" stroke="#23241f" stroke-width="2"/>
+        <g transform="translate(296 180)" stroke="#23241f" stroke-width="2"><circle r="20" fill="#dbe7f3"/><path d="M0 0V-15M0 0l13 8M0 0l-13 8" fill="none"/></g>
+        <rect x="282" y="284" width="36" height="28" rx="5" fill="#fff" stroke="#23241f" stroke-width="2"/>
+        <path d="M172 392V270" stroke="#166534" stroke-width="6"/><g fill="#3f9a4f"><ellipse cx="140" cy="300" rx="34" ry="15" transform="rotate(22 140 300)"/><ellipse cx="206" cy="290" rx="34" ry="15" transform="rotate(-22 206 290)"/><ellipse cx="146" cy="344" rx="30" ry="13" transform="rotate(16 146 344)"/><ellipse cx="172" cy="262" rx="22" ry="17"/></g><g fill="#d5382c"><circle cx="198" cy="330" r="11"/><circle cx="184" cy="352" r="10"/><circle cx="206" cy="354" r="9"/></g>
+        <path d="M112 390h120l-14 62h-92z" fill="#4a4840"/><path d="M130 376v44M212 376v44" stroke="#8a867a" stroke-width="4"/>
+        <rect x="102" y="456" width="140" height="11" rx="4" fill="#e59a6b" stroke="#23241f" stroke-width="2"/>
+        <rect x="272" y="424" width="34" height="44" rx="6" fill="#dbe7f3" stroke="#23241f" stroke-width="2"/><path d="M282 418q-6-9 2-16M296 418q-6-9 2-16" fill="none" stroke="#7ea6c9" stroke-width="3"/>
+        <g id="pins"></g></svg></div>
+      <div class="box" id="devInfo" aria-live="polite"></div>
+    </div></section>
+
+  <section id="air"><h2>온도와 습도 맞추기</h2>
+    <p class="lead">1단계에서는 플러그가 아래 조건대로 장치를 켜고 꺼요. 숫자를 움직이며 무엇이 켜질지 먼저 맞혀 보세요.</p>
+    <div class="two">
+      <div class="box"><h3>텐트 안 상황 바꾸기</h3>
+        <label class="range"><b>온도 <span id="vT"></span></b><input type="range" id="rT" min="10" max="36" value="22"></label>
+        <label class="range"><b>습도 <span id="vH"></span></b><input type="range" id="rH" min="30" max="90" value="60"></label>
+        <label class="range"><b>시각 <span id="vC"></span></b><input type="range" id="rC" min="0" max="23" value="10"></label>
+        <p class="warn" id="airWarn" role="status"></p></div>
+      <div class="box" id="devs"></div>
+    </div>
+    <details><summary>왜 켜는 숫자와 끄는 숫자가 다를까?</summary><p>27℃에 켜고 27℃에 끄면, 온도가 26.9와 27.1 사이를 오갈 때마다 팬이 계속 켜졌다 꺼져요. 그래서 27℃가 넘으면 켜고 25℃ 아래로 내려가야 끄게 했어요. 그 사이에서는 하던 대로 둬요.</p></details>
+    <details><summary>팬을 틀면 방보다 시원해질까?</summary><p>아니에요. 텐트 안 장치로는 방보다 2~5℃ 높일 수만 있어요. 바탕 온도는 재배실 냉난방기로 맞춰요. 방은 낮 21~24℃, 밤 16~20℃가 목표예요.</p></details></section>
+
+  <section id="today"><h2>오늘의 목표</h2>
+    <p class="lead">씨앗 심은 날을 넣으면 지금 토마토에게 알맞은 숫자가 나와요.</p>
+    <div class="box"><label class="row"><b>씨앗 심은 날</b><input type="date" id="sown"></label>
+      <p id="dayMsg" style="margin:.8rem 0;font-weight:700" role="status"></p>
+      <div class="scroll"><table><thead><tr><th>시기 (심은 뒤)</th><th>낮 온도</th><th>밤 온도</th><th>습도</th><th>흙 수분</th><th>한 번 물</th></tr></thead><tbody id="stTable"></tbody></table></div>
+      <p class="lead" style="margin:.7rem 0 0">흙 수분은 센서가 공기 중에 있을 때를 0%, 물속에 있을 때를 100%로 맞춘 값이에요.</p></div></section>
+
+  <section id="water"><h2>물 줄까, 말까?</h2>
+    <p class="lead">토마토는 물이 모자란 것보다 넘치는 것이 더 위험해요. 숫자를 보고 먼저 정해 보세요.</p>
+    <div class="box"><dl class="facts" id="wq"></dl>
+      <div class="row"><button class="btn" data-w="1">물을 준다</button><button class="btn" data-w="0">기다린다</button><button class="btn main" id="wNext">다른 상황</button></div>
+      <div id="wa" role="status"></div></div>
+    <details><summary>실제로 물 줄 때 순서</summary><ol><li>흙과 잎을 보고, 흙 수분을 재요.</li><li>“물 줄까, 말까”를 조원끼리 먼저 정하고 까닭을 적어요.</li><li>준다면 위 표의 양만큼 계량컵으로 재서 줘요.</li><li>선생님이 사진과 숫자를 AI에게 보내면, 우리 답과 비교해요. 다르면 왜 다른지 이야기해요.</li></ol></details></section>
+
+  <section id="list"><h2>할 일 점검</h2>
+    <p class="lead">체크한 내용은 이 기기에만 남아요.</p>
+    <div class="two" id="lists"></div></section>
+
+  <section><h2>우리 조가 맡은 일</h2>
+    <div class="scroll"><table><tr><th>조</th><th>인원</th><th>맡는 일</th></tr>
+      <tr><td>키우기</td><td>4명</td><td>물 주기, 사진과 기록, “물 줄까, 말까” 판단</td></tr>
+      <tr><td>만들기</td><td>3명</td><td>텐트와 플러그 설정, 3단계 제어 상자</td></tr>
+      <tr><td>알리기</td><td>3명</td><td>후배와 시험 수업, 발표 준비</td></tr></table></div></section>
+
+  <section id="next"><h2>다음 단계 미리 보기</h2>
+    <details open><summary>2단계부터: AI는 30분마다 무엇을 할까?</summary><ol><li>센서가 온도, 습도, 빛, 흙 수분을 재요.</li><li>컴퓨터가 사진을 찍고 기록과 함께 정리해요.</li><li>AI가 장치마다 몇 분 켤지 정하고, 왜 그렇게 정했는지 써요.</li><li>컴퓨터가 안전 한계를 넘지 않는지 확인해요.</li><li>장치가 움직이고, 30분 뒤 처음부터 다시 해요.</li></ol><p>AI가 엉뚱한 숫자를 내도 물은 한 번에 150ml, 하루 500ml를 넘지 못해요. 인터넷이 끊기면 정해진 규칙이 대신 움직여요.</p></details>
+    <details><summary>3단계: 제어 상자 배선</summary><p><b>선생님과 함께, 전원을 뽑고 해요.</b> 12V와 5V 선만 연결하고, 220V 선은 릴레이에 절대 연결하지 않아요.</p>
+      <div class="scroll"><table><tr><th>제어기(ESP32)</th><th>릴레이</th><th>연결되는 장치</th></tr><tr><td>VIN</td><td>VCC</td><td>릴레이 전원 5V</td></tr><tr><td>GND</td><td>GND</td><td>센서의 GND도 함께</td></tr><tr><td>26</td><td>IN1</td><td>NO1에 배기팬</td></tr><tr><td>27</td><td>IN2</td><td>NO2에 순환팬</td></tr><tr><td>25</td><td>IN3</td><td>NO3에 물 펌프</td></tr><tr><td>33</td><td>IN4</td><td>NO4에 가습기</td></tr></table></div>
+      <p><b>전원을 넣기 전에 두 사람이 함께 확인해요.</b></p><ul><li>220V 선이 제어 상자 안에 하나도 없다.</li><li>멀티미터로 재어 12V (+)와 (−)가 닿은 곳이 없다.</li><li>제어 상자, 허브, 멀티탭이 바닥에서 30cm보다 높이 있다.</li><li>선이 상자보다 낮게 한 번 처져 있어 물이 상자로 흐르지 않는다.</li><li>물 튜브 끝이 화분 흙 위에 고정되어 있고, 물통의 물 높이보다 높다.</li></ul></details></section>
+</main>
+<footer>어른아이의 수업 모음 · 동아리 활동</footer>
+<script>
+/* 단계가 올라가면 이 숫자만 바꿔요 (1~4) */
+const NOW_STAGE = 1;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const keep = { get(k){ try { return JSON.parse(localStorage.getItem('tomato_' + k)); } catch (e) { return null; } }, set(k, v){ try { localStorage.setItem('tomato_' + k, JSON.stringify(v)); } catch (e) {} } };
+
+const STAGES = [['1단계', '완제품으로 시작', '플러그에 꽂고 앱에서 조건을 정해요. 물은 손으로 줘요.'], ['2단계', 'AI가 플러그를', '컴퓨터와 웹캠을 더해요. AI와 우리 판단을 비교해요.'], ['3단계', '직접 만든 제어 상자', '배선하고 센서를 맞춰요. 물 주기까지 맡겨요.'], ['4단계', '온실로', '수리한 온실에서 온도와 습도를 실험해요.']];
+$('#stages').innerHTML = STAGES.map((s, i) => `<li class="${i + 1 === NOW_STAGE ? 'now' : ''}"><small>${s[0]}${i + 1 === NOW_STAGE ? ' · 지금 여기' : ''}</small><h3>${s[1]}</h3>${s[2]}</li>`).join('');
+
+/* 장치 자리: [번호, 이름, x, y, 시작 단계, 하는 일, 다는 요령] */
+const DEV = [
+ [1, '배기팬', 300, 30, 1, '덥거나 습한 공기를 밖으로 내보내요.', '위쪽 환기구에 바람이 밖으로 나가게 달아요. 팬 옆면의 화살표가 바람 방향이에요. 아래쪽 환기구 하나는 조금 열어 새 공기가 들어오게 해요.'],
+ [2, '식물등 2개', 162, 82, 1, '햇빛 대신 빛을 줘요. 아침 6시에 켜지고 밤 10시에 꺼져요.', '처음에는 잎에서 30~40cm 위에 달아요. 잎이 타면 올리고, 키만 크면 내려요.'],
+ [3, '위쪽 온도 센서', 66, 126, 3, '텐트가 너무 뜨거워지지 않는지 감시해요.', '식물등에 닿지 않는 천장 구석에 달아요.'],
+ [4, '웹캠', 94, 172, 2, '잎의 모습을 찍어 AI에게 보여 줘요.', '비스듬히 아래로 향하게 하고, 화면에 식물만 들어오게 맞춰요. 사람이 찍히면 안 돼요.'],
+ [5, '순환팬', 262, 166, 1, '잎 사이 공기를 움직여 곰팡이를 막고, 꽃가루가 떨어지게 도와요.', '잎 위쪽을 스치게 달아요. 줄기가 살짝 흔들리는 정도가 좋아요. 하루 종일 켜 둬요.'],
+ [6, '온습도계', 262, 298, 1, '잎이 느끼는 온도와 습도를 재요. 33℃ 이상이거나 12℃ 이하면 휴대폰으로 알려 줘요.', '잎 높이에 걸어요. 3단계에서는 우리가 만든 측정기를 이 자리에 달아요.'],
+ [7, '흙 센서', 92, 398, 3, '흙이 얼마나 젖었는지, 흙이 몇 도인지 재요.', '흙 수분 센서 2개는 줄기에서 5cm 떨어진 양쪽에 꽂아요. 선이 그려진 곳까지만 꽂고, 위쪽 부품에는 물이 닿지 않게 해요.'],
+ [8, '육묘매트', 82, 462, 1, '화분 아래를 따뜻하게 해 싹이 잘 트게 해요.', '화분 받침 아래에 깔아요. 매트, 받침, 화분 순서로 쌓아요.'],
+ [9, '가습기', 254, 444, 1, '공기가 마르면 물안개를 뿜어요.', '바닥 구석에 두고, 물안개가 전기 부품 쪽으로 가지 않게 해요. 꽂으면 바로 켜지는 제품이어야 플러그로 켤 수 있어요.']
+];
+$('#pins').innerHTML = DEV.map(d => `<g class="pin ${d[4] > NOW_STAGE ? 'later' : ''}" data-n="${d[0]}" tabindex="0" role="button" aria-label="${d[0]}번 ${d[1]}"><circle cx="${d[2]}" cy="${d[3]}" r="15"/><text x="${d[2]}" y="${d[3] + 5}">${d[0]}</text></g>`).join('');
+function showDev(n){
+  const d = DEV[n - 1]; $$('.pin').forEach(p => p.classList.toggle('on', +p.dataset.n === n));
+  $('#devInfo').innerHTML = `<span class="tag">${d[4]}단계부터</span><h3 style="font-size:1.35rem;margin:.4rem 0">${d[0]}. ${d[1]}</h3><p><b>하는 일</b><br>${d[5]}</p><p style="margin-bottom:0"><b>다는 요령</b><br>${d[6]}</p>`;
+}
+$$('.pin').forEach(p => { p.onclick = () => showDev(+p.dataset.n); p.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showDev(+p.dataset.n); } }; });
+showDev(1);
+
+/* 1단계 플러그 조건. 두 숫자 사이에서는 하던 대로 둔다 */
+const on = { mat: false, fan: false, hum: false };
+function air(){
+  const t = +$('#rT').value, h = +$('#rH').value, c = +$('#rC').value;
+  $('#vT').textContent = t + '℃'; $('#vH').textContent = h + '%'; $('#vC').textContent = c + '시';
+  if (t < 20) on.mat = true; else if (t > 23) on.mat = false;
+  if (t > 27) on.fan = true; else if (t < 25) on.fan = false;
+  if (h < 55) on.hum = true; else if (h > 65) on.hum = false;
+  const L = [['식물등', c >= 6 && c < 22, '6시에 켜고 22시에 꺼요'], ['육묘매트', on.mat, t >= 20 && t <= 23 ? '20~23℃ 사이라 하던 대로 둬요' : '20℃ 아래면 켜고 23℃ 넘으면 꺼요'], ['배기팬', on.fan, t >= 25 && t <= 27 ? '25~27℃ 사이라 하던 대로 둬요' : '27℃ 넘으면 켜고 25℃ 아래면 꺼요'], ['가습기', on.hum, h >= 55 && h <= 65 ? '55~65% 사이라 하던 대로 둬요' : '55% 아래면 켜고 65% 넘으면 꺼요'], ['순환팬', true, '하루 종일 켜 둬요']];
+  $('#devs').innerHTML = '<h3>지금 장치는</h3>' + L.map(x => `<div class="dev ${x[1] ? 'on' : 'off'}"><b>${x[0]}</b><span>${x[2]}</span></div>`).join('');
+  $('#airWarn').textContent = t >= 33 ? '너무 뜨거워요! 휴대폰 알림이 울려요. 선생님께 바로 알려요.' : t <= 12 ? '너무 추워요! 휴대폰 알림이 울려요. 방 온도를 확인해요.' : '';
+}
+['#rT', '#rH', '#rC'].forEach(s => $(s).oninput = air); air();
+
+/* 시기별 목표: [이름, 시작 날, 낮, 밤, 습도, 흙 수분, 한 번 물] */
+const GROW = [['발아', 0, [24, 28], [20, 24], [65, 80], [55, 75], 50], ['모종', 8, [22, 27], [16, 20], [60, 75], [45, 65], 70], ['자람', 35, [22, 27], [15, 19], [55, 70], [40, 60], 100], ['꽃', 55, [22, 27], [15, 18], [55, 70], [40, 60], 120], ['열매', 75, [22, 27], [15, 18], [55, 70], [40, 60], 150], ['익음', 100, [22, 27], [15, 18], [50, 65], [35, 55], 120]];
+function today(){
+  const v = $('#sown').value; let k = -1, msg = '심은 날을 넣어 주세요. 아직 안 심었으면 표를 미리 살펴봐요.';
+  if (v) {
+    const [y, m, d] = v.split('-').map(Number), n = new Date(), days = Math.round((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(y, m - 1, d)) / 864e5);
+    if (days < 0) msg = `심는 날까지 ${-days}일 남았어요.`;
+    else { GROW.forEach((g, i) => { if (days >= g[1]) k = i; }); msg = `심은 지 ${days}일째, 지금은 “${GROW[k][0]}” 시기예요.` + (k === 3 ? ' 하루 한 번 꽃을 손가락으로 톡톡 쳐 주세요.' : k === 5 ? ' 물을 갑자기 많이 주면 열매가 터질 수 있어요.' : ''); }
+  }
+  $('#dayMsg').textContent = msg;
+  $('#stTable').innerHTML = GROW.map((g, i) => `<tr class="${i === k ? 'now' : ''}"><td>${g[0]} (${g[1]}일${GROW[i + 1] ? '~' + (GROW[i + 1][1] - 1) + '일' : '부터'})</td><td>${g[2].join('~')}℃</td><td>${g[3].join('~')}℃</td><td>${g[4].join('~')}%</td><td>${g[5].join('~')}%</td><td>${g[6]}ml</td></tr>`).join('');
+}
+$('#sown').value = keep.get('sown') || ''; $('#sown').onchange = () => { keep.set('sown', $('#sown').value); today(); }; today();
+
+/* 물 주기 판단: 재배 프로그램의 규칙과 같다 */
+function judge(q){
+  const lo = q.g[5][0], hi = q.g[5][1], late = q.hour > 19, veryDry = q.soil < lo - 15;
+  if (q.soil <= 3) return [0, '흙 수분이 0에 가까워요. 흙이 마른 것보다 센서가 빠졌을 가능성이 커요. 센서부터 확인해요.'];
+  if (q.soil >= lo) return [0, q.soil > hi ? `목표(${lo}~${hi}%)보다 젖어 있어요. 마를 때까지 기다려요.` : `흙 수분이 목표(${lo}~${hi}%) 안에 있어요. 넘치는 것이 더 위험하니 기다려요.`];
+  if (q.hour < 6 || q.hour >= 22) return [0, '흙은 말랐지만 불이 꺼진 밤이에요. 식물등이 켜지는 아침 6시 뒤에 줘요.'];
+  if (q.ago < 3) return [0, `${q.ago}시간 전에 물을 줬어요. 물이 퍼지는 데 시간이 걸리니 3시간은 지켜봐요.`];
+  if (late && !veryDry) return [0, '조금 말랐지만 불 꺼지기 3시간 전이에요. 밤새 흙이 젖어 있지 않게 내일 아침에 줘요.'];
+  return [1, `목표(${lo}~${hi}%)보다 말랐어요. 이 시기에는 ${q.g[6]}ml를 주고, 얼마나 올랐는지 다시 재요.` + (late ? ' 저녁이지만 아주 많이 말라서 지금 줘요.' : '')];
+}
+let Q, wantWater = true;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function newQ(){
+  let n = 0; // 정답이 한쪽으로 몰리지 않게 번갈아 고른다
+  do { const g = pick(GROW), lo = g[5][0]; Q = { g, soil: pick([2, lo - 22, lo - 18, lo - 10, lo - 6, lo - 3, lo + 5, lo + 12, g[5][1] + 6]), hour: pick([5, 8, 10, 13, 15, 17, 20, 21, 23]), ago: pick([1, 2, 5, 9, 14, 26]) }; } while (judge(Q)[0] !== (wantWater ? 1 : 0) && ++n < 500);
+  wantWater = Math.random() < .5;
+  $('#wq').innerHTML = [['시기', Q.g[0]], ['흙 수분', Q.soil + '%'], ['목표', Q.g[5].join('~') + '%'], ['지금 시각', Q.hour + '시'], ['마지막 물', Q.ago + '시간 전']].map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
+  $('#wa').innerHTML = ''; $$('[data-w]').forEach(b => b.disabled = false);
+}
+$$('[data-w]').forEach(b => b.onclick = () => {
+  const [a, why] = judge(Q), ok = a === +b.dataset.w;
+  $('#wa').innerHTML = `<div class="ans ${ok ? '' : 'no'}"><b>${ok ? '좋은 판단이에요.' : '다시 생각해 봐요. 규칙은 “' + (a ? '물을 준다' : '기다린다') + '”예요.'}</b><br>${why}</div>`;
+  $$('[data-w]').forEach(x => x.disabled = true);
+});
+$('#wNext').onclick = newQ; newQ();
+
+/* 할 일 점검 */
+const LISTS = [
+ ['장치 달기', ['텐트를 세우고 바닥판을 깔았다. 벽에서 10cm쯤 띄웠다.', '식물등을 높이를 바꿀 수 있게 매달았다.', '배기팬과 순환팬의 바람 방향을 확인했다.', '아래쪽 환기구 하나를 조금 열었다.', '식물등, 배기팬, 가습기, 매트를 플러그에 하나씩 꽂았다.', '온습도계를 잎 높이에 걸고 알림을 33℃ 이상, 12℃ 이하로 맞췄다.', '멀티탭이 바닥에서 30cm보다 높이 있다.', '전기난로와 온풍기는 플러그에 꽂지 않았다.', '식물 없이 일주일 돌려 온도가 15~28℃ 안에 있었다.']],
+ ['씨앗 심는 날', ['상토에 비료를 제품에 적힌 양만큼 섞고 물 1L로 적셨다.', '씨앗 3알을 1cm 깊이로 심었다.', '투명 비닐을 덮었다. 싹이 나면 걷는다.', '심은 날을 위의 “오늘의 목표”에 넣었다.', '본잎이 두세 장 나온 뒤 튼튼한 것 하나만 남겼다.']],
+ ['올 때마다', ['온도와 습도를 적었다.', '잎이 처지거나 말리거나 색이 변했는지 봤다.', '사진을 같은 자리에서 찍었다.', '“물 줄까, 말까”를 먼저 정하고 까닭을 적었다.']],
+ ['일주일에 한 번', ['받침에 고인 물을 버렸다.', '잎 뒷면에 벌레가 있는지 봤다.', '가습기 물을 채웠다.', '식물등과 잎 사이 거리를 확인했다.']]
+];
+const saved = keep.get('check') || {};
+$('#lists').innerHTML = LISTS.map((l, i) => `<div class="box"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${l[0]}</h3><button class="btn" data-reset="${i}" style="min-height:40px;padding:.2rem .8rem">지우기</button></div><ul class="chk">${l[1].map((t, j) => `<li><label><input type="checkbox" data-k="${i}-${j}" ${saved[i + '-' + j] ? 'checked' : ''}><span>${t}</span></label></li>`).join('')}</ul></div>`).join('');
+$$('[data-k]').forEach(c => c.onchange = () => { saved[c.dataset.k] = c.checked; keep.set('check', saved); });
+$$('[data-reset]').forEach(b => b.onclick = () => { $$(`[data-k^="${b.dataset.reset}-"]`).forEach(c => { c.checked = false; delete saved[c.dataset.k]; }); keep.set('check', saved); });
+</script>
+</body>
+</html>
