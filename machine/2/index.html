@@ -434,7 +434,7 @@ function drawExam(t,c=''){
 $('#eb').onclick=()=>{E.btn=!E.btn;drawExam(E.btn?'버튼을 누르고 있어요. 이제 레버를 움직여 보세요.':'버튼에서 손을 뗐어요.');};
 $('#ef').onclick=()=>{ if(!E.on) return drawExam('이미 풀려 있어요. 이번에는 다시 걸어 보세요.');
  if(!E.btn){const l=$('#lev');l.classList.remove('stuck');void l.getBoundingClientRect();l.classList.add('stuck');return drawExam('레버가 움직이지 않아요. 안전장치를 먼저 풀어야 해요. 무엇을 눌러야 할까요?','no');}
- E.on=false;E.btn=false;E.rel=true;drawExam('✔ 버튼을 누른 채 레버를 내려서 풀었어요! 이제 <b>다시 걸어</b> 보세요.','ok');};
+ E.on=false;E.btn=false;E.rel=true;drawExam('✔ 버튼을 누른 채 레버를 내려서 풀었어요! 이제 <b>다시 걸어</b> 보세요.','ok');if(check)check.refresh();};
 $('#er').onclick=()=>{ if(E.on) return drawExam('이미 걸려 있어요. 먼저 풀어 보세요.');
  E.on=true;E.btn=false;drawExam('✔ 레버를 끝까지 당겨서 걸었어요. 풀기와 걸기를 모두 해냈어요!','ok');if(E.rel)finish('exam');};
 
@@ -446,7 +446,10 @@ function renderDone(){const l=items(),all=l.every(x=>x[1]),d=new Date();
 
 /* ===== 마지막 확인 (공통 파일 ../check.js) ===== */
 check=window.FarmCheck&&FarmCheck.mount('#checkBox',{
- locked:()=>simAll()&&done.exam?'':'운전석 연습 4단계와 시험장 주차브레이크를 마치면 열려요.',
+ locked:()=>{
+  const left=STAGES.map((t,i)=>({t:`운전석 연습 ${i+1}단계 · ${t}`,go(){if(stage!==i||S.end)reset(i);$('#cab').scrollIntoView();},ok:(done.sim||[]).includes(i)})).filter(x=>!x.ok);
+  if(!done.exam)left.push({t:'시험장 주차브레이크 · '+(E.rel?'풀기는 했어요. 이제 다시 걸어 보세요':'풀었다가 다시 걸기'),go(){$('#exam').scrollIntoView();}});
+  return left.length?{text:`아래 연습 ${left.length}개를 마치면 시작할 수 있어요. 눌러서 바로 갈 수 있어요.`,left}:'';},
  done:(ok,n,wrong)=>{const c=done.check;finish('check',{n,first:c?c.first:ok,wrong:c?c.wrong:wrong,last:ok,tries:(c?c.tries:0)+1});},
  items:[
  {type:'spot',q:'우리 학교 지게차의 주차브레이크 스위치는 어디에 있을까요?',img:'../../forklift/images/cab.jpg',alt:'우리 학교 지게차 운전석을 위에서 본 사진',box:[42.2,32.5,50.4,44.4],a:'핸들 아래의 (P) 스위치',why:'핸들 아래에 있고 (P) 표시가 있어요. 옆의 빨간 스위치와 헷갈리지 않아요.'},

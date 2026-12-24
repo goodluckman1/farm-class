@@ -6,6 +6,7 @@
  *             순서     { type:'order',  q:'질문', o:['첫째','둘째','셋째'], why:'설명' }  올바른 순서로 적어요. 화면에서는 섞여요.
  *             사진 찾기 { type:'spot',   q:'질문', img:'사진 주소', alt:'설명', box:[왼쪽,위,오른쪽,아래](%), a:'정답 이름', why:'설명' }
  *  - locked : 아직 풀 수 없을 때 보여 줄 글. 풀어도 되면 빈 글자
+ *             { text:'글', left:[{ t:'남은 활동', go(){ 그곳으로 가기 } }] } 로 적으면 남은 활동이 단추로 나와요.
  *  - done   : 끝까지 풀거나 틀린 문제를 다시 풀 때마다 부르는 함수. 선생님께 보내려면 send.js 의 extra 에 결과를 적어요.
  */
 window.FarmCheck = (function(){
@@ -76,7 +77,12 @@ window.FarmCheck = (function(){
       run = null; delete card.dataset.end; const lock = o.locked ? o.locked() : '';
       card.replaceChildren(el('h3', { textContent: '보지 않고 기억나는지 확인해요' }),
         el('p', { textContent: `문제 ${o.items.length}개예요. 푸는 동안에는 맞았는지 알려 주지 않고, 끝나면 한꺼번에 보여 줘요. 시작하면 다 풀 때까지 위의 내용을 볼 수 없어요.` }));
-      if (lock) card.append(el('p', { textContent: '🔒 ' + lock, style: 'font-weight:700' }));
+      if (lock) card.append(el('p', { textContent: '🔒 ' + (lock.text || lock), style: 'font-weight:700' }));
+      if (lock && lock.left) { // 남은 활동을 단추로 보여 주고, 누르면 그곳으로 가요
+        card.append(el('div', { className: 'list' }, lock.left.map(x => el('button', { type: 'button', className: 'it', textContent: '☐ ' + x.t, onclick: x.go }))),
+          el('div', { className: 'row' }, [el('button', { className: 'go', textContent: '남은 연습 하러 가기', onclick: lock.left[0].go })]));
+        return;
+      }
       card.append(el('div', { className: 'row' }, [el('button', { className: 'go', textContent: '시작하기', disabled: !!lock, onclick: () => begin(all()) })]));
     }
     function ask(){
