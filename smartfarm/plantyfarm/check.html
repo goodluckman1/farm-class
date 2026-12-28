@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>동래원예고 플랜티팜 키우기</title>
+<meta name="claude:search" content="플랜티팜 키우기는 실내 수직농장에서 상추를 파종부터 수확까지 키우는 교육용 웹게임입니다. 온도, 습도, CO₂, EC, pH, 수온을 기준 안으로 맞추고 고장 상황을 해결합니다. LED가 켜진 재배 선반의 표정 있는 상추와 제어기 화면이 나옵니다. 식물 키우기 게임, 다마고치 같은 스마트팜 시뮬레이션.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--deep:#0b3a35;--deep2:#12705f;--paper:#f5f9f8;--ink:#10271d;--soft:#4b6457;--line:#c3d6d0;--sponge:#ffd766;--hot:#c93a17;--ok:#237a37;--band:#a9dc8b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Do Hyeon","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.12;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:10px}
+button:focus-visible,input:focus-visible{outline:3px solid #1769d2;outline-offset:2px}
+button:disabled{cursor:default}
+.big{background:var(--sponge);font-weight:700;font-size:18px;padding:12px 20px;width:100%;box-shadow:0 4px 0 #cfa02c}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 #cfa02c}
+.big:disabled{background:#dfe6da;color:#5d6e63;box-shadow:none}
+.plain{background:#e3eedb;padding:8px 16px;font-weight:500}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{max-width:1120px;margin:auto;padding:12px max(12px,env(safe-area-inset-right)) 28px max(12px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:14px;color:#fff;padding:4px 2px 10px}
+header h1{font-size:24px;flex:none}
+#track{display:flex;gap:4px;flex:1;list-style:none;margin:0;padding:0}
+#track li{flex:1;text-align:center;font-size:13px;line-height:1.2;color:#b6d3c4;border-top:5px solid #1f5c53;padding-top:4px}
+#track li.done{border-color:#7fc65a;color:#dcefdf}
+#track li.now{border-color:var(--sponge);color:#fff;font-weight:700}
+main{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#stage{background:#fff;border-radius:18px;overflow:hidden;position:relative}
+#scene{background:#8f8f9b;display:block;width:100%;height:auto;max-height:46vh}
+#say{background:#fff;padding:12px 16px 14px;min-height:92px}
+#say b{font-family:"Do Hyeon","IBM Plex Sans KR",sans-serif;font-weight:400;font-size:20px;display:block;line-height:1.25}
+#say p{color:#2c473a}
+#hp{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 16px 0;font-weight:700;font-size:15px}
+#hp i{flex:1;height:12px;border-radius:6px;background:#e1ead9;overflow:hidden}
+#hp i::before{content:"";display:block;height:100%;width:var(--v);background:var(--c);transition:width .4s}
+#panel{background:var(--paper);border-radius:18px;padding:16px;border:8px solid #191c1f}
+@media(min-width:760px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#stage{position:sticky;top:12px}header h1{font-size:28px}#scene{max-height:none}#panel{padding:16px}}
+@media(max-width:480px){header{flex-wrap:wrap;gap:6px}#track{flex-basis:100%}#scene{max-height:34vh}}
+.sway{animation:sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.blink{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+</style>
+<div id="app">
+  <header>
+    <h1>동래원예고 플랜티팜 키우기</h1>
+    <ol id="track" aria-label="재배 단계"></ol>
+  </header>
+  <main>
+    <section id="stage" aria-label="재배실">
+      <svg id="scene" viewBox="0 0 400 290" role="img" aria-label="재배 선반의 상추"></svg>
+      <div id="hp"></div>
+      <div id="say" aria-live="polite"></div>
+    </section>
+    <section id="panel"></section>
+  </main>
+</div>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.top h2,#panel>h2{font-size:26px}
+#panel>h2{margin-bottom:6px}
+.tabs{display:flex;gap:4px;margin:-16px -16px 14px;background:var(--deep2);padding:8px 8px 0;border-radius:10px 10px 0 0}.tabs span{flex:1;text-align:center;padding:7px 4px;border-radius:8px 8px 0 0;background:#2b3135;color:#dfe8e5;font-weight:500}.tabs .on{background:var(--paper);color:var(--ink);font-weight:700}
+.pips{display:flex;gap:6px;align-items:center;font-size:15px;font-weight:500;flex:none}
+.pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--deep)}
+.pips i.on{background:var(--sponge)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.t{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 10px 10px}
+.t.bad{border-color:var(--hot)}
+.t h3{font:700 15px/1.2 inherit;font-family:inherit;display:flex;justify-content:space-between;gap:4px}
+.t h3 em{font-style:normal;color:var(--ok)}
+.t.bad h3 em{color:var(--hot)}
+.t strong{font:400 32px/1.1 "Do Hyeon","IBM Plex Sans KR",sans-serif;display:block;margin-top:4px}
+.t strong small{font-size:16px}
+.bar{height:12px;background:#e6ede0;border-radius:6px;position:relative;margin:8px 0 4px}
+.bar u{position:absolute;top:0;bottom:0;background:var(--band);border-radius:3px}
+.bar s{position:absolute;top:-4px;width:4px;height:20px;margin-left:-2px;background:var(--ink);border-radius:2px;transition:left .3s}
+.t p{font-size:13px;color:var(--soft)}
+.b{display:flex;gap:6px;margin-top:8px}
+.b button{flex:1;background:var(--deep2);color:#fff;font-size:15px;font-weight:500;padding:4px;line-height:1.2}
+.b button:disabled{background:#dfe6da;color:#5d6e63}
+.foot{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;margin-top:14px}
+.foot .plain{padding:8px 12px}
+@media(max-width:480px){.foot:has(#pk){grid-template-columns:1fr 1fr}.foot:has(#pk) .big{grid-column:1/-1}}
+.ask{margin:4px 0 14px;color:#2c473a}
+.opts{display:grid;gap:10px}
+.opts button{background:#fff;border:2px solid var(--line);padding:12px 14px;text-align:left;line-height:1.4;display:flex;gap:10px;align-items:center}
+.opts button b{flex:none;width:28px;height:28px;border-radius:50%;background:#e3eedb;display:grid;place-items:center;font-size:15px}
+.opts .yes{border-color:var(--ok);background:#e9f7e2}.opts .yes b{background:var(--ok);color:#fff}
+.opts .no{border-color:var(--hot);background:#fdeee8}
+.why{margin:14px 0;padding:12px 14px;background:#fff3c9;border-radius:12px}
+.why b,.why small{display:block}.why small{font-size:13px;color:#5b5230;margin-top:4px}
+.sort{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.sort button{background:#fff;border:2px solid var(--line);padding:4px 2px;font-size:13px}
+.sort button[aria-pressed=true]{border-color:var(--hot);background:#fdeee8}
+.sort svg{display:block;width:100%;height:auto}
+#cut{display:block;width:100%;max-width:340px;margin:0 auto 12px;background:#fff;border-radius:12px}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend,label.f{font-weight:700;padding:0;margin-bottom:6px;display:block}
+input[type=text]{font:inherit;font-size:18px;width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:inherit;margin-bottom:16px}
+.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode button{background:#fff;border:2px solid var(--line);padding:12px;text-align:left;line-height:1.35}
+.mode button b{display:block;font-size:18px}
+.mode button[aria-checked=true]{border-color:var(--deep);background:#e3f3d8}
+.lead{font-size:17px;margin-bottom:16px}
+.src{font-size:13px;color:var(--soft);margin-top:14px}
+.score{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.score strong{font:400 64px/1 "Do Hyeon","IBM Plex Sans KR",sans-serif}
+.score span{font:400 26px/1.1 "Do Hyeon","IBM Plex Sans KR",sans-serif}
+.rows{display:grid;gap:10px;margin:0 0 18px}
+.rows div{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center}
+.rows i{height:14px;border-radius:7px;background:#e1ead9;overflow:hidden}
+.rows i::before{content:"";display:block;height:100%;width:var(--v);background:#63ad3f}
+.miss{padding:0;margin:8px 0 18px;list-style:none;display:grid;gap:8px}
+.miss li{background:#fff;border-radius:10px;padding:10px 14px}
+.miss b{display:block}
+.std{border-collapse:collapse;width:100%;margin:8px 0 18px;background:#fff;border-radius:10px;overflow:hidden}
+.std td,.std th{padding:8px 8px;font-size:15px;text-align:left;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two .big{font-size:16px;padding:10px}
+</style>
+
+<script id="engine">
+// 기준값: 「1장 플랜티팜 운영과 재배」 1-2 표의 [육묘기, 성채기 주간]. 변화 폭·점수·자라는 속도는 게임용 값
+const R={
+  T:{n:'온도',u:'℃',lo:[20,18],hi:[23,22],min:12,max:30,d:0},
+  H:{n:'습도',u:'%',lo:[65,60],hi:[75,70],min:40,max:95,d:0},
+  C:{n:'CO₂',u:'ppm',lo:[800,900],hi:[1000,1200],min:400,max:1600,d:0},
+  E:{n:'EC',u:'mS/cm',lo:[.5,1.2],hi:[.9,1.6],min:0,max:2.4,d:1},
+  P:{n:'pH',u:'',lo:[5.8,5.8],hi:[6.2,6.2],min:4.5,max:8,d:1},
+  W:{n:'수온',u:'℃',lo:[18,18],hi:[20,20],min:12,max:28,d:1}
+};
+const ACT={
+  cool:{k:'T',n:'에어컨 세게',d:{T:-2}},heat:{k:'T',n:'에어컨 약하게',d:{T:2}},
+  dry:{k:'H',n:'제습기 켜기',d:{H:-8}},wet:{k:'H',n:'제습기 끄기',d:{H:8}},
+  co2:{k:'C',n:'CO₂ 공급',d:{C:150}},air:{k:'C',n:'환기',d:{C:-150}},
+  feed:{k:'E',n:'양액 A·B',d:{E:.2}},water:{k:'E',n:'원수 넣기',d:{E:-.2}},
+  acid:{k:'P',n:'산(C) 넣기',d:{P:-.3}},raw:{k:'P',n:'원수로 올리기',d:{P:.3}},
+  chill:{k:'W',n:'냉각 세게',d:{W:-2}},warm:{k:'W',n:'냉각 약하게',d:{W:2}}
+};
+const ST=[
+  {n:'발아',days:2,tab:0,k:['T','H'],cards:1},
+  {n:'육묘',days:5,tab:0,k:['T','H','C','E'],cards:2},
+  {n:'이식',days:4,tab:1,k:['T','H','C','E','P'],cards:2},
+  {n:'성채',days:7,tab:1,k:['T','H','C','E','P','W'],cards:3}
+];
+const TAB=['육묘','성채'],TOTAL=ST.reduce((a,s)=>a+s.days,0);
+const FLOW=['m0','m1','c0','m2','c1','m3','m4','m5','c2','m6','c3','m7','m8','end'];
+const EV=[
+  {t:'큰 변화 없는 날이에요.',d:{}},
+  {t:'오늘은 재배실이 조용해요.',d:{}},
+  {t:'LED 열이 쌓여 더워졌어요.',d:{T:3},from:1},
+  {t:'에어컨 바람이 세서 추워졌어요.',d:{T:-3}},
+  {t:'공기 중 수분이 늘어 축축해졌어요.',d:{H:11}},
+  {t:'제습기가 오래 돌아 건조해졌어요.',d:{H:-11}},
+  {t:'상추가 CO₂를 많이 썼어요.',d:{C:-160},from:1},
+  {t:'뿌리가 양분을 많이 먹었어요.',d:{E:-.2},from:1},
+  {t:'물이 줄어 양액이 진해졌어요.',d:{E:.3},from:1},
+  {t:'원수가 들어와 pH가 올랐어요.',d:{P:.4},from:2},
+  {t:'날이 더워 양액 온도가 올랐어요.',d:{W:2},from:3}
+];
+const r1=v=>Math.round(v*10)/10;
+function add(s,d){for(const k in d){const q=R[k];s.v[k]=Math.min(q.max,Math.max(q.min,r1(s.v[k]+d[k])))}}
+const LEFT=m=>m==='hard'?5:99; // 연습은 작업 횟수 제한 없음
+const lim=(k,tab)=>[R[k].lo[tab],R[k].hi[tab]];
+const side=(k,v,tab)=>v<R[k].lo[tab]?-1:v>R[k].hi[tab]?1:0;
+function fresh(mode,name){return{ver:2,phase:'start',mode,name,v:{T:21,H:70,C:700,E:.5,P:6.5,W:21},hp:100,si:0,day:0,done:0,left:LEFT(mode),undo:[],in:0,seen:0,q:0,qok:0,miss:[],used:[],plan:[],last:'',ev:'',peek:false,step:0,ec:true}}
+function enter(s,i,rnd){s.si=i;s.day=0;s.left=LEFT(s.mode);s.undo=[];s.peek=false;
+  if(i===1)Object.assign(s.v,{C:700,E:.5});if(i===2)Object.assign(s.v,{T:21,H:68,C:950,E:s.ec?1.3:.9,P:6.5});if(i===3)s.v.W=21;
+  const a=[...Array(ST[i].days).keys()].slice(1);s.plan=[];for(let j=0;j<ST[i].cards&&a.length;j++)s.plan.push(a.splice(Math.floor(rnd()*a.length),1)[0])}
+function drift(s,rnd){
+  const c=ST[s.si].k,d={T:rnd()<.5?-1:1,H:rnd()<.5?-3:3,C:-60,E:-.1,P:.1,W:.5},o={};
+  c.forEach(k=>o[k]=d[k]);add(s,o);
+  const pool=EV.filter(e=>(e.from||0)<=s.si),e=pool[Math.floor(rnd()*pool.length)],x={};
+  c.forEach(k=>{if(e.d[k])x[k]=e.d[k]});add(s,x);s.ev=e.t;s.left=LEFT(s.mode);s.undo=[];s.peek=false;
+}
+function doAct(s,a){if(s.left<1)return;s.undo.push([{...s.v},s.left,s.peek]);const c=ST[s.si].k,d={};for(const k in ACT[a].d)if(c.includes(k))d[k]=ACT[a].d[k];add(s,d);s.left--}
+function judge(s){
+  const t=ST[s.si],bad=t.k.filter(k=>side(k,s.v[k],t.tab));
+  s.in+=t.k.length-bad.length;s.seen+=t.k.length;
+  s.hp=Math.max(0,Math.min(100,s.hp+(s.mode==='hard'?[3,-4,-10,-17]:[4,-3,-7,-13])[Math.min(3,bad.length)]));
+  s.day++;s.done++;return bad;
+}
+function total(s){const c=s.seen?s.in/s.seen:0,q=s.q?s.qok/s.q:0;return{hp:s.hp,care:Math.round(c*100),q:Math.round(q*100),all:Math.round(s.hp*.4+c*30+q*30)}}
+</script>
+
+<script id="content">
+const CARDS=[
+ {id:'curtain',s:[0],t:'암막커튼이 열려 있어요',q:'암발아기 커튼을 누가 열어 두었어요.',o:['암막커튼을 닫는다','햇빛이 들게 활짝 연다','LED를 켜 준다'],w:'발아하는 동안에는 암막커튼을 꼭 닫아 빛을 막아요.',src:'1장 1-4 파종'},
+ {id:'mix',s:[0],t:'씨앗이 남았어요',q:'파종하고 남은 씨앗은 어떻게 할까요?',o:['실리카겔과 함께 밀폐용기에 보관한다','다른 품종 봉지에 같이 넣는다','젖은 책상 위에 둔다'],w:'다른 종자와 섞이지 않게 하고, 실리카겔과 함께 밀폐용기에 보관해요.',src:'1장 1-4 파종'},
+ {id:'stretch',s:[1],t:'줄기가 길게 웃자랐어요',q:'몇몇 싹이 가늘고 길어요. 왜 그럴까요?',o:['싹이 튼 뒤 빛을 늦게 받아서','물 온도를 재서','이름표를 붙여서'],w:'싹이 트면 바로 빛을 비춰야 웃자라지 않아요.',src:'1장 1-4 육묘'},
+ {id:'night',s:[1,2],t:'LED를 하루 종일 켤까요?',q:'친구가 24시간 켜면 더 빨리 자란다고 해요.',o:['불을 끄는 시간을 꼭 둔다','24시간 계속 켠다','낮에는 끄고 가끔만 켠다'],w:'불을 끄는 시간이 있어야 상추가 호흡하고, 만든 양분을 옮길 수 있어요.',src:'1장 1-2 기준값 표'},
+ {id:'co2',s:[1,2,3],t:'CO₂는 언제 넣을까요?',q:'CO₂ 공급 시간을 정하려고 해요.',o:['LED가 켜진 시간','LED가 꺼진 시간','아무 때나 많이'],w:'광합성은 빛이 있을 때 일어나요. LED가 켜진 시간에만 공급해요.',src:'1장 1-2 기준값 표'},
+ {id:'save',s:[1,2],t:'목표값이 바뀌지 않아요',q:'제어기에 숫자를 넣었는데 그대로예요. 무엇을 빠뜨렸을까요?',o:['[저장] 버튼 누르기','화면 닦기','전원 껐다 켜기'],w:'값을 넣은 뒤 [저장]을 눌러야 반영돼요.',src:'1장 1-2 제어기 조작'},
+ {id:'manual',s:[2,3],t:'수동 조작을 마쳤어요',q:'펌프를 수동으로 켜서 점검했어요. 끝난 뒤 할 일은?',o:['원래 상태(자동)로 돌려놓는다','수동으로 켜 둔다','제어기 전원을 끈다'],w:'작업을 마치면 반드시 원래 상태로 돌려놓아요.',src:'1장 1-2 수동 조작',hurt:{E:.3}},
+ {id:'cover',s:[1,2],t:'베드에 초록 이끼가 꼈어요',q:'모종이 없는 자리에 녹조가 생겼어요. 막으려면?',o:['빈 베드를 엔드커버로 덮는다','빛을 더 오래 비춘다','양액을 더 진하게 한다'],w:'녹조는 빛을 받은 양액에서 늘어요. 빈 곳을 덮어 빛을 막아요.',src:'1장 1-4 이식'},
+ {id:'valve',s:[1,2,3],t:'배관에서 물이 새요',q:'새는 배관의 볼 밸브를 잠그려고 해요. 손잡이를 어떻게 돌릴까요?',o:['배관과 직각(┼)이 되게','배관과 나란하게(─)','빙글빙글 여러 바퀴'],w:'손잡이가 배관과 직각이면 닫힘, 나란하면 열림이에요.',src:'1장 1-3 밸브 표시'},
+ {id:'filter',s:[2,3],t:'물살이 약해졌어요',q:'필터에 찌꺼기가 쌓인 것 같아요. 청소할 때 가장 먼저 할 일은?',o:['공급펌프를 끈다','필터 뚜껑부터 연다','양액을 더 넣는다'],w:'펌프를 끄고, 앞뒤 밸브를 잠그고, 퇴수밸브로 물을 뺀 뒤 분해해요.',src:'1장 1-3 필터 청소'},
+ {id:'ab',s:[1,2,3],t:'양액 원액을 만들어요',q:'A액과 B액 통이 비었어요. 비료를 어떻게 녹일까요?',o:['A액과 B액을 따로 만든다','한 통에 모두 섞는다','물 없이 가루만 넣는다'],w:'A액의 칼슘과 B액의 인산·황산이 만나면 앙금이 생겨 배관이 막혀요.',src:'1장 1-3 양액 제조'},
+ {id:'acid',s:[2,3],t:'산(C) 통을 채워야 해요',q:'산은 농도가 높아 위험해요. 어떻게 할까요?',o:['장갑과 안전용품을 갖추고 선생님이 한다','맨손으로 빨리 붓는다','냄새를 맡아 확인한다'],w:'고농도 산을 다룰 때는 장갑과 안전용품이 꼭 필요해요. 학생이 혼자 만지지 않아요.',src:'1장 1-3 양액 제조'},
+ {id:'root',s:[1,2],t:'뿌리가 갈색이에요',q:'모종 몇 개의 뿌리 색이 이상해요.',o:['불량으로 골라내고 선생님께 알린다','잎은 초록이니 그냥 심는다','양액을 두 배로 넣는다'],w:'뿌리 갈변, 잎 황화, 고르지 않은 생육은 불량 모종이라 골라내 폐기해요.',src:'1장 1-4 이식'},
+ {id:'tip',s:[2,3],t:'잎끝이 갈색으로 말라요',q:'팁번(잎끝마름)이 보여요. 먼저 확인할 것은?',o:['온도가 너무 높지 않은지','이름표 글씨','스티커 수량'],w:'온도가 높으면 팁번이 생기거나 꽃대가 올라올 수 있어요.',src:'1장 1-2 기준값 표',hurt:{T:2}},
+ {id:'sensor',s:[2,3],t:'EC 값이 서로 달라요',q:'제어기의 EC와 베드에서 잰 EC가 많이 달라요.',o:['다른 측정기로 비교하고 센서를 씻어 보정한다','제어기 숫자만 믿는다','두 값의 가운데로 정한다'],w:'센서는 쓰다 보면 오차가 생겨요. 씻고 표준액으로 보정해요.',src:'1장 1-3, 회사 지침서 위기 대응',hurt:{E:.3}},
+ {id:'short',s:[2,3],t:'차단기가 자꾸 떨어져요',q:'조명 차단기를 올려도 다시 떨어져요. 누전일 수 있어요.',o:['손대지 않고 선생님께 바로 알린다','젖은 손으로 계속 올린다','LED에 물을 뿌려 식힌다'],w:'누전이 의심되면 그 구간의 LED를 모두 꺼야 해요. 전기 점검은 선생님이 해요.',src:'회사 지침서 위기 대응'},
+ {id:'pump',s:[2,3],t:'공급펌프가 멈췄어요',q:'양액이 베드로 올라가지 않아요. 먼저 볼 것은?',o:['제어기 설정이 정상인지 본다','펌프를 세게 두드린다','비료를 더 넣는다'],w:'제어기 설정, 차단기, 소음과 진동, 펌프 속 공기 순서로 살펴요.',src:'회사 지침서 위기 대응'},
+ {id:'chiller',s:[3],t:'양액이 미지근해요',q:'수온이 계속 올라가면 뿌리에 어떤 일이 생길까요?',o:['물속 산소가 줄어 뿌리가 상한다','뿌리가 더 튼튼해진다','아무 일도 없다'],w:'수온이 오르면 물에 녹은 산소가 줄어요. 수온은 18~20℃로 지켜요.',src:'1장 1-2 기준값 표',hurt:{W:2}},
+ {id:'mildew',s:[3],t:'잎에 흰 가루가 보여요',q:'상추 한 포기에 흰가루 증상이 있어요.',o:['바로 골라내 폐기한다','털어 내고 포장한다','옆 상추와 자리를 바꾼다'],w:'흰가루나 무름 같은 병든 부분은 골라내 폐기해요.',src:'1장 1-4 수확'}
+];
+const MIS=[
+ {k:'order',t:'재배실에 들어가기',q:'들어가는 순서대로 눌러 주세요.',l:['손 씻기','소지품 두고 위생복·모자·장갑 갖추기','장화 바닥 소독하기','에어커튼을 지나 들어가기'],w:'먼지와 병해충이 들어오지 않게 준비해요.',src:'회사 지침서 입장, 1장 에어커튼',say:['상추를 만나러 가요','플랜티팜은 깨끗해야 해요. 먼저 입장 준비를 해요.']},
+ {k:'order',t:'씨앗 심기',q:'파종 순서대로 눌러 주세요.',l:['원수 온도 재기 (20±2℃)','스펀지를 물에 약 10회 적시기','구멍마다 씨앗 한 알씩 넣기','암발아기에 모판 넣기','암막커튼 닫기'],w:'씨앗은 구멍마다 한 알씩 넣고, 커튼을 꼭 닫아 빛을 막아요.',src:'1장 1-4 파종',say:['씨앗을 심어요','검은 스펀지가 상추의 첫 침대예요.']},
+ {k:'card',t:'싹이 텄어요',q:'암발아기에서 싹이 나왔어요. 이제 무엇을 할까요?',o:['바로 육묘 베드로 옮겨 빛을 비춘다','어두운 곳에 더 오래 둔다','진한 양액에 담근다'],w:'싹이 트면 원수만 담은 베드에서 바로 빛을 비춰요. 늦으면 웃자라요.',src:'1장 1-4 육묘',say:['뾰족, 싹이 나왔어요','파종하고 2~3일이 지났어요.']},
+ {k:'sort',t:'불량 모종 골라내기',q:'본엽이 2장 이상 나왔어요. 상태가 나쁜 모종 3개를 골라 주세요.',w:'노란 잎, 갈색 뿌리, 고르지 않게 자란 모종은 골라내 폐기해요.',src:'1장 1-4 이식',say:['정식판으로 옮길 때예요','건강한 모종만 옮겨 심어요.']},
+ {k:'order',t:'정식판에 옮겨 심기',q:'이식 순서대로 눌러 주세요.',l:['스펀지 모서리를 집어 들어 올리기','뿌리를 물에 적시기','뿌리를 모두 구멍 안에 넣기','정식판을 좌우로 2번 흔들기','베드에 올리고 빈 곳 덮기'],w:'뿌리가 정식판 위로 나오면 안 돼요. 흔들어 주면 뿌리가 아래로 내려가요.',src:'1장 1-4 이식',say:['조심조심 옮겨요','뿌리가 다치지 않게 해요.']},
+ {k:'card',t:'제어기 [성채] 탭 설정',q:'이제 [성채] 탭에서 관리해요. EC 목표값을 얼마로 저장할까요?',o:['1.2~1.6','0.5~0.9','2.5보다 높게'],w:'어린 모종은 옅게(0.5~0.9), 성채기에는 1.2~1.6으로 올려요.',src:'1장 1-2 기준값 표',say:['기준값이 바뀌어요','육묘와 성채는 알맞은 환경이 달라요.']},
+ {k:'order',t:'pH 센서 보정하기',q:'센서를 믿을 수 있게 맞춰요. 순서대로 눌러 주세요.',l:['왼쪽 밸브 잠그고 센서 꺼내기','증류수로 헹구고 물기 톡톡 닦기','pH 7.01 표준액에 맞추기','다시 헹구고 pH 4.01 표준액에 맞추기','센서를 끼우고 밸브 열기'],w:'먼저 7.01, 그다음 4.01이에요. 유리구슬은 문지르지 않아요.',src:'1장 1-3 센서 보정',say:['성채 자리로 옮겼어요','빨리 자라기 전에 센서를 점검해요.']},
+ {k:'cut',t:'수확하기',q:'칼이 알맞은 높이에 왔을 때 멈춰 주세요.',w:'스펀지에서 2mm 이상 위를 잘라야 스펀지가 섞이지 않아요.',src:'1장 1-4 수확',say:['드디어 수확이에요','칼은 선생님과 함께 써요.']},
+ {k:'order',t:'다듬고 포장하기',q:'마지막 작업이에요. 순서대로 눌러 주세요.',l:['시든 잎, 팁번, 병든 잎 떼기','이물이 섞였는지 눈으로 보기','상하지 않게 포장하기','본교 스티커 붙이기'],w:'깨끗하고 상하지 않은 상추에 우리 학교 스티커를 붙여요.',src:'1장 1-4 수확',say:['거의 다 왔어요','우리 학교 이름을 달고 나갈 상추예요.']}
+];
+</script>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='plantyfarm-2',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-44032;return w+(c>=0&&c<11172&&c%28?a:b)};
+let S,raf=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const nm=()=>(S.name||'').trim()||'상추';
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- 그림 ---------- */
+const LEAF='M0 0C-14-14-34-34-34-62q-9-7-3-16q-3-12 9-15q2-13 14-10q7-9 15-1q12-6 16 6q12 1 11 13q9 6 2 16C28-36 13-14 0 0Z';
+function pal(m){return m.yellow?['#f0e07a','#dcc84e','#b89f33']:m.weak?['#b4c77c','#93ab5c','#6d8445']:['#a9e06a','#7cc843','#43983a']}
+function face(m,y,k=1){
+  const e=m.sleep?`<path d="M-11 0q3 3 6 0M5 0q3 3 6 0" stroke="#17301f" stroke-width="2" fill="none" stroke-linecap="round"/>`:`<g class="blink"><ellipse cx="-8" rx="2.8" ry="3.8" fill="#17301f"/><ellipse cx="8" rx="2.8" ry="3.8" fill="#17301f"/><circle cx="-7" cy="-1.5" r="1" fill="#fff"/><circle cx="9" cy="-1.5" r="1" fill="#fff"/></g>`;
+  const o=m.sleep?'':m.sad?'M-5 10q5-6 10 0':m.meh?'M-4 8h8':'M-6 6q6 8 12 0';
+  return `<g transform="translate(0 ${y}) scale(${k})">${e}<path d="${o}" stroke="#17301f" stroke-width="2.2" fill="${m.sad||m.meh||m.sleep?'none':'#d9523a'}" stroke-linecap="round" stroke-linejoin="round"/>${m.sad?'':'<circle cx="-14" cy="6" r="3.4" fill="#ff9d7a" opacity=".7"/><circle cx="14" cy="6" r="3.4" fill="#ff9d7a" opacity=".7"/>'}</g>`}
+function leaf(a,s,c,rib,m){const x=m.droop?a*1.28:a;return `<g transform="rotate(${x}) scale(${s})"><path d="${LEAF}" fill="${c}"/>${m.burn?'<path d="M-34-80q-3-12 9-15q2-13 14-10q7-9 15-1q12-6 16 6q12 1 11 13q-16-8-33-6q-18-1-32 13Z" fill="#a8662c"/>':''}<path d="M0-6C-2-34 0-56 2-80M0-34l-14-16M1-34l14-16M1-56l-10-12M1-56l11-12" stroke="${rib}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`}
+function plant(lv,m){ // 0 씨앗 1 발아 2 떡잎 3 모종 4 어린 상추 5 다 자란 상추
+  const [a,b,c]=pal(m);
+  if(lv===0)return `<ellipse cy="-5" rx="11" ry="8" fill="#e9c58d"/><ellipse cx="-3" cy="-8" rx="4" ry="2.4" fill="#fff" opacity=".6"/>${face({sleep:1},-5,.62)}`;
+  if(lv===1)return `<path d="M0 0C-2-10 4-16 0-26" stroke="#d9efb0" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M0-24C-16-22-20-34-14-40C-4-40 0-34 0-24C2-36 8-42 16-38C20-30 12-22 0-24Z" fill="${a}"/>`;
+  if(lv===2)return `<path d="M0 0V-24" stroke="${a}" stroke-width="6" stroke-linecap="round"/><path d="M0-22C-34-16-46-36-38-50C-18-54-2-42 0-22C2-42 18-54 38-50C46-36 34-16 0-22Z" fill="${b}"/><path d="M0-22C-10-34-22-42-34-44M0-22C10-34 22-42 34-44" stroke="${a}" stroke-width="2.5" fill="none"/>${face(m,-33,.72)}`;
+  const n={3:[[-58,.55],[58,.55],[0,.62]],4:[[-76,.72],[76,.72],[-38,.84],[38,.84],[-20,.7],[20,.7],[0,.8]],5:[[-84,.92],[84,.92],[-60,1.06],[60,1.06],[-34,1.14],[34,1.14],[-12,1.12],[14,1.1],[-52,.8],[52,.8],[-24,.84],[24,.84],[0,.9]]}[lv];
+  return n.map((x,i)=>leaf(x[0],x[1],i===n.length-1?a:i<n.length*.55?c:b,i===n.length-1?'#d6f5a8':a,m)).join('')+face(m,lv===3?-34:lv===4?-44:-50,lv===3?.8:lv===4?1:1.15)}
+const at=()=>S.phase==='start'?'start':S.phase==='end'?'end':FLOW[S.step];
+function mood(){const t=ST[S.si],v=S.v,on=['care','card'].includes(S.phase),c=on?t.k:[],w=k=>c.includes(k)?side(k,v[k],t.tab):0,n=c.filter(k=>w(k)).length;
+  return{droop:w('T')>0||w('W')>0,burn:c.includes('E')&&v.E>R.E.hi[t.tab]+.15||w('T')>0,yellow:c.includes('E')&&v.E<R.E.lo[t.tab]-.15||c.includes('P')&&(v.P>6.6||v.P<5.4),weak:S.hp<35,sad:S.hp<45||n>1,meh:S.hp<70||n>0}}
+function level(){const t=at(),d=S.day;return t==='m0'||t==='m1'?0:t==='c0'?(d<1?0:1):t==='m2'?1:t==='c1'?(d<3?2:3):['m3','m4','m5'].includes(t)?3:t==='c2'?(d<2?3:4):t==='m6'?4:t==='c3'?(d<3?4:5):5}
+const FAN=x=>`<g transform="translate(${x} 56)"><rect x="-15" y="-15" width="30" height="30" rx="4" fill="#26282d"/><circle r="12" fill="#3a3d45"/><path d="M0 0Q-9-4-7-11M0 0Q4-9 11-7M0 0Q9 4 7 11M0 0Q-4 9-11 7" stroke="#15161a" stroke-width="4" fill="none"/><circle r="3.5" fill="#777b85"/></g>`;
+function scene(){
+  const lv=level(),t=at(),m=lv<2?{sleep:lv===0}:mood(),dark=t==='m1'||t==='c0',v=S.v;
+  const wc=lv<3&&t!=='start'?'#c9ecf6':'#a9dbe6',big=[1.5,1.5,1.35,1.25,1.1,1.05][lv];
+  const cube=(x,k)=>`<g transform="translate(${x} 206) scale(${k})"><rect x="-17" y="-4" width="34" height="26" rx="3" fill="#2b2c33"/><path d="M-11 4h3M-2 9h3M7 3h3M-8 14h3M5 15h3" stroke="#4a4c56" stroke-width="3"/></g>`;
+  const sm=(x,k)=>cube(x,k)+`<g transform="translate(${x} 205) scale(${k*big*.92})">${plant(lv,{...m,sleep:1})}</g>`;
+  const roots=lv<1?'':[-9,-5,-1,3,7,10].map((x,i)=>`<path d="M${200+x} 226q${(i%2?6:-6)} ${7+lv*2} ${x*.6} ${10+lv*(4+i%3)}" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`).join('');
+  const f1=dark?'#26343a':'#8f8f9b',f2=dark?'#182429':'#6d6d79',nmw=Math.max(48,nm().length*14+18);
+  const place={m1:'암발아기',c0:'암발아기',m2:'좌측 1층, 육묘',c1:'좌측 1층, 육묘',m3:'좌측 2층, 이식',m4:'좌측 2층, 이식',m5:'좌측 2층, 이식',c2:'좌측 2층, 이식',m6:'좌측 3층, 성채',c3:'좌측 3층, 성채',m7:'좌측 3층, 성채'}[t];
+  $('scene').innerHTML=`<defs><linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1f4" stop-opacity=".95"/><stop offset="1" stop-color="#ffe3ec" stop-opacity=".15"/></linearGradient></defs>
+  <rect width="400" height="290" fill="${dark?'#101c21':'#d8c9a8'}"/>${dark?'':'<path d="M96 0V290M208 0V290M316 0V290" stroke="#c2b28e" stroke-width="2"/>'}
+  <rect y="0" width="400" height="22" fill="${f1}"/><rect y="19" width="400" height="5" fill="${f2}"/>
+  ${dark?'':`${FAN(92)}${FAN(308)}<path d="M44 34H356L392 206H8Z" fill="url(#lt)"/>${[74,126,178,230,282,334].map(x=>`<g transform="translate(${x} 24) rotate(14)"><rect x="-4" width="8" height="26" rx="4" fill="#fff"/><circle cy="7" r="1.8" fill="#ff5a6e"/><circle cy="13" r="1.8" fill="#4a66ff"/><circle cy="19" r="1.8" fill="#ffd94a"/></g>`).join('')}`}
+  <rect x="8" width="16" height="290" fill="${f1}"/><rect x="20" width="4" height="290" fill="${f2}"/><rect x="376" width="16" height="290" fill="${f1}"/><rect x="388" width="4" height="290" fill="${f2}"/>
+  <rect x="24" y="216" width="352" height="54" fill="${dark?'#1b2a30':'#fbf7f8'}"/><rect x="32" y="228" width="336" height="40" fill="${dark?'#28505a':wc}"/><path d="M32 228h336" stroke="#fff" stroke-width="2" opacity=".8"/>
+  ${dark?'':'<path d="M350 236v34" stroke="#f2f2f4" stroke-width="7"/><path d="M340 262h22" stroke="#d3281f" stroke-width="7" stroke-linecap="round"/>'}
+  ${roots}<rect x="8" y="268" width="384" height="22" fill="${f1}"/><rect x="8" y="284" width="384" height="6" fill="${f2}"/>
+  <rect x="20" y="205" width="360" height="13" rx="3" fill="${dark?'#33454c':'#fff'}"/><rect x="20" y="214" width="360" height="4" rx="2" fill="${dark?'#22333a':'#d9cbd2'}"/>
+  ${lv>3?sm(84,.5)+sm(316,.5):lv>0?sm(92,.6)+sm(308,.6):sm(110,.7)+sm(290,.7)}
+  ${cube(200,1)}<g transform="translate(200 205)"><g class="sway"><g transform="scale(${big})">${plant(lv,m)}</g></g></g>
+  ${dark?`<path d="M0 0H112q-14 60-4 130t-10 160H0Z" fill="#1c2b45"/><path d="M400 0H288q14 60 4 130t10 160H400Z" fill="#1c2b45"/><path d="M34 0q-8 150 0 290M70 0q-10 150-2 290M366 0q8 150 0 290M330 0q10 150 2 290" stroke="#2a3d5e" stroke-width="5" fill="none"/>`:''}
+  <g transform="translate(${dark?232:250} 178)"><path d="M12 22V38" stroke="#fff" stroke-width="5"/><rect width="${nmw}" height="24" rx="4" fill="#fff"/><rect y="20" width="${nmw}" height="4" rx="2" fill="#cfd6d4"/><text x="9" y="17" font-size="14" font-weight="700" fill="#10271d">${esc(nm())}</text></g>
+  ${place?`<rect x="14" y="4" width="${place.length*12+16}" height="24" rx="5" fill="#10271d"/><text x="22" y="21" font-size="14" font-weight="700" fill="#fff">${place}</text>`:''}`;
+  $('scene').setAttribute('aria-label',`재배 베드의 ${nm()}. ${['씨앗','싹','떡잎','모종','어린 상추','다 자란 상추'][lv]} 상태`)}
+
+/* ---------- 공통 ---------- */
+const NAMES=['입장','파종','발아','육묘','이식','성채','수확'];
+function now(){const t=at();return t==='start'?-1:t==='end'?(S.hp>0?7:S.si+2):{m0:0,m1:1,c0:2,m2:3,c1:3,m3:4,m4:4,m5:4,c2:4,m6:5,c3:5,m7:6,m8:6}[t]}
+function draw(){
+  cancelAnimationFrame(raf);save();scene();const n=now();
+  $('track').innerHTML=NAMES.map((t,i)=>`<li class="${i<n?'done':i===n?'now':''}"${i===n?' aria-current="step"':''}>${t}</li>`).join('');
+  $('hp').hidden=S.phase==='start';$('hp').innerHTML=`건강<i style="--v:${S.hp}%;--c:${S.hp>69?'#63ad3f':S.hp>39?'#e0a21b':'#c93a17'}"></i>${S.hp}`;
+  ({start,mis,care,card,end})[S.phase]()}
+const say=(b,p)=>$('say').innerHTML=`<b>${b}</b><p>${p}</p>`;
+const std=(k,t)=>`${lim(k,t).map(x=>x.toLocaleString()).join('~')}${R[k].u&&R[k].u!=='℃'&&R[k].u!=='%'?' ':''}${R[k].u}`;
+
+/* ---------- 시작 ---------- */
+function start(){
+  const old=S.old;
+  say('안녕! 나를 키워 줄래요?','씨앗부터 수확까지, 재배실 환경을 맞춰 주세요.');
+  $('panel').innerHTML=`<h2>우리 학교 플랜티팜 당번이 되었어요</h2><p class="lead">점검 ${TOTAL}번 동안 상추를 건강하게 키워 수확하세요. 점검마다 기준을 벗어난 곳을 찾아 모두 맞춰 주세요.</p>
+  <label class="f" for="nm">상추 이름</label><input type="text" id="nm" maxlength="6" value="${esc(S.name)}" placeholder="상추" autocomplete="off">
+  <fieldset><legend>난이도</legend><div class="mode" role="radiogroup" aria-label="난이도">
+  <button role="radio" data-m="easy" aria-checked="${S.mode==='easy'}"><b>연습</b>기준이 보이고, 작업을 몇 번이든 할 수 있어요</button>
+  <button role="radio" data-m="hard" aria-checked="${S.mode==='hard'}"><b>도전</b>기준이 숨겨지고, 작업은 점검마다 5번이에요</button></div></fieldset>
+  <button class="big" id="go">재배실로 가기</button>${old?`<button class="plain" id="cont" style="width:100%;margin-top:10px">하던 게임 이어하기</button>`:''}
+  <p class="src">기준값과 작업 순서는 우리 학과 책자 「1장 플랜티팜 운영과 재배」를 따랐어요. 날마다 변하는 폭, 점수, 자라는 속도는 게임에 맞춘 값이에요.</p>`;
+  $('nm').oninput=e=>{S.name=e.target.value;scene()};
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;start()});
+  $('go').onclick=()=>{S=fresh(S.mode,S.name);S.phase='mis';draw();top()};
+  if(old)$('cont').onclick=()=>{S=old;draw()}}
+function top(){scrollTo({top:0,behavior:calm?'auto':'smooth'})}
+
+/* ---------- 미션 ---------- */
+function score(ok,t,w,src){S.q++;if(ok)S.qok++;else S.miss.push({t,w,src})}
+function why(ok,m,txt){return `<div class="why" role="status"><b>${ok?'맞았어요!':txt||'아쉬워요.'}</b>${m.w}<small>근거: ${m.src}</small></div>`}
+function next(){S.m=null;S.step++;const t=FLOW[S.step];
+  if(t==='end')S.phase='end';else if(t[0]==='m')S.phase='mis';
+  else{const i=+t[1];S.phase='care';enter(S,i,Math.random);S.last=['캄캄한 방에서 쉬는 중','LED 아래로 왔어요','자리가 넓어졌어요','쑥쑥 자랄 자리예요'][i];S.ev=['발아 중에는 온도와 습도를 맞춰요.','이제 CO₂와 양액 농도(EC)도 맞춰요.','성채 기준으로 바뀌었어요. pH도 맞춰요.','마지막으로 수온까지 모두 맞춰요.'][i]}
+  draw();top()}
+function mis(){const m=MIS[+FLOW[S.step][1]];say(...m.say);S.m=S.m||{};({order,sort,cut,card:quizMis})[m.k](m)}
+function order(m){
+  const q=S.m;q.o=q.o||shuf(m.l.map((_,i)=>i));q.p=q.p||0;q.e=q.e||0;const end=q.p===m.l.length;
+  $('panel').innerHTML=`<h2>${m.t}</h2><p class="ask" role="status">${end?'순서를 모두 맞췄어요.':q.no?'아직 그 순서가 아니에요. 먼저 할 일을 생각해 보세요.':m.q}</p><div class="opts">${q.o.map(i=>`<button data-i="${i}" class="${i<q.p?'yes':q.no===i+1?'no':''}" ${i<q.p?'disabled':''}><b>${i<q.p?i+1:'?'}</b>${m.l[i]}</button>`).join('')}</div>${end?why(q.e<2,m,`${q.e}번 틀렸어요. 순서를 기억해 주세요.`)+'<button class="big" id="nx">다음으로</button>':''}`;
+  document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===q.p){q.p++;q.no=0;if(q.p===m.l.length)score(q.e<2,m.t,m.w,m.src)}else{q.e++;q.no=i+1}save();order(m)});
+  if(end){$('nx').onclick=next;$('nx').focus({preventScroll:true})}}
+function quiz(m,done){
+  const q=S.m;q.o=q.o||shuf([0,1,2]);const a=q.a;
+  $('panel').innerHTML=`<h2>${m.t}</h2><p class="ask">${m.q}</p><div class="opts">${q.o.map((i,n)=>`<button data-i="${i}" ${a!=null?'disabled':''} class="${a!=null&&i===0?'yes':a===i?'no':''}"><b>${n+1}</b>${m.o[i]}</button>`).join('')}</div>${a!=null?why(a===0,m)+'<button class="big" id="nx">다음으로</button>':''}`;
+  document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{q.a=+b.dataset.i;const ok=q.a===0;score(ok,m.t,m.w,m.src);if(m===MIS[5])S.ec=ok;if(S.phase==='card'){if(ok)S.hp=Math.min(100,S.hp+3);else{S.hp=Math.max(5,S.hp-10);if(m.hurt){const c=ST[S.si].k,x={};c.forEach(k=>{if(m.hurt[k])x[k]=m.hurt[k]});add(S,x)}}}draw()});
+  if(a!=null){$('nx').onclick=done;$('nx').focus({preventScroll:true})}}
+const quizMis=m=>quiz(m,next);
+function seedling(t){const y=t===1,b=t===2,s=t===3;return `<svg viewBox="-34 -52 68 96" aria-hidden="true"><path d="${b?'M-6 12q-4 14-9 26M0 12v28M6 12q4 14 9 26':'M-6 12q-4 14-8 28M0 12v30M6 12q4 14 8 28'}" stroke="${b?'#8a5326':'#b9cfc4'}" stroke-width="3.4" fill="none" stroke-linecap="round"/><rect x="-11" y="-4" width="22" height="18" rx="3" fill="#2b2c33"/><g transform="translate(0 -2) scale(${s?.26:.44})">${leaf(-52,.9,y?'#dcc84e':'#43983a',y?'#f0e07a':'#7cc843',{})}${s?'':leaf(52,.9,y?'#dcc84e':'#43983a',y?'#f0e07a':'#7cc843',{})}${leaf(0,1,y?'#f0e07a':'#7cc843',y?'#fff3a8':'#a9e06a',{})}</g></svg>`}
+function sort(m){
+  const q=S.m;q.t=q.t||shuf([0,0,0,0,0,1,2,3]);q.x=q.x||[];const D=['건강한 모종','잎이 노란 모종','뿌리가 갈색인 모종','작고 고르지 않은 모종'];
+  const n=q.x.length;
+  $('panel').innerHTML=`<h2>${m.t}</h2><p class="ask">${m.q} (${n}/3)</p><div class="sort">${q.t.map((t,i)=>`<button data-i="${i}" aria-pressed="${q.x.includes(i)}" aria-label="${i+1}번, ${D[t]}" ${q.ok!=null?'disabled':''}>${seedling(t)}${q.ok!=null?(t?'폐기':'이식'):q.x.includes(i)?'골랐어요':i+1+'번'}</button>`).join('')}</div>${q.ok!=null?why(q.ok,m,`${q.hit}개를 찾았어요.`)+'<button class="big" id="nx">다음으로</button>':`<button class="big" id="chk" ${n===3?'':'disabled'}>선별 끝내기</button>`}`;
+  document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;q.x=q.x.includes(i)?q.x.filter(x=>x!==i):n<3?[...q.x,i]:q.x;save();sort(m)});
+  if(q.ok!=null){$('nx').onclick=next;$('nx').focus({preventScroll:true})}
+  else $('chk').onclick=()=>{q.hit=q.x.filter(i=>q.t[i]).length;q.ok=q.hit===3;score(q.ok,m.t,m.w,m.src);save();sort(m)}}
+function cut(m){
+  const q=S.m,done=q.mm!=null,good=v=>v>=2&&v<=6;
+  $('panel').innerHTML=`<h2>${m.t}</h2><p class="ask">${m.q}</p><svg id="cut" viewBox="0 0 340 190" role="img" aria-label="스펀지 위로 오르내리는 칼"><g transform="translate(150 96) scale(1.1)">${[[-70,.8],[70,.8],[-35,.9],[35,.9],[0,.9]].map((x,i)=>leaf(x[0],x[1],i>3?'#a9e06a':i>1?'#7cc843':'#43983a','#a9e06a',{})).join('')}</g><rect x="138" y="90" width="24" height="60" fill="#d9efb0"/><rect x="118" y="146" width="64" height="38" rx="4" fill="#2b2c33"/><path d="M196 146h40M196 134h40" stroke="#4b6457" stroke-width="2" stroke-dasharray="4 3"/><text x="242" y="150" font-size="14" fill="#10271d">스펀지 윗면</text><text x="242" y="134" font-size="14" fill="#10271d">2mm</text><g id="kn"><path d="M8 0H126L112 9H8Z" fill="#8fa0a8"/><path d="M126 0H190" stroke="#c93a17" stroke-width="2" stroke-dasharray="6 4"/><rect x="0" y="-4" width="40" height="16" rx="4" fill="#10271d"/></g></svg>${done?why(q.ok,m,q.mm<2?'너무 낮아 스펀지가 섞일 수 있어요.':'너무 높아 잎이 흩어졌어요.')+'<button class="big" id="nx">다음으로</button>':'<button class="big" id="stop">자르기</button>'}`;
+  const kn=$('kn'),put=v=>kn.setAttribute('transform',`translate(0 ${146-v*6})`);
+  if(done){put(q.mm);$('nx').onclick=next;$('nx').focus({preventScroll:true});return}
+  let v=0;const t0=performance.now(),run=t=>{const x=(t-t0)/1000;v=4+8*Math.sin(calm?Math.floor(x)*.7:x*1.9);v=Math.max(-3,v);put(v);raf=requestAnimationFrame(run)};raf=requestAnimationFrame(run);
+  $('stop').onclick=()=>{cancelAnimationFrame(raf);q.mm=r1(v);q.ok=good(q.mm);score(q.ok,m.t,m.w,m.src);save();cut(m)}}
+
+/* ---------- 돌보기 ---------- */
+function care(){
+  const st=ST[S.si],show=S.mode==='easy'||S.peek,off=st.k.filter(k=>side(k,S.v[k],st.tab)).length;
+  say(esc(S.last),S.ev);
+  const TIP={T:['추워요','더워요'],H:['건조해요','축축해요'],C:['모자라요','너무 많아요'],E:['옅어요','진해요'],P:['낮아요','높아요'],W:['차가워요','미지근해요']};
+  $('panel').innerHTML=`<div class="tabs" aria-label="제어기 구역">${TAB.map((x,i)=>`<span class="${i===st.tab?'on':''}">${x}</span>`).join('')}</div><div class="top"><h2>${st.n} 점검 ${S.day+1}/${st.days}</h2>${S.mode==='hard'?`<div class="pips" aria-label="남은 작업 ${S.left}번">남은 작업 ${[0,1,2,3,4].map(i=>`<i class="${i<S.left?'on':''}"></i>`).join('')}</div>`:`<div class="pips">${off?`맞출 곳 ${off}개`:'모두 좋아요'}</div>`}</div>
+  <div class="g">${st.k.map(k=>{const q=R[k],v=S.v[k],d=side(k,v,st.tab),[lo,hi]=lim(k,st.tab),p=x=>(x-q.min)/(q.max-q.min)*100;return `<div class="t ${show&&d?'bad':''}"><h3>${q.n}${show?`<em>${d?TIP[k][d<0?0:1]:'좋아요'}</em>`:''}</h3><strong>${v.toFixed(q.d)}<small> ${q.u}</small></strong><div class="bar">${show?`<u style="left:${p(lo)}%;width:${p(hi)-p(lo)}%"></u>`:''}<s style="left:${p(v)}%"></s></div><p>${show?'기준 '+lim(k,st.tab).map(x=>x.toLocaleString()).join('~'):'기준은 얼마일까요?'}</p><div class="b">${Object.entries(ACT).filter(([,a])=>a.k===k).map(([id,a])=>`<button data-a="${id}" ${S.left?'':'disabled'}>${a.n}</button>`).join('')}</div></div>`}).join('')}</div>
+  <div class="foot"><button class="plain" id="un" ${S.undo.length?'':'disabled'}>되돌리기</button>${S.mode==='hard'?`<button class="plain" id="pk" ${S.left&&!S.peek?'':'disabled'}>기준표 보기</button>`:'<span></span>'}<button class="big" id="ok">점검 마치기</button></div>
+  ${S.mode==='hard'?`<p class="src">${S.left?'기준표를 보면 작업 1번을 써요.':'작업 5번을 모두 썼어요. 되돌리기를 누르면 다른 곳에 쓸 수 있어요.'}</p>`:S.si===2&&S.day<1?'<p class="src">산(C)은 pH를 내려요. 원수를 넣으면 양액은 옅어지고 pH는 올라가요.</p>':''}`;
+  const keep=id=>{const e=document.querySelector(id);if(e&&!e.disabled)e.focus({preventScroll:true});else $('ok').focus({preventScroll:true})};
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{doAct(S,b.dataset.a);draw();keep(`[data-a=${b.dataset.a}]`)});
+  $('un').onclick=()=>{[S.v,S.left,S.peek]=S.undo.pop();draw();keep('#un')};
+  if($('pk'))$('pk').onclick=()=>{S.undo=[];S.left--;S.peek=true;draw();keep('#ok')};
+  $('ok').onclick=finish}
+function finish(){
+  const tab=ST[S.si].tab,bad=judge(S),W={T:['추웠어요','더웠어요'],H:['건조했어요','축축했어요'],C:['CO₂가 모자랐어요','CO₂가 많았어요'],E:['배고팠어요','양액이 진했어요'],P:['pH가 낮았어요','pH가 높았어요'],W:['발이 시렸어요','물이 미지근했어요']};
+  S.last=bad.length?`${jo(nm(),'이','가')} 힘들었대요: ${bad.slice(0,2).map(k=>W[k][side(k,S.v[k],tab)<0?0:1]).join(', ')}`:['기분 최고! 쑥쑥 자라요','뿌리가 튼튼해졌어요','잎이 반짝반짝해요'][S.done%3];
+  bad.forEach(k=>{const t=`${TAB[tab]}기 ${R[k].n}`,o=S.miss.find(x=>x.t===t);if(o)o.c++;else S.miss.push({t,c:1,w:`${TAB[tab]}기 ${R[k].n} 기준은 ${std(k,tab)}예요.`})});
+  if(S.hp<=0){S.phase='end';draw();top();return}
+  if(S.day>=ST[S.si].days){next();return}
+  drift(S,Math.random);
+  if(S.plan.includes(S.day)){const p=CARDS.filter(c=>c.s.includes(S.si)&&!S.used.includes(c.id));if(p.length){const c=p[Math.floor(Math.random()*p.length)];S.used.push(c.id);S.cid=c.id;S.m={};S.phase='card'}}
+  draw();if(innerWidth<760)top()}
+function card(){const c=CARDS.find(x=>x.id===S.cid);say('앗, 문제가 생겼어요!','알맞은 행동을 골라 주세요.');quiz(c,()=>{S.m=null;S.phase='care';draw();top()})}
+
+/* ---------- 결과 ---------- */
+function end(){
+  const r=total(S),dead=S.hp<=0,g=dead?'시들었어요':r.all>=90?'특품':r.all>=75?'상품':r.all>=60?'보통':'다시 도전';
+  say(dead?`${jo(nm(),'이','가')} 시들고 말았어요`:`${jo(nm(),'을','를')} 수확했어요!`,dead?'아래에서 놓친 점을 확인하고 다시 키워 봐요.':'정성껏 돌봐 줘서 고마워요.');
+  const M=[...S.miss].sort((a,b)=>(b.c||2)-(a.c||2)).slice(0,5);
+  try{parent!==window&&parent.postMessage({ptfCheck:{score:dead?0:r.all,mode:S.mode}},'*')}catch(e){}
+  $('panel').innerHTML=`<h2>재배 결과</h2><div class="score"><strong>${dead?S.done:r.all}</strong><span>${dead?'번째 점검에서 멈췄어요':'점, '+g}</span></div>
+  <div class="rows">${[['상추 건강',r.hp],['환경 기준 지킴',r.care],['작업·문제 해결',r.q]].map(x=>`<div>${x[0]}<i style="--v:${x[1]}%"></i><b>${x[1]}</b></div>`).join('')}</div>
+  <h3>다음에는 이렇게 해요</h3><ul class="miss">${M.length?M.map(x=>`<li><b>${x.t}${x.c?` (${x.c}번 벗어남)`:''}</b>${x.w}</li>`).join(''):'<li><b>놓친 것이 없어요</b>도전 난이도에서도 해 보세요.</li>'}</ul>
+  <h3>꼭 기억할 우리 플랜티팜 기준</h3><table class="std"><thead><tr><th></th><th>육묘기</th><th>성채기</th></tr></thead><tbody>${Object.keys(R).map(k=>`<tr><th scope="row">${R[k].n}</th><td>${std(k,0)}</td><td>${std(k,1)}</td></tr>`).join('')}<tr><th scope="row">LED</th><td>16~18시간</td><td>14~16시간</td></tr></tbody></table><p class="src" style="margin:-10px 0 16px">온도는 불이 켜진 주간 기준이에요. 야간은 육묘기 18~20℃, 성채기 15~18℃로 낮춰요.</p>
+  <div class="two"><button class="big" id="cp">결과 복사하기</button><button class="big" id="re">다시 키우기</button></div><p class="src" id="cs" role="status">복사한 결과는 밴드에 붙여 넣을 수 있어요.</p>`;
+  $('cp').onclick=async()=>{const t=`[동래원예고 플랜티팜 키우기] ${S.mode==='hard'?'도전':'연습'} 난이도\n상추 이름: ${nm()}\n결과: ${dead?S.done+'번째 점검에서 시듦':r.all+'점 ('+g+')'}\n건강 ${r.hp} / 환경 기준 ${r.care} / 문제 해결 ${r.q}\n다음에 고칠 점: ${M.length?M.slice(0,3).map(x=>x.t).join(', '):'없음'}\n내가 배운 점: `;
+    try{await navigator.clipboard.writeText(t);$('cs').textContent='복사했어요. 배운 점을 한 줄 더 써서 올려 주세요.'}catch(e){$('cs').textContent='복사가 막혀 있어요. 결과 화면을 사진으로 남겨 주세요.'}};
+  $('re').onclick=()=>{S=fresh(S.mode,S.name);draw();top()}}
+
+/* ---------- 실행 ---------- */
+const fit=s=>{if(s.mode!=='hard')s.left=99;return s};
+const boot=d=>{const o=d&&d.ver===2?d:null;if(o)S=fit(o);else{const l=load();S=fresh('easy',l?.name||'');if(l&&l.ver===2&&!['start','end'].includes(l.phase))S.old=fit(l);if(l?.mode)S.mode=l.mode}
+  if(S.phase==='start'&&S.old){const k=S.old;draw();try{localStorage.setItem(KEY,JSON.stringify(k))}catch(e){}}else draw()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
