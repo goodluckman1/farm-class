@@ -13,7 +13,7 @@
   <a class="crumb" href="../">← 농업기계 전체 수업</a>
   <h1><span class="tag">2회차</span><br>지게차 <em>첫 운전</em> 준비</h1>
   <p>밖에서 운전하기 전에 레버와 페달을 충분히 익혀요. 학습지와 함께 차례대로 해요.</p>
-  <nav class="navchips" aria-label="바로가기"><a href="#today">오늘의 실습</a><a href="#learn">먼저 배우기</a><a href="#cab">운전석 연습</a><a href="#inch">인칭페달</a><a href="#drive">앞뒤로 운전하기</a><a href="#drill">레버 고르기</a><a href="#quiz">문제 풀기</a><a href="#exam">시험장 브레이크</a><a href="#check">마지막 확인</a><a href="#send">결과 보내기</a></nav>
+  <nav class="navchips" aria-label="바로가기"><a href="#today">오늘의 실습</a><a href="#learn">먼저 배우기</a><a href="#cab">운전석 연습</a><a href="#inch">인칭페달</a><a href="#drive">앞뒤로 운전하기</a><a href="#lever">레버와 페달</a><a href="#drill">레버 고르기</a><a href="#quiz">문제 풀기</a><a href="#exam">시험장 브레이크</a><a href="#check">마지막 확인</a><a href="#send">결과 보내기</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -67,6 +67,11 @@
   <section id="drive" aria-labelledby="h-drive">
     <div class="sec-head"><h2 id="h-drive">앞뒤로 운전하기</h2><span>아래 화살표를 노란 칸에 맞춰 멈춰요. 실수가 없으면 별 3개!</span></div>
     <div id="driveBox"></div>
+  </section>
+
+  <section id="lever" aria-labelledby="h-lever">
+    <div class="sec-head"><h2 id="h-lever">레버와 페달 고르기</h2><span>하고 싶은 일을 보고 하나씩 골라요. 학습지 미션3과 같아요.</span></div>
+    <div id="leverBox"></div>
   </section>
 
   <section id="drill" aria-labelledby="h-drill">
@@ -128,6 +133,7 @@
 <script src="questions.js"></script>
 <script src="learn.js"></script>
 <script src="drive.js"></script>
+<script src="lever.js"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
@@ -365,14 +371,15 @@ const PARTS=[
  {t:'운전석 연습 4단계',id:'cab',ok:simAll},
  {t:'인칭페달로 짐 들기 3단계',id:'inch',ok:()=>(done.pedal||[]).length===3},
  {t:'앞뒤로 운전하기 6개',id:'drive',ok:()=>driveN()===6},
+ {t:'레버와 페달 고르기 10개',id:'lever',ok:()=>(done.lever||[]).length===10},
  {t:'레버 빨리 고르기',id:'drill',ok:()=>!!done.drill},
  {t:`문제 풀기 ${Q2.length}묶음 (${N64}문제)`,id:'quiz',ok:()=>Q2.every(x=>qEnd(x.id))},
  {t:'시험장 주차브레이크 풀고 걸기',id:'exam',ok:()=>!!done.exam}];
 const items=()=>[...PARTS.map(p=>[p.t,p.ok()]),['마지막 확인',done.check]];
 function renderTodo(){const li=(k,t)=>{const p=PARTS.find(x=>x.id===k);return `<li><a href="#${k}"><b>${(p?p.ok():done.check)?'✔':'○'}</b>${p?p.t:t}</a></li>`;},pp=t=>`<li><span><b>✎</b>${t}</span></li>`;
- $('#todo').innerHTML=li('learn')+li('cab')+pp('학습지 앞면: 장치 이름과 하는 일')+li('inch')+li('drive')+li('drill')+li('quiz')+pp('학습지 뒷면: 인칭페달과 운전 노트')+li('exam')+li('check','마지막 확인 10문제')+pp('밖에서 실습한 뒤: 실습 기록');}
+ $('#todo').innerHTML=li('learn')+li('cab')+pp('학습지 앞면: 장치 이름과 하는 일')+li('inch')+li('drive')+li('lever')+li('drill')+li('quiz')+pp('학습지 뒷면: 인칭페달, 레버, 운전 노트')+li('exam')+li('check','마지막 확인 10문제')+pp('밖에서 실습한 뒤: 실습 기록');}
 /* 먼저 배우기를 마쳐야 연습과 문제가 열려요 */
-function renderLock(){['cab','inch','drive','drill','quiz'].forEach(id=>{const s=$('#'+id),n=s.querySelector('.lknote');s.classList.toggle('lk',!done.learn);
+function renderLock(){['cab','inch','drive','lever','drill','quiz'].forEach(id=>{const s=$('#'+id),n=s.querySelector('.lknote');s.classList.toggle('lk',!done.learn);
  if(done.learn){if(n)n.remove();}else if(!n)s.insertAdjacentHTML('beforeend','<div class="card lknote"><p style="margin:0 0 10px">🔒 <b>먼저 배우기</b>를 마치면 열려요.</p><a class="btn y" href="#learn">먼저 배우기로 가기</a></div>');});}
 function renderDone(){renderLock();renderTodo();const l=items(),all=l.every(x=>x[1]),d=new Date();
  $('#doneBox').innerHTML=`<div class="card ${all?'fin':''}">${all?`<div class="big">🎉 밖에 나갈 준비 완료!</div><p style="margin:4px 0 10px">${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}</p>`:''}<ul class="checks" ${all?'style="list-style:none;padding:0"':''}>${l.map(x=>`<li>${x[1]?'✔':'☐'} ${x[0]}</li>`).join('')}</ul></div>`;}
@@ -407,6 +414,7 @@ if(window.FarmSend) FarmSend.mount('#sendBox',{lesson:'2회차',done:()=>items()
 /* ===== 페달 실험, 운전 연습, 레버 고르기, 문제 ===== */
 Act2.pedal('#pedalBox',done.pedal,v=>finish('pedal',v));
 D2=Act2.drive('#driveBox',done.drive,v=>finish('drive',v));
+Lever2('#leverBox',done.lever,v=>finish('lever',v));
 Act2.drill('#drillBox',done.drill,v=>finish('drill',v));
 Q=FarmQuiz.mount('#quizBox',{sets:Q2,get:id=>(done.quiz||{})[id],set:(id,v)=>finish('quiz',{...(done.quiz||{}),[id]:v})});
 $('#quizCnt').textContent=`모두 ${N64}문제. 틀린 문제는 뒤에서 다시 나와요.`;
