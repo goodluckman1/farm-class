@@ -141,7 +141,7 @@ const DEV={
  seat:{pin:[28,90],ic:'좌석',at:[392,945,1.1],name:'좌석 조절 레버',role:'좌석을 내 몸에 맞는 자리로 옮겨요.'},
  belt:{name:'안전벨트',role:'지게차가 넘어질 때 몸이 밖으로 튀어 나가지 않게 잡아 줘요.'},
  park:{pin:[46.2,38.3],ic:'P',at:[647,402,1.6],name:'주차브레이크 스위치',role:'세워 둔 지게차가 움직이지 않게 잡아요. 플라스틱 안전장치가 스위치를 고정하고 있어요.'},
- gear:{pin:[16.4,21.9],ic:'F·R',at:[275,235,0.95],name:'전후진 레버',role:'F는 전진, N은 중립, R은 후진이에요.'},
+ gear:{pin:[16.4,21.9],ic:'F·R',at:[275,235,0.95],name:'전후진 레버',role:'F는 앞(FRONT), N은 중립, R은 뒤(REAR)예요.'},
  key:{pin:[58.2,34.2],ic:'🔑',at:[800,355,1.5],name:'시동 키',role:'OFF → ON → START 순서로 돌려요.'},
  dash:{pin:[79.5,33],ic:'계기',at:[1010,412,0.75],name:'계기판',role:'지게차의 상태와 경고등을 보여 줘요.'},
  horn:{pin:[40.9,18.5],ic:'경음',at:[572,190,0.8],name:'경음기(핸들 가운데)',role:'주변 사람에게 움직인다고 알려요.'},
@@ -167,10 +167,10 @@ const STEPS=[
  {id:'horn',g:2,dev:'horn',need:[],t:'주위를 보고 경음기 울리기',why:'앞, 뒤, 옆에 사람이 없는지 먼저 봐요.'},
  {id:'brake',g:2,dev:'brake',need:[],t:'오른발로 브레이크 페달 밟기',why:'가운데 작은 네모 페달이에요. 주차브레이크를 풀어도 굴러가지 않게 해요.'},
  {id:'prel',g:2,dev:'park',need:['horn','brake'],t:'주차브레이크 풀기',why:'플라스틱 안전장치가 있어요. 어느 쪽을 눌러야 풀릴까요?'},
- {id:'fwd',g:2,dev:'gear',t:'전진(F)에 놓기',why:'발은 아직 브레이크 위에 있어요.'},
+ {id:'fwd',g:2,dev:'gear',t:'F 앞(FRONT)에 놓기',why:'발은 아직 브레이크 위에 있어요.'},
  {id:'go',g:2,dev:'brake',t:'브레이크에서 천천히 발 떼기',why:'천천히 떼면 부드럽게 앞으로 가요.'},
  {id:'stop',g:2,dev:'brake',t:'브레이크를 밟아 완전히 멈추기',why:'방향을 바꾸기 전에는 꼭 완전히 멈춰요.'},
- {id:'rev',g:2,dev:'gear',t:'뒤를 돌아보고 후진(R)에 놓기',why:'거울만 보지 말고 고개를 돌려 뒤를 봐요.'},
+ {id:'rev',g:2,dev:'gear',t:'뒤를 돌아보고 R 뒤(REAR)에 놓기',why:'거울만 보지 말고 고개를 돌려 뒤를 봐요.'},
  {id:'back',g:2,dev:'brake',t:'천천히 발을 떼고 뒤로 오기',why:'뒤를 계속 보면서 와요.'},
  {id:'stop2',g:3,dev:'brake',need:[],t:'브레이크를 밟아 멈추기',why:'제자리로 돌아왔어요.'},
  {id:'n2',g:3,dev:'gear',t:'중립(N)에 놓기',why:'지게차가 다시 움직이지 않게 해요.'},
@@ -214,8 +214,8 @@ const ACT={
   if(stage===3){ if(g!=='N') return no('이제 세울 거예요. 어디에 놓아야 할까요?','n2'); if(ok('n2')) return info('중립이에요.'); if(!ready('n2')) return; S.gear='N'; return good('n2','중립에 놓았어요.'); }
   if(g==='N') return info(S.gear==='N'?'중립이에요.':'지금은 중립에 두지 않아도 돼요.');
   if(S.p) return no('주차브레이크가 아직 걸려 있어요. 이대로 출발선을 지나면 시험에서는 실격이에요.','prel');
-  if(at('fwd')) return g==='F'?(S.gear='F',good('fwd','전진에 놓았어요. 발은 아직 브레이크 위에 있어요.')):no('R은 후진이에요. 먼저 앞으로 가 봐요.','fwd');
-  if(at('rev')) return g==='R'?(S.gear='R',good('rev','뒤를 보고 후진에 놓았어요. 뒤에 사람이 없어요.')):info('지금 F예요. 뒤로 가려면 어디에 놓아야 할까요?');
+  if(at('fwd')) return g==='F'?(S.gear='F',good('fwd','F 앞(FRONT)에 놓았어요. 발은 아직 브레이크 위에 있어요.')):no('R은 뒤(REAR)로 가는 자리예요. 먼저 앞으로 가 봐요.','fwd');
+  if(at('rev')) return g==='R'?(S.gear='R',good('rev','뒤를 보고 R 뒤(REAR)에 놓았어요. 뒤에 사람이 없어요.')):info('지금 F 앞(FRONT)이에요. 뒤로 가려면 어디에 놓아야 할까요?');
   info('이미 놓았어요. 다음 일을 해요.');},
  keyOn(){ if(S.key==='RUN') return info('시동이 걸려 있어요.'); if(stage===3) return info('시동을 껐어요.'); if(!ready('on')) return; S.key='ON'; ok('on')?info('ON이에요.'):good('on','계기판이 켜지고 경고등도 켜졌어요. 예열 표시등이 있으면 꺼질 때까지 기다려요.'); },
  keyOff(){ if(stage===3){ if(!ready('off')) return; S.key='OFF';engine(false);return good('off','시동을 껐어요.'); } S.key==='OFF'?info('지금 OFF예요.'):no('지금은 끄지 않아요.'); },
@@ -256,7 +256,7 @@ function controls(d){
  switch(d){
   case 'seat':return B('내 몸에 맞게 옮기기','seat');
   case 'belt':return B('허리에 맞춰 채우기','belt');
-  case 'gear':return ['F','N','R'].map(g=>B(({F:'F 전진',N:'N 중립',R:'R 후진'})[g]+(S.gear===g?' ●':''),'gear:'+g,S.gear===g?'y':'w')).join('');
+  case 'gear':return ['F','N','R'].map(g=>B(({F:'F 앞 (FRONT)',N:'N 중립',R:'R 뒤 (REAR)'})[g]+(S.gear===g?' ●':''),'gear:'+g,S.gear===g?'y':'w')).join('');
   case 'key':return B('OFF'+(S.key==='OFF'?' ●':''),'keyOff',S.key==='OFF'?'y':'w')+B('ON'+(S.key!=='OFF'?' ●':''),'keyOn',S.key!=='OFF'?'y':'w')+(stage?'':`<button class="btn hold" id="hold" style="flex-basis:100%"><i></i><span>START · 꾹 누르고 있기</span></button>`);
   case 'dash':return B('계기판 살펴보기','dash');
   case 'horn':return B('주위를 둘러보고 빵!','horn');

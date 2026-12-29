@@ -18,7 +18,7 @@ const Act2 = (() => {
       box.innerHTML = `<ol class="steps jobs">${JOBS.map((j, i) => `<li class="${got.has(i) ? 'ok' : i === n ? 'cur' : ''}">${j.t}</li>`).join('')}</ol>
         <div class="cab" style="margin-top:12px"><div><div class="view" style="margin:0">${FarmDraw.truck({ lift: P.lift ? (P.gas ? .85 : .35) : n === 0 || n === 1 ? 0 : .15, load: n === 0 ? 'ahead' : 'on', arrow: P.lift && n ? 'up' : '', label: now }).replace('</svg>', dots + '</svg>')}</div>
           <div class="meter"><span>바퀴로 가는 힘</span><i><b style="width:${w}%"></b></i></div><div class="meter"><span>짐을 드는 힘</span><i><b class="f" style="width:${f}%"></b></i></div>
-          <p class="cap">레버는 전진(F)에 있어요. 힘의 크기는 이해를 돕기 위해 그린 것이에요.</p></div>
+          <p class="cap">레버는 F 앞(FRONT)에 있어요. 힘의 크기는 이해를 돕기 위해 그린 것이에요.</p></div>
         <div class="card panel"><h3>${n < 0 ? '세 가지를 모두 찾았어요!' : '이렇게 해 보세요: ' + JOBS[n].t}</h3><p class="role">${n < 0 ? '발을 여러 깊이로 바꿔 보며 차이를 더 살펴보세요.' : JOBS[n].tip}</p>
           ${seg('인칭페달', [[0, '떼기'], [1, '살짝 밟기'], [2, '끝까지 밟기']], P.inch, 'i')}${seg('가속 페달', [[0, '떼기'], [1, '밟기']], P.gas, 'g')}${seg('리프트 레버', [[0, '놓기'], [1, '당기기']], P.lift, 'l')}
           <div class="say">${now}</div>${n < 0 ? '' : '<button type="button" class="btn y wide" data-chk>이게 답이에요</button>'}<div role="status">${say || ''}</div></div></div>
@@ -64,7 +64,7 @@ const Act2 = (() => {
     function guide(){ const g = goal(), stop = Math.abs(D.v) < .5;
       if (g.n) return !D.brake ? ['브레이크를 밟아요.', 'brake'] : ['마무리해요. 전후진 레버를 중립(N)에 놓아요.', 'gear:0'];
       if (g.lift) return D.lift < g.lift ? ['멈춘 채로 리프트 레버를 당겨 팔레트를 들어요.', 'lift:1'] : ['움직이기 좋은 높이로 포크를 낮춰요.', 'lift:-1'];
-      const gd = g.d > 0 ? ['앞', '전진(F)'] : ['뒤', '후진(R)'];
+      const gd = g.d > 0 ? ['앞', 'F 앞(FRONT)'] : ['뒤', 'R 뒤(REAR)'];
       if (D.gear !== g.d) return !D.brake ? ['브레이크를 밟아 완전히 멈춰요.', 'brake'] : D.look !== g.d ? [`먼저 ${gd[0]}을 살펴봐요.`.replace('뒤을', '뒤를'), 'look:' + g.d] : [`레버를 ${gd[1]}에 놓아요.`, 'gear:' + g.d];
       if (D.brake) return inZone(g) && g.inch && !D.inched ? ['조금 물러났다가 인칭페달을 쓰면서 다시 와 봐요.', ''] : past(g) ? ['지나쳤어요. 멈춘 채로 반대쪽을 살피고 레버를 바꿔 돌아가요.', ''] : D.inch === 2 ? ['인칭페달이 끝까지 밟혀 있어요. 먼저 인칭페달에서 발을 떼요.', 'inch:0'] : ['브레이크에서 발을 떼요. 천천히 움직여요.', 'brake'];
       if (D.inch === 2) return ['인칭페달을 끝까지 밟고 있어서 가지 않아요. 인칭페달에서 발을 떼요.', 'inch:0'];
@@ -92,7 +92,7 @@ const Act2 = (() => {
     const act = {
       look(d){ D.look = +d; say(+d > 0 ? '앞에 사람이 없어요. 전진해도 돼요.' : '고개를 돌려 뒤를 봤어요. 사람이 없어요.'); },
       gear(v){ v = +v; if (v === D.gear) return; if (Math.abs(D.v) > .5) return no('아직 움직이고 있어요. 완전히 멈춘 뒤에 레버를 바꿔요.'); if (!D.brake) return no('브레이크를 밟은 채로 레버를 바꿔요. 바꾸자마자 움직일 수 있어요.');
-        if (v && D.look !== v) return no(v > 0 ? '출발하기 전에 앞을 먼저 살펴봐요.' : '후진하기 전에 뒤를 먼저 돌아봐요.'); D.gear = v; D.look = 0; if (!v && goal().n) return nextGoal('중립에 놓고 마쳤어요!'); say(v ? (v > 0 ? '전진(F)에 놓았어요.' : '후진(R)에 놓았어요.') : '중립(N)이에요. 바퀴로 힘이 가지 않아요.'); },
+        if (v && D.look !== v) return no(v > 0 ? '출발하기 전에 앞을 먼저 살펴봐요.' : '후진하기 전에 뒤를 먼저 돌아봐요.'); D.gear = v; D.look = 0; if (!v && goal().n) return nextGoal('중립에 놓고 마쳤어요!'); say(v ? (v > 0 ? 'F 앞(FRONT)에 놓았어요.' : 'R 뒤(REAR)에 놓았어요.') : '중립(N)이에요. 바퀴로 힘이 가지 않아요.'); },
       brake(){ D.brake = !D.brake; D.msg = null; if (D.brake && Math.abs(D.v) < .5) stopped(); if (!D.brake && !D.gear) say('브레이크에서 발을 뗐지만 중립(N)이라 가지 않아요. 레버가 F나 R에 있어야 움직여요.'); },
       inch(v){ if (!+v && !D.inch) return say('인칭페달은 이미 밟지 않고 있어요.' + (D.brake ? ' 브레이크는 “브레이크” 칸의 단추로 떼요.' : '')); D.inch = +v; say(['인칭페달에서 발을 뗐어요. 바퀴로 힘이 모두 가요.', '인칭페달을 살짝 밟았어요. 바퀴로 가는 힘이 줄었어요.', '인칭페달을 끝까지 밟았어요. 바퀴로 가는 힘이 끊기고 브레이크도 걸려요.'][D.inch]); },
       lift(d){ const g = goal(); if (Math.abs(D.v) > .5) return no('움직이는 동안에는 포크를 움직이지 않아요.'); if (!D.brake && D.inch < 2) return no('지게차가 움직이지 않게 브레이크를 밟거나 인칭페달을 끝까지 밟아요.');
@@ -107,7 +107,7 @@ const Act2 = (() => {
       const nx = left();
       ctl.innerHTML = D.end ? `<div class="acts"><button type="button" class="btn w" data-r="${D.m}">다시 하기</button>${D.m < 5 || !all ? `<button type="button" class="btn y" data-r="${all ? D.m + 1 : nx}">다음: ${GAMES[all ? D.m + 1 : nx].t}</button>` : ''}</div>`
         : `<div class="ctlg"><div class="grp"><h4>살피기</h4><div><button type="button" class="btn ${D.look > 0 ? 'y' : 'w'}" data-k="look:1">앞 보기</button><button type="button" class="btn ${D.look < 0 ? 'y' : 'w'}" data-k="look:-1">뒤 돌아보기</button></div></div>
-          <div class="grp"><h4>전후진 레버</h4><div>${[[1, 'F 전진'], [0, 'N 중립'], [-1, 'R 후진']].map(([v, t]) => `<button type="button" class="btn ${D.gear === v ? 'y' : 'w'}" aria-pressed="${D.gear === v}" data-k="gear:${v}">${t}</button>`).join('')}</div></div>
+          <div class="grp"><h4>전후진 레버</h4><div>${[[1, 'F 앞 (FRONT)'], [0, 'N 중립'], [-1, 'R 뒤 (REAR)']].map(([v, t]) => `<button type="button" class="btn ${D.gear === v ? 'y' : 'w'}" aria-pressed="${D.gear === v}" data-k="gear:${v}">${t}</button>`).join('')}</div></div>
           <div class="grp"><h4>오른발 · 브레이크 <b>${D.brake ? '밟는 중' : '뗌'}</b></h4><div><button type="button" class="btn ${D.brake ? 'y' : ''}" aria-pressed="${D.brake}" data-k="brake"><svg viewBox="0 0 24 18" width="24" height="18" aria-hidden="true"><rect x="2" y="3" width="20" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 6v6M12 6v6M17 6v6" stroke="currentColor" stroke-width="2"/></svg> ${D.brake ? '브레이크에서 발 떼기' : '브레이크 밟기'}</button><button type="button" class="btn w hold" data-gas><svg viewBox="0 0 18 26" width="16" height="24" aria-hidden="true"><path d="M8 2h7l-5 22H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> 가속 · 누르는 동안</button></div></div>
           ${G.pal ? `<div class="grp"><h4>리프트 레버</h4><div><button type="button" class="btn w" data-k="lift:1">뒤로 당기기</button><button type="button" class="btn w" data-k="lift:-1">앞으로 밀기</button></div></div>` : ''}
           <div class="grp ip" hidden><h4>왼발 · 인칭페달</h4><div>${['안 밟기', '살짝', '끝까지'].map((t, i) => `<button type="button" class="btn ${D.inch === i ? 'y' : 'w'}" aria-pressed="${D.inch === i}" data-k="inch:${i}">${t}</button>`).join('')}</div></div></div>`;
@@ -127,7 +127,7 @@ const Act2 = (() => {
     const ASK = [['앞으로 가고 싶어요', 'F'], ['뒤로 가고 싶어요', 'R'], ['뒤를 봤어요. 이제 후진해요', 'R'], ['앞을 봤어요. 이제 전진해요', 'F'], ['시동을 걸기 전 레버 자리', 'N'], ['바퀴로 힘이 가지 않게 세워 둬요', 'N'],
       ['포크를 올려요', 'L+'], ['팔레트를 들어 올려요', 'L+'], ['포크를 내려요', 'L-'], ['높이 든 짐을 낮춰요', 'L-'], ['마스트를 뒤로 기울여요', 'T+'], ['짐이 백레스트에 기대게 해요', 'T+'], ['마스트를 앞으로 기울여요', 'T-'], ['뒤로 기운 마스트를 바로 세워요', 'T-'],
       ['짐 앞에서 몇 cm만 더 가요', 'I'], ['바퀴로 가는 힘만 줄여요', 'I'], ['사람이 나타났어요!', 'B'], ['방향을 바꾸기 전에 완전히 멈춰요', 'B']];
-    const KEYS = [['전후진 레버', [['F', 'F 전진'], ['N', 'N 중립'], ['R', 'R 후진']]], ['리프트 레버', [['L+', '당기기'], ['L-', '밀기']]], ['틸트 레버', [['T+', '당기기'], ['T-', '밀기']]], ['페달', [['I', '인칭 살짝'], ['B', '브레이크']]]], GOAL = 20;
+    const KEYS = [['전후진 레버', [['F', 'F 앞 (FRONT)'], ['N', 'N 중립'], ['R', 'R 뒤 (REAR)']]], ['리프트 레버', [['L+', '당기기'], ['L-', '밀기']]], ['틸트 레버', [['T+', '당기기'], ['T-', '밀기']]], ['페달', [['I', '인칭 살짝'], ['B', '브레이크']]]], GOAL = 20;
     const box = document.querySelector(sel); let S = null;
     const pick = () => { let a; do a = ASK[Math.floor(Math.random() * ASK.length)]; while (S.a && (a === S.a || a[1] === S.a[1] && Math.random() < .7)); S.a = a; };
     function draw(m){
