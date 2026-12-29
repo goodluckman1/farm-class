@@ -6,6 +6,10 @@
 | `machine/config.js` | 학생 제출용 주소. 한 번만 넣으면 모든 차시에 적용 |
 | `machine/send.js` | 모든 차시가 함께 쓰는 "기록 보내기" |
 | `machine/check.js` | 2회차부터 넣는 "마지막 확인". 고르기, 순서, 사진 찾기 문제 |
+| `machine/lesson.css` | 2회차부터 함께 쓰는 화면 모양 |
+| `machine/quiz.js` | 틀리면 뒤에서 다시 나오는 문제 묶음. 문제는 각 회차의 `questions.js` |
+| `machine/keep.js` | 하던 곳을 이 기기에 7일 동안 기억 |
+| `machine/draw.js` | 직접 그린 지게차와 작업장치 그림 |
 | `forklift/` | 1회차. 학습지 QR이 이 주소라서 옮기면 안 됨 |
 | `machine/2/`, `machine/3/` … | 2회차부터 여기에 추가 |
 

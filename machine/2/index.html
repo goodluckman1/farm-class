@@ -6,137 +6,18 @@
 <meta name="theme-color" content="#1f2328">
 <title>지게차 첫 운전 준비 · 2회차 · 어른아이의 수업 모음</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>
-:root{--ink:#1f2328;--ink2:#4a5057;--paper:#f6f3ea;--card:#fff;--line:#e3ddcc;--yellow:#f6b900;--orange:#e8590c;--green:#1f8a4c;--red:#c92a2a;
-  --radius:18px;--shadow:0 2px 0 rgba(31,35,40,.06),0 10px 28px rgba(31,35,40,.10)}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6;font-size:17px;word-break:keep-all;padding-bottom:env(safe-area-inset-bottom)}
-button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 18px,var(--ink) 18px 36px)}
-.hero .wrap{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:34px}
-.crumb{font-size:14px;opacity:.85;text-decoration:none;color:#fff}
-.hero h1{margin:14px 0 4px;font-size:clamp(28px,6vw,44px);letter-spacing:-.02em;line-height:1.2}
-.hero h1 em{font-style:normal;color:var(--yellow)}
-.hero p{margin:0;max-width:640px;opacity:.92}
-.tag{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;margin-bottom:6px}
-.navchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.navchips a{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
-.navchips a:hover{background:var(--yellow);color:var(--ink)}
-section{margin:34px 0;scroll-margin-top:12px}
-.sec-head{display:flex;align-items:baseline;gap:4px 12px;margin-bottom:14px;flex-wrap:wrap}
-.sec-head h2{margin:0;font-size:24px;letter-spacing:-.02em}
-.sec-head span{color:var(--ink2);font-size:15px}
-.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;border:1px solid var(--line)}
-.cap{font-size:14px;color:var(--ink2);margin:8px 0 0}
-.safe{background:#ffe9e0;border-left:6px solid var(--orange);border-radius:10px;padding:10px 12px;font-size:15px}
-.btn{border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;min-height:48px;padding:8px 18px;font-size:17px}
-.btn.y{background:var(--yellow);color:var(--ink)}
-.btn.w{background:#fff;color:var(--ink);border:2px solid var(--ink)}
-a.btn{display:grid;place-items:center;text-align:center;text-decoration:none}
-.btn:disabled{opacity:.45;cursor:default}
-
-/* 운전석 체험 */
-.plan{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:p}
-.plan li{counter-increment:p;position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 58px;font-size:15px;color:var(--ink2)}
-.plan li::before{content:counter(p);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:900;font-size:17px;display:grid;place-items:center}
-.plan b{display:block;font-size:18px;color:var(--ink)}
-@media(min-width:700px){.plan{grid-template-columns:1fr 1fr}}
-.rules{display:grid;gap:12px;margin-top:14px}
-@media(min-width:700px){.rules{grid-template-columns:1fr 1fr}}
-.rules>div{background:#ffe9e0;border-radius:14px;padding:14px 16px}
-.rules h3{margin:0 0 4px;font-size:17px}.rules ul{margin:0;padding-left:20px;font-size:16px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-@media(min-width:700px){.tabs{grid-template-columns:repeat(4,auto)}}
-.tabs button{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:6px 10px;font-weight:800;font-size:15px;line-height:1.3;min-height:48px}
-.tabs button[aria-pressed=true]{background:var(--yellow)}
-.opt2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.opt2 button{border:1.5px solid #8b8674;background:none;border-radius:999px;font-weight:700;font-size:15px;min-height:42px;padding:4px 14px}
-.now{background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;margin-bottom:12px}
-.now small{display:block;color:var(--yellow);font-weight:800;font-size:13px}
-.now b{font-size:20px;line-height:1.35;display:block}
-.now p{margin:2px 0 0;font-size:15px;opacity:.92}
-.now button{margin-top:8px;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:999px;font-weight:700;font-size:15px;min-height:40px;padding:4px 14px}
-.cab{display:grid;gap:14px}
-@media(min-width:900px){.cab{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}}
-.cab>*{min-width:0}
-.stage{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#000;line-height:0;user-select:none;-webkit-user-select:none}
-.stage img{width:100%;height:auto;display:block}
-.stage.run img{animation:shake .18s linear infinite}
-@keyframes shake{25%{transform:translate(.6px,-.5px)}75%{transform:translate(-.6px,.5px)}}
-.pin{position:absolute;transform:translate(-50%,-50%);width:clamp(34px,5vw,46px);aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid var(--ink);font-weight:900;font-size:clamp(14px,2vw,18px);line-height:1;display:grid;place-items:center;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.45)}
-.pin[aria-pressed=true]{background:var(--yellow)}
-.pin.next,.belt.next{border-color:var(--orange);animation:ring 1.3s infinite}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(232,89,12,.95)}100%{box-shadow:0 0 0 16px rgba(232,89,12,0)}}
-.lcd{position:absolute;left:67.6%;top:35.6%;width:11%;height:9.6%;transform:rotate(4deg);background:#05070a;border-radius:4px;color:#7fd6ff;font-weight:900;font-size:clamp(11px,2.1vw,22px);line-height:1;display:grid;place-items:center;pointer-events:none}
-.lcd.on{background:#102a63}.lcd.run{background:#0d5a2f;color:#d6ffe4}
-.belt{width:100%;margin-top:10px;border:3px solid var(--ink);background:#fff;border-radius:14px;min-height:48px;font-weight:800;padding:6px 12px}
-.belt[aria-pressed=true]{background:var(--yellow)}
-.panel h3{margin:0;font-size:21px}
-.panel .role{margin:2px 0 12px;color:var(--ink2);font-size:15px}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-.acts .btn{flex:1 1 130px}
-.say{margin-top:12px;border-radius:12px;padding:10px 12px;font-weight:700;font-size:16px;background:#fff6d6}
-.say.ok{background:#e7f7ed;color:#166b3a}.say.no{background:#fff0f0;color:var(--red)}
-.hold{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--orange);opacity:.75}
-.hold span{position:relative}
-.dash{background:#0b1020;color:#cfe3ff;border-radius:14px;padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:13px;margin-bottom:12px}
-.dash div{border:2px solid #2b3650;border-radius:10px;padding:6px 2px;opacity:.45}
-.dash b{display:block;font-size:20px;line-height:1.3}
-.dash .red{opacity:1;border-color:#ff5a4f;color:#ffb4ae}.dash .grn{opacity:1;border-color:#35c26e;color:#a9f5c6}
-.rock{display:flex;gap:16px;align-items:center;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
-.rocker{width:104px;border:4px solid var(--ink);border-radius:14px;overflow:hidden;background:#2b3036;display:grid;box-shadow:inset 0 0 0 3px #555c64}
-.rocker button{border:0;background:#2b3036;color:#fff;min-height:74px;font-weight:800;font-size:14px;line-height:1.3;padding:6px}
-.rocker button+button{border-top:2px solid #555c64}
-.rocker .in{background:#14171a;color:#aab2bb;box-shadow:inset 0 6px 12px #000}
-.rocker .lock{display:block;margin:0 auto 4px;width:54px;border-radius:6px;background:var(--yellow);color:var(--ink);font-size:12px;padding:1px 0}
-.crop{width:104px;height:156px;border-radius:14px;border:2px solid var(--line);background:#000 url(../../forklift/images/cab.jpg) no-repeat}
-.crop.s{width:150px;height:104px;flex:none}
-.who2{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.who2 .role{margin:2px 0 0}
-.rock figure{margin:0;text-align:center;font-size:13px;color:var(--ink2)}
-.view{margin-top:14px;background:#eaf1f4;border-radius:14px;border:1px solid var(--line);overflow:hidden}
-.view svg{display:block;width:100%;height:auto}
-#fk,#mast,#carr{transition:transform .9s ease}
-#fk{transition-duration:2.4s}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:s}
-.steps li{counter-increment:s;display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:#fffdf7;font-weight:700;font-size:16px}
-.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:14px;font-weight:900}
-.steps li.ok{border-color:var(--green);background:#f1faf4}.steps li.ok::before{content:"✔";background:var(--green);color:#fff}
-.steps li.cur{border-color:var(--orange)}.steps li.hide{color:var(--ink2);font-weight:500}
-.fin{border:4px solid var(--green);text-align:center}
-.fin .big{font-size:24px;font-weight:900;color:var(--green)}
-.fin ul{text-align:left;margin:8px auto;max-width:440px;padding-left:20px;font-size:16px}
-
-/* 시험장 브레이크 */
-.exam{display:grid;gap:14px}
-@media(min-width:760px){.exam{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
-.exam svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
-#lev{transition:transform .5s ease;transform-origin:170px 190px}
-#lev.stuck{animation:stuck .3s}
-@keyframes stuck{25%{rotate:-2deg}75%{rotate:2deg}}
-.cmp{width:100%;border-collapse:collapse;font-size:15px}
-.cmp th,.cmp td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
-.cmp thead th{background:#fff6d6}
-
-/* 완료 */
-.checks{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-footer{margin:44px 0 34px;color:var(--ink2);font-size:14px;text-align:center}
-:focus-visible{outline:4px solid var(--orange);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="../lesson.css">
 </head>
 <body>
 <header class="hero"><div class="wrap">
   <a class="crumb" href="../">← 농업기계 전체 수업</a>
   <h1><span class="tag">2회차</span><br>지게차 <em>첫 운전</em> 준비</h1>
-  <p>밖에 나가기 전에 짧게 연습해요. 오늘 실제로 할 순서와 똑같아요.</p>
-  <nav class="navchips" aria-label="바로가기"><a href="#today">오늘의 실습</a><a href="#cab">운전석 연습</a><a href="#exam">시험장 브레이크</a><a href="#check">마지막 확인</a><a href="#send">결과 보내기</a></nav>
+  <p>밖에서 운전하기 전에 레버와 페달을 충분히 익혀요. 학습지와 함께 차례대로 해요.</p>
+  <nav class="navchips" aria-label="바로가기"><a href="#today">오늘의 실습</a><a href="#cab">운전석 연습</a><a href="#inch">인칭페달</a><a href="#drive">앞뒤로 운전하기</a><a href="#drill">레버 고르기</a><a href="#quiz">문제 풀기</a><a href="#exam">시험장 브레이크</a><a href="#check">마지막 확인</a><a href="#send">결과 보내기</a></nav>
 </div></header>
 
 <main class="wrap">
+  <div id="keep"></div>
   <section id="today" aria-labelledby="h-today">
     <div class="sec-head"><h2 id="h-today">오늘의 실습</h2><span>밖에서 한 사람씩 차례로 해요.</span></div>
     <ol class="plan"><li><b>시동 걸기</b>좌석, 벨트, 중립을 확인하고 키를 돌려요.</li><li><b>레버로 포크 움직이기</b>올리고 내리고, 앞뒤로 기울여요.</li><li><b>앞으로 갔다가 뒤로 오기</b>천천히 가고, 완전히 멈춘 뒤 돌아와요.</li><li><b>세우고 내리기</b>주차브레이크를 걸고 다음 사람과 바꿔요.</li></ol>
@@ -144,6 +25,8 @@ footer{margin:44px 0 34px;color:var(--ink2);font-size:14px;text-align:center}
       <div><h3>운전하는 사람</h3><ul><li>실습복과 안전화를 갖춰요.</li><li>안전벨트를 매기 전에는 시동을 걸지 않아요.</li><li>선생님이 <b>“멈춰!”</b> 하면 바로 브레이크를 밟아요.</li><li>완전히 세운 뒤, 손잡이를 잡고 천천히 내려요.</li></ul></div>
       <div><h3>기다리는 사람</h3><ul><li>선생님이 정한 선 밖에서 기다려요.</li><li>지게차 앞, 뒤와 <b>포크 아래</b>에는 절대 들어가지 않아요.</li><li>시동은 선생님이 옆에 있고, 해도 된다고 하셨을 때만 걸어요.</li></ul></div>
     </div>
+    <h3 style="margin:22px 0 0;font-size:19px">혼자 공부하는 순서</h3>
+    <ol class="todo" id="todo"></ol>
   </section>
 
   <section id="cab" aria-labelledby="h-cab">
@@ -168,6 +51,27 @@ footer{margin:44px 0 34px;color:var(--ink2);font-size:14px;text-align:center}
     </div>
     <div class="card" style="margin-top:14px" id="steps"></div>
     <div class="opt2"><button id="gd"></button><button id="snd" aria-pressed="false">🔇 소리 꺼짐</button></div>
+  </section>
+
+  <section id="inch" aria-labelledby="h-inch">
+    <div class="sec-head"><h2 id="h-inch">인칭페달은 왜 있을까?</h2><span>발의 깊이를 바꿔 보며 역할을 찾아요.</span></div>
+    <div class="card" style="margin-bottom:14px"><p style="margin:0">짐 앞에서 5cm만 더 가고 싶은데, 브레이크를 떼면 쑥 나가 버려요. 이럴 때 쓰는 것이 <b>인칭페달</b>이에요. 인치(약 2.5cm)만큼 조금씩 움직인다는 뜻이고, 우리 학교 지게차에서는 <b>맨 왼쪽 페달</b>이에요.</p></div>
+    <div id="pedalBox"></div>
+  </section>
+
+  <section id="drive" aria-labelledby="h-drive">
+    <div class="sec-head"><h2 id="h-drive">앞뒤로 운전하기</h2><span>아래 화살표를 노란 칸에 맞춰 멈춰요. 실수가 없으면 별 3개!</span></div>
+    <div id="driveBox"></div>
+  </section>
+
+  <section id="drill" aria-labelledby="h-drill">
+    <div class="sec-head"><h2 id="h-drill">레버 빨리 고르기</h2><span>눈으로 보고 손이 바로 나가게 연습해요.</span></div>
+    <div id="drillBox"></div>
+  </section>
+
+  <section id="quiz" aria-labelledby="h-quiz">
+    <div class="sec-head"><h2 id="h-quiz">문제 풀기</h2><span id="quizCnt"></span></div>
+    <div id="quizBox"></div>
   </section>
 
   <section id="exam" aria-labelledby="h-exam">
@@ -213,13 +117,18 @@ footer{margin:44px 0 34px;color:var(--ink2);font-size:14px;text-align:center}
 <script src="../config.js"></script>
 <script src="../send.js"></script>
 <script src="../check.js"></script>
+<script src="../keep.js"></script>
+<script src="../draw.js"></script>
+<script src="../quiz.js"></script>
+<script src="questions.js"></script>
+<script src="drive.js"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
-/* ===== 끝낸 활동 (탭을 닫기 전까지 기억. 새로고침해도 남아 있음) ===== */
-let check=null;
-const done=(()=>{try{return JSON.parse(sessionStorage.getItem('farm-2'))||{}}catch(e){return {}}})();
-function finish(k,v){done[k]=v===undefined?true:v;try{sessionStorage.setItem('farm-2',JSON.stringify(done))}catch(e){}renderDone();if(check)check.refresh();}
+/* ===== 끝낸 활동 (공통 파일 ../keep.js 가 7일 동안 기억) ===== */
+let check=null, D2=null, Q=null;
+const keep=FarmKeep('farm-2'), done=keep.done;
+function finish(k,v){done[k]=v===undefined?true:v;keep.save();renderDone();if(check)check.refresh();}
 
 /* ===== 장치: pin 은 운전석 사진(1400×1050) 위의 위치(%) ===== */
 const DEV={
@@ -231,6 +140,7 @@ const DEV={
  dash:{pin:[79.5,33],ic:'계기',at:[1010,412,0.75],name:'계기판',role:'지게차의 상태와 경고등을 보여 줘요.'},
  horn:{pin:[40.9,18.5],ic:'경음',at:[572,190,0.8],name:'경음기(핸들 가운데)',role:'주변 사람에게 움직인다고 알려요.'},
  brake:{pin:[50.4,58],ic:'멈춤',at:[706,608,1.1],name:'브레이크 페달',role:'발로 밟는 동안 지게차를 멈춰 세워요.'},
+ inch:{pin:[37.5,58],ic:'인칭',at:[525,608,1.1],name:'인칭페달',role:'바퀴로 가는 힘을 줄이거나 끊어요. 끝까지 밟으면 브레이크도 함께 걸려요. 짐 앞에서 조금씩 움직일 때 써요.'},
  accel:{pin:[60.2,62],ic:'가속',at:[843,645,0.8],name:'가속 페달',role:'밟으면 엔진 힘이 세져요.'},
  lift:{pin:[84.2,82],ic:'리프',at:[1160,890,0.9],name:'리프트 레버',role:'포크를 올리고 내려요.'},
  tilt:{pin:[93.4,87.5],ic:'틸트',at:[1290,920,0.9],name:'틸트 레버',role:'마스트를 앞뒤로 기울여요.'}
@@ -316,6 +226,7 @@ const ACT={
   if(at('rev')) return no('지금 발을 떼면 다시 앞으로 가요. 밟은 채로 레버부터 바꿔요.','rev');
   no('지금 발을 떼면 지게차가 굴러가요! 밟은 채로 다음 일을 해요.',next().id); },
  accel(){ S.key==='RUN'?no('처음에는 가속 페달을 밟지 않아요. 브레이크만으로 천천히 연습해요.'):info('시동이 꺼져 있어서 아무 일도 없어요.'); },
+ inch(){ S.key!=='RUN'?info('시동이 꺼져 있어서 아무 일도 없어요.'):stage===2?no('오늘 첫 출발과 정지는 브레이크로 해요. 인칭페달은 바로 아래 활동에서 따로 연습해요.'):info('바퀴로 가는 힘이 끊기고 브레이크도 걸렸어요. 발을 떼면 다시 이어져요. 자세한 역할은 바로 아래 활동에서 찾아봐요.'); },
  lift(d){
   if(S.key!=='RUN') return info('시동이 걸려야 포크를 올릴 수 있어요.');
   if(stage===2) return no(S.move?'움직이는 동안에는 포크를 움직이지 않아요.':'포크는 지금 높이가 알맞아요. 그대로 둬요.');
@@ -345,6 +256,7 @@ function controls(d){
   case 'horn':return B('주위를 둘러보고 빵!','horn');
   case 'brake':return B(S.brake?'천천히 발 떼기':'끝까지 밟기','brake',S.brake?'y':'');
   case 'accel':return B('밟기','accel');
+  case 'inch':return B('밟았다가 떼기','inch');
   case 'lift':return B('앞으로 민다','lift:-1','w')+B('뒤로 당긴다','lift:1','w');
   case 'tilt':return B('앞으로 민다','tilt:-1','w')+B('뒤로 당긴다','tilt:1','w');
   case 'park':return stage||ok('pchk')?'':B('걸려 있는지 확인하기','pchk');
@@ -360,7 +272,7 @@ function drawPanel(){
  if(S.end){
   const l=[...slips].map(x=>`<li>${SBY[x].t}</li>`).join(''), n=stage+1, all=STAGES.every((_,i)=>(done.sim||[]).includes(i));
   p.className='card panel fin';
-  p.innerHTML=`<div class="big">✔ ${n}단계 완료!</div><p style="margin:4px 0 0">${msg?msg.t:''}</p>${l?`<p style="margin:8px 0 0">다시 보면 좋은 곳</p><ul>${l}</ul>`:''}<div class="acts" style="margin-top:12px"><button class="btn w" data-re="${stage}">다시 하기</button>${n<4?`<button class="btn y" data-re="${n}">다음: ${STAGES[n]}</button>`:all?'<a class="btn y" href="#exam">시험장 브레이크 연습</a>':''}</div>`;
+  p.innerHTML=`<div class="big">✔ ${n}단계 완료!</div><p style="margin:4px 0 0">${msg?msg.t:''}</p>${l?`<p style="margin:8px 0 0">다시 보면 좋은 곳</p><ul>${l}</ul>`:''}<div class="acts" style="margin-top:12px"><button class="btn w" data-re="${stage}">다시 하기</button>${n<4?`<button class="btn y" data-re="${n}">다음: ${STAGES[n]}</button>`:all?'<a class="btn y" href="#inch">다음: 인칭페달</a>':''}</div>`;
   p.querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>{reset(+b.dataset.re);$('#now').scrollIntoView();}); return; }
  p.className='card panel';
  const d=DEV[sel];
@@ -440,15 +352,27 @@ $('#er').onclick=()=>{ if(E.on) return drawExam('이미 걸려 있어요. 먼저
 
 /* ===== 완료 확인 ===== */
 const simAll=()=>STAGES.every((_,i)=>(done.sim||[]).includes(i));
-const items=()=>[['운전석 연습 4단계',simAll()],['시험장 주차브레이크 풀고 걸기',done.exam],['마지막 확인',done.check]];
-function renderDone(){const l=items(),all=l.every(x=>x[1]),d=new Date();
+const N64=Q2.reduce((a,x)=>a+x.items.length,0), qEnd=id=>!!((done.quiz||{})[id]||{}).end, driveN=()=>Object.keys(done.drive||{}).length;
+/* 남은 활동 단추와 완료 표시에 함께 쓰는 목록 */
+const PARTS=[
+ {t:'운전석 연습 4단계',id:'cab',ok:simAll},
+ {t:'인칭페달 역할 3가지 찾기',id:'inch',ok:()=>(done.pedal||[]).length===3},
+ {t:'앞뒤로 운전하기 6개',id:'drive',ok:()=>driveN()===6},
+ {t:'레버 빨리 고르기',id:'drill',ok:()=>!!done.drill},
+ {t:`문제 풀기 ${Q2.length}묶음 (${N64}문제)`,id:'quiz',ok:()=>Q2.every(x=>qEnd(x.id))},
+ {t:'시험장 주차브레이크 풀고 걸기',id:'exam',ok:()=>!!done.exam}];
+const items=()=>[...PARTS.map(p=>[p.t,p.ok()]),['마지막 확인',done.check]];
+function renderTodo(){const li=(k,t)=>{const p=PARTS.find(x=>x.id===k);return `<li><a href="#${k}"><b>${(p?p.ok():done.check)?'✔':'○'}</b>${p?p.t:t}</a></li>`;},pp=t=>`<li><span><b>✎</b>${t}</span></li>`;
+ $('#todo').innerHTML=li('cab')+pp('학습지 앞면: 장치 이름과 하는 일')+li('inch')+li('drive')+li('drill')+li('quiz')+pp('학습지 뒷면: 인칭페달과 운전 노트')+li('exam')+li('check','마지막 확인 10문제')+pp('밖에서 실습한 뒤: 실습 기록');}
+function renderDone(){renderTodo();const l=items(),all=l.every(x=>x[1]),d=new Date();
  $('#doneBox').innerHTML=`<div class="card ${all?'fin':''}">${all?`<div class="big">🎉 밖에 나갈 준비 완료!</div><p style="margin:4px 0 10px">${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}</p>`:''}<ul class="checks" ${all?'style="list-style:none;padding:0"':''}>${l.map(x=>`<li>${x[1]?'✔':'☐'} ${x[0]}</li>`).join('')}</ul></div>`;}
 
 /* ===== 마지막 확인 (공통 파일 ../check.js) ===== */
 check=window.FarmCheck&&FarmCheck.mount('#checkBox',{
  locked:()=>{
   const left=STAGES.map((t,i)=>({t:`운전석 연습 ${i+1}단계 · ${t}`,go(){if(stage!==i||S.end)reset(i);$('#cab').scrollIntoView();},ok:(done.sim||[]).includes(i)})).filter(x=>!x.ok);
-  if(!done.exam)left.push({t:'시험장 주차브레이크 · '+(E.rel?'풀기는 했어요. 이제 다시 걸어 보세요':'풀었다가 다시 걸기'),go(){$('#exam').scrollIntoView();}});
+  const nd=6-driveN(), nq=Q2.filter(x=>!qEnd(x.id));
+  PARTS.slice(1).filter(p=>!p.ok()).forEach(p=>left.push({t:p.id==='drive'?`앞뒤로 운전하기 · ${nd}개 남음`:p.id==='quiz'?`문제 풀기 · ${nq.map(x=>x.t).join(', ')}`:p.id==='exam'&&E.rel?'시험장 주차브레이크 · 풀기는 했어요. 이제 다시 걸어 보세요':p.t,go(){if(p.id==='drive'&&D2)D2.open();if(p.id==='quiz'&&Q)Q.open(nq[0].id);$('#'+p.id).scrollIntoView();}}));
   return left.length?{text:`아래 연습 ${left.length}개를 마치면 시작할 수 있어요. 눌러서 바로 갈 수 있어요.`,left}:'';},
  done:(ok,n,wrong)=>{const c=done.check;finish('check',{n,first:c?c.first:ok,wrong:c?c.wrong:wrong,last:ok,tries:(c?c.tries:0)+1});},
  items:[
@@ -456,7 +380,11 @@ check=window.FarmCheck&&FarmCheck.mount('#checkBox',{
  {type:'choice',q:'우리 학교 지게차의 주차브레이크를 풀 때 스위치의 어디를 누를까요?',o:['윗부분','(P) 표시가 있는 아랫부분','옆면'],why:'플라스틱 안전장치가 고정하고 있어서 윗부분을 눌러야 풀려요.'},
  {type:'order',q:'시동을 거는 순서대로 눌러 보세요.',o:['좌석을 맞추고 안전벨트 매기','주차브레이크와 중립(N) 확인하기','키를 ON으로 돌리고 계기판 보기','키를 START로 돌리고, 걸리면 바로 놓기'],why:'내 몸 → 지게차 상태 → 계기판 → 시동 순서예요.'},
  {type:'choice',q:'포크를 위로 올리려면 어떻게 할까요?',o:['리프트 레버를 뒤로 당겨요','리프트 레버를 앞으로 밀어요','틸트 레버를 뒤로 당겨요'],why:'리프트 레버는 당기면 올라가고 밀면 내려가요. 틸트 레버는 마스트를 기울여요.'},
- {type:'choice',q:'앞으로 가다가 뒤로 가려고 해요. 가장 먼저 무엇을 할까요?',o:['브레이크를 밟아 완전히 멈춰요','움직이는 채로 바로 R에 놓아요','경음기만 울리고 R에 놓아요'],why:'완전히 멈춘 뒤 뒤를 돌아보고 R에 놓아요.'},
+ {type:'spot',q:'인칭페달은 어디에 있을까요?',img:'../../forklift/images/cab.jpg',alt:'우리 학교 지게차 운전석을 위에서 본 사진',box:[33,53,42.2,63],a:'맨 왼쪽 페달',why:'왼쪽부터 인칭, 브레이크, 가속 페달이에요.'},
+ {type:'choice',q:'인칭페달의 역할을 바르게 말한 것은 무엇일까요?',o:['바퀴로 가는 힘을 줄이거나 끊어서 조금씩 움직이게 해요','엔진 힘을 키워서 빨리 달리게 해요','세워 둔 지게차가 움직이지 않게 잡아 둬요'],why:'짐 앞에 바짝 다가갈 때, 멈춘 채 포크를 빠르게 올릴 때 써요.'},
+ {type:'order',q:'앞으로 가다가 뒤로 가려고 해요. 순서대로 눌러 보세요.',o:['브레이크를 밟아 완전히 멈추기','고개를 돌려 뒤를 보기','레버를 R에 놓기','브레이크에서 천천히 발 떼기'],why:'멈추고, 보고, 바꾸고, 출발해요.'},
+ {type:'choice',q:'인칭페달을 밟아 멈춰 있어요. 이제 지게차에서 내리려면 어떻게 할까요?',o:['중립(N)에 놓고 주차브레이크를 걸고, 포크를 내린 뒤 시동을 꺼요','인칭페달을 밟은 채 시동을 끄고 바로 내려요','레버를 F에 두고 벨트를 풀어요'],why:'페달은 밟는 동안만 일을 해요. 세워 둘 때는 중립과 주차브레이크가 필요해요.'},
+ {type:'choice',q:'달리다가 갑자기 사람이 나타났어요. 어떤 페달을 밟을까요?',o:['브레이크 페달','인칭페달','가속 페달'],why:'멈추는 일은 브레이크가 해요. 인칭페달을 브레이크 대신 쓰지 않아요.'},
  {type:'choice',q:'시험장 지게차의 주차브레이크 레버는 어떻게 풀까요?',o:['버튼을 누른 채 레버를 앞으로 내려요','버튼만 한 번 눌렀다 떼요','버튼을 누르지 않고 레버를 세게 당겨요'],why:'버튼이 안전장치예요. 버튼을 누르고 있는 동안에만 레버가 움직여요.'}
 ]});
 
@@ -465,7 +393,14 @@ if(window.FarmSend) FarmSend.mount('#sendBox',{lesson:'2회차',done:()=>items()
  extra(){const c=done.check;if(!c)return null;
   return {'마지막 확인':`처음 ${c.n}개 중 ${c.first}개`+(c.tries>1?`, 다시 풀어 ${c.n}개 중 ${c.last}개`:''),'처음에 틀린 문제':c.wrong.join(' / ')||'없음'};},
  wait:'마지막 확인을 먼저 풀어 주세요.'});
-reset(0);drawExam();renderDone();
+/* ===== 페달 실험, 운전 연습, 레버 고르기, 문제 ===== */
+Act2.pedal('#pedalBox',done.pedal,v=>finish('pedal',v));
+D2=Act2.drive('#driveBox',done.drive,v=>finish('drive',v));
+Act2.drill('#drillBox',done.drill,v=>finish('drill',v));
+Q=FarmQuiz.mount('#quizBox',{sets:Q2,get:id=>(done.quiz||{})[id],set:(id,v)=>finish('quiz',{...(done.quiz||{}),[id]:v})});
+$('#quizCnt').textContent=`모두 ${N64}문제. 틀린 문제는 뒤에서 다시 나와요.`;
+keep.bar('#keep');
+reset(Math.max(0,STAGES.findIndex((_,i)=>!(done.sim||[]).includes(i))));drawExam();renderDone();if(check)check.refresh();
 </script>
 </body>
 </html>
