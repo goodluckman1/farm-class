@@ -1,10 +1,12 @@
 /* 농업기계 공통 · 지게차 그림 (직접 그린 그림이라 자유롭게 써도 돼요)
  * FarmDraw.truck({ lift:0~1, tilt:도(+뒤로,-앞으로), arrow:'up|down|fwd|back', att:'작업장치', box:true, label:'글' }) → svg 글자
+ *   load:'ahead' 팔레트 짐이 앞 바닥에 있음, load:'on' 팔레트 짐을 포크에 올림
  * 지게차의 앞은 왼쪽이에요.
  */
 window.FarmDraw = (function(){
   const K = '#1f2328', G = '#4a5057', Y = '#f6b900', O = '#e8590c', B = '#c98a4b';
   const box = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${B}" stroke="${K}" stroke-width="2"/><path d="M${x + w / 2} ${y}v${h}M${x} ${y + h * .3}h${w}" stroke="#8a5a2b" stroke-width="1.5" fill="none"/>`;
+  const pallet = x => box(x, 132, 58, 46) + `<path d="M${x} 180.5h58M${x} 203.5h58" stroke="#8a5a2b" stroke-width="5"/><path d="M${x + 4} 183v18M${x + 29} 183v18M${x + 54} 183v18" stroke="#8a5a2b" stroke-width="8"/>`;
   const spin = (x, y) => `<path d="M${x - 24} ${y + 4}a26 26 0 1 1 14 20" fill="none" stroke="${O}" stroke-width="5"/><path d="M${x - 6} ${y + 14}l-10 12 16 4z" fill="${O}"/>`;
   const L = `<rect x="152" y="142" width="8" height="46" fill="${G}"/><path d="M160 184H74v5h86z" fill="${K}"/>`;
   /* 작업장치: 마스트 앞(오른쪽 끝 x=160, 바닥 y=189)에 붙여 그려요 */
@@ -28,7 +30,7 @@ window.FarmDraw = (function(){
   const body = `<path d="M214 118V62h72l12 56" fill="none" stroke="${K}" stroke-width="6"/><path d="M206 118h108q18 0 18 18v44H206z" fill="${Y}" stroke="${K}" stroke-width="2.5"/><path d="M302 122h12q16 0 16 14v42h-28z" fill="${G}"/><path d="M246 118v-26h9v18h22v8z" fill="${G}"/><path d="M226 116l10-28" stroke="${K}" stroke-width="4"/><ellipse cx="237" cy="86" rx="12" ry="4" fill="none" stroke="${K}" stroke-width="3" transform="rotate(20 237 86)"/><circle cx="214" cy="182" r="25" fill="${K}"/><circle cx="214" cy="182" r="10" fill="#9aa1a8"/><circle cx="304" cy="188" r="18" fill="${K}"/><circle cx="304" cy="188" r="7" fill="#9aa1a8"/>`;
   function truck(o){
     o = o || {}; const a = o.att || 'fork', high = a === 'high', dy = high ? -112 : -(o.lift || 0) * 90, top = high ? 14 : 58;
-    const front = `<g transform="rotate(${o.tilt || 0} 170 190)"><rect x="162" y="${top}" width="7" height="${194 - top}" fill="${K}"/><rect x="172" y="${high ? 40 : 58}" width="6" height="${high ? 154 : 136}" fill="${G}"/><path d="M178 104l30 26" stroke="#9aa1a8" stroke-width="6"/><g transform="translate(0 ${dy})">${ATT[a]}${o.box && a === 'fork' ? box(88, 136, 58, 48) : ''}</g></g>`;
+    const front = `<g transform="rotate(${o.tilt || 0} 170 190)"><rect x="162" y="${top}" width="7" height="${194 - top}" fill="${K}"/><rect x="172" y="${high ? 40 : 58}" width="6" height="${high ? 154 : 136}" fill="${G}"/><path d="M178 104l30 26" stroke="#9aa1a8" stroke-width="6"/><g transform="translate(0 ${dy})">${ATT[a]}${o.box && a === 'fork' ? box(88, 136, 58, 48) : ''}${o.load === 'on' ? pallet(90) : ''}</g></g>${o.load === 'ahead' ? pallet(8) : ''}`;
     return `<svg viewBox="0 0 350 216" role="img" aria-label="${o.label || '지게차 그림'}"><rect y="206" width="350" height="10" fill="#c9c3b0"/>${front}${body}${ARR[o.arrow] || ''}${o.text ? `<text x="342" y="24" text-anchor="end" font-size="15" font-weight="800" fill="${O}">${o.text}</text>` : ''}</svg>`;
   }
   /* 작은 옆모습: 앞바퀴 가운데가 (0,0) 바로 위. 운전 게임에서 움직이는 그림 */

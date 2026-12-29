@@ -7,22 +7,22 @@ const Act2 = (() => {
   function pedal(sel, saved, finish){
     const P = { inch: 0, gas: 0, lift: 0 }, got = new Set(saved || []); let on = -1;
     const JOBS = [
-      { t: '짐 앞으로 아주 조금씩 다가가기', tip: '엔진은 그대로 두고 바퀴로 가는 힘만 줄여 보세요.', ok: () => P.inch === 1 && !P.gas && !P.lift, say: '찾았어요! 인칭페달을 <b>살짝</b> 밟으면 바퀴로 가는 힘이 줄어 몇 cm씩 다가갈 수 있어요. <b>첫 번째 역할: 조금씩 움직이기</b>' },
-      { t: '제자리에 멈춘 채 포크를 빠르게 올리기', tip: '바퀴로 가는 힘은 끊고, 엔진은 빨리 돌리고, 리프트 레버를 당겨요.', ok: () => P.inch === 2 && P.gas && P.lift, say: '찾았어요! 인칭페달을 <b>끝까지</b> 밟으면 바퀴로 가는 힘이 끊기고 브레이크도 걸려요. 이때 가속 페달을 밟으면 지게차는 나가지 않고, 엔진 힘이 포크를 올리는 데 쓰여요. <b>두 번째 역할: 엔진 힘을 작업장치로 보내기</b>' },
-      { t: '짐을 다 실었어요. 인칭페달을 쓰지 않고 달리기', tip: '달릴 때는 왼발을 페달에서 떼요.', ok: () => P.inch === 0 && P.gas && !P.lift, say: '맞아요! 달릴 때는 인칭페달에서 발을 떼요. 계속 밟고 있으면 변속기 기름이 뜨거워지고 부품이 닳아요.' }];
+      { t: '짐 앞으로 아주 조금씩 다가가기', tip: '짐을 들 준비예요. 바퀴로 가는 힘을 조금만 남겨 보세요.', ok: () => P.inch === 1 && !P.lift, say: '좋아요! 인칭페달을 <b>살짝</b> 밟으면 바퀴로 가는 힘이 줄어 몇 cm씩 다가갈 수 있어요. 가속 페달을 함께 밟으며 속도를 맞춰도 돼요. 이제 포크가 팔레트에 들어갔어요.' },
+      { t: '차는 세워 둔 채 짐을 빠르게 들기', tip: '바퀴로 가는 힘은 끊고, 엔진은 빨리 돌리고, 리프트 레버를 당겨요.', ok: () => P.inch === 2 && P.gas && P.lift, say: '찾았어요! <b>이것이 인칭페달의 가장 큰 역할이에요.</b> 인칭페달을 <b>끝까지</b> 밟으면 바퀴로 가는 힘이 끊기고 브레이크도 걸려요. 그래서 가속 페달을 밟아도 차는 나가지 않고, 엔진 힘이 포크로 가서 짐을 빠르게 들어요. 짐을 들 때마다 레버를 중립에 놓지 않아도 돼요.' },
+      { t: '짐을 들었어요. 인칭페달에서 발을 떼고 달리기', tip: '리프트 레버를 놓고, 왼발은 페달에서 떼요.', ok: () => P.inch === 0 && P.gas && !P.lift, say: '맞아요! 달릴 때는 인칭페달에서 발을 떼요. 엔진이 빠르게 돌 때 갑자기 떼면 바퀴가 헛돌거나 짐이 흔들리니 천천히 떼요. 계속 밟고 있으면 변속기 기름이 뜨거워지고 부품이 닳아요.' }];
     const box = document.querySelector(sel);
     function draw(say){
       const w = [100, 30, 0][P.inch] * (P.gas ? 1 : .45), f = P.lift ? (P.gas ? 100 : 40) : 0, n = JOBS.findIndex((_, i) => !got.has(i));
-      const now = P.inch === 2 ? '바퀴로 가는 힘이 끊기고 브레이크도 걸려서 멈춰 있어요.' + (P.gas ? ' 엔진 힘은 작업장치 쪽으로 가요.' : '') : P.inch ? (P.gas ? '힘이 조금만 가서 천천히 움직여요.' : '아주 조금씩 앞으로 가요.') : (P.gas ? '빠르게 앞으로 가요.' : '천천히 앞으로 가요.');
+      const now = P.inch === 2 ? '바퀴로 가는 힘이 끊기고 브레이크도 걸려서 멈춰 있어요.' + (P.gas ? ' 엔진 힘은 짐을 드는 데 쓸 수 있어요.' : '') : P.inch ? (P.gas ? '힘이 조금만 가서 천천히 움직여요.' : '아주 조금씩 앞으로 가요.') : (P.gas ? '빠르게 앞으로 가요.' : '천천히 앞으로 가요.');
       const dots = P.inch === 2 ? '' : `<path d="M330 198H${330 - w * 1.2}" stroke="#e8590c" stroke-width="7"/><path d="M${332 - w * 1.2} 188l-16 10 16 10z" fill="#e8590c"/>`;
       box.innerHTML = `<ol class="steps jobs">${JOBS.map((j, i) => `<li class="${got.has(i) ? 'ok' : i === n ? 'cur' : ''}">${j.t}</li>`).join('')}</ol>
-        <div class="cab" style="margin-top:12px"><div><div class="view" style="margin:0">${FarmDraw.truck({ lift: P.lift ? (P.gas ? .85 : .35) : 0, box: true, arrow: P.lift ? 'up' : '', label: now }).replace('</svg>', dots + '</svg>')}</div>
-          <div class="meter"><span>바퀴로 가는 힘</span><i><b style="width:${w}%"></b></i></div><div class="meter"><span>포크를 올리는 힘</span><i><b class="f" style="width:${f}%"></b></i></div>
+        <div class="cab" style="margin-top:12px"><div><div class="view" style="margin:0">${FarmDraw.truck({ lift: P.lift ? (P.gas ? .85 : .35) : n === 0 || n === 1 ? 0 : .15, load: n === 0 ? 'ahead' : 'on', arrow: P.lift && n ? 'up' : '', label: now }).replace('</svg>', dots + '</svg>')}</div>
+          <div class="meter"><span>바퀴로 가는 힘</span><i><b style="width:${w}%"></b></i></div><div class="meter"><span>짐을 드는 힘</span><i><b class="f" style="width:${f}%"></b></i></div>
           <p class="cap">레버는 전진(F)에 있어요. 힘의 크기는 이해를 돕기 위해 그린 것이에요.</p></div>
         <div class="card panel"><h3>${n < 0 ? '세 가지를 모두 찾았어요!' : '이렇게 해 보세요: ' + JOBS[n].t}</h3><p class="role">${n < 0 ? '발을 여러 깊이로 바꿔 보며 차이를 더 살펴보세요.' : JOBS[n].tip}</p>
           ${seg('인칭페달', [[0, '떼기'], [1, '살짝 밟기'], [2, '끝까지 밟기']], P.inch, 'i')}${seg('가속 페달', [[0, '떼기'], [1, '밟기']], P.gas, 'g')}${seg('리프트 레버', [[0, '놓기'], [1, '당기기']], P.lift, 'l')}
           <div class="say">${now}</div>${n < 0 ? '' : '<button type="button" class="btn y wide" data-chk>이게 답이에요</button>'}<div role="status">${say || ''}</div></div></div>
-        ${n < 0 ? `<table class="cmp" style="margin-top:14px"><thead><tr><th></th><th>인칭페달</th><th>브레이크 페달</th></tr></thead><tbody><tr><th>하는 일</th><td>바퀴로 <b>가는 힘</b>을 줄이거나 끊어요. 끝까지 밟으면 브레이크도 함께 걸려요</td><td><b>바퀴를 잡아서</b> 멈춰 세워요</td></tr><tr><th>쓰는 때</th><td>짐 앞에 바짝 다가갈 때, 멈춘 채 포크를 빠르게 올릴 때</td><td>멈출 때, 레버를 바꿀 때, 위험할 때</td></tr><tr><th>조심</th><td>브레이크 대신 쓰지 않아요. 발을 올려 두지 않아요</td><td>세워 둘 때는 주차브레이크도 걸어요</td></tr></tbody></table><p class="cap">인칭페달도 브레이크가 함께 걸리지만, 달리다가 멈출 때는 브레이크 페달을 써요. 인칭페달로 자꾸 멈추면 변속기 안쪽 부품(클러치)이 닳아요.</p>` : ''}`;
+        ${n < 0 ? `<table class="cmp" style="margin-top:14px"><thead><tr><th></th><th>인칭페달</th><th>브레이크 페달</th></tr></thead><tbody><tr><th>하는 일</th><td>바퀴로 <b>가는 힘</b>을 끊어서 엔진 힘을 <b>짐 드는 데</b> 쓰게 해요. 끝까지 밟으면 브레이크도 함께 걸려요</td><td><b>바퀴를 잡아서</b> 멈춰 세워요</td></tr><tr><th>쓰는 때</th><td>차를 세워 둔 채 짐을 빠르게 들 때, 짐 앞에 바짝 다가갈 때</td><td>멈출 때, 레버를 바꿀 때, 위험할 때</td></tr><tr><th>조심</th><td>브레이크 대신 쓰지 않아요. 발을 올려 두지 않아요. 엔진이 빨리 돌 때 갑자기 떼지 않아요</td><td>세워 둘 때는 주차브레이크도 걸어요</td></tr></tbody></table><p class="cap">인칭페달도 브레이크가 함께 걸리지만, 달리다가 멈출 때는 브레이크 페달을 써요. 인칭페달로 자꾸 멈추면 변속기 안쪽 부품(클러치)이 닳아요.</p>` : ''}`;
       const bind = (a, k) => box.querySelectorAll(`[data-${a}]`).forEach(b => b.onclick = () => { P[k] = +b.dataset[a]; draw(); const z = q(box, `[data-${a}="${P[k]}"]`); if (z) z.focus({ preventScroll: true }); });
       bind('i', 'inch'); bind('g', 'gas'); bind('l', 'lift');
       const c = q(box, '[data-chk]'); if (c) c.onclick = () => { const j = JOBS[n];
