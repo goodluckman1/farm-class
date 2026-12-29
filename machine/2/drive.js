@@ -57,16 +57,21 @@ const Act2 = (() => {
     function start(m){ D = { m, x: GAMES[m].x, v: 0, gear: 0, brake: true, inch: 0, gas: false, look: 0, lift: 1, goals: GAMES[m].g(), i: 0, inched: false, slip: 0, msg: null, end: false, load: 0, hint: false, still: true }; view(); }
     const goal = () => D.goals[D.i], ref = d => d > 0 ? D.x - 92 : D.x + 70;
     const say = (t, c) => { D.msg = { t, c: c || '' }; }, no = t => { D.slip++; say(t, 'no'); };
-    function nextGoal(t){ D.i++; D.inched = false; D.hint = false; say(t, 'ok'); if (D.i >= D.goals.length) { D.end = true; const s = D.slip === 0 ? 3 : D.slip < 3 ? 2 : 1; stars[D.m] = Math.max(stars[D.m] || 0, s); D.star = s; finish(stars); } }
-    /* 지금 할 일 안내 */
+    function nextGoal(t){ if (D.inch === 2) D.brake = true; D.inch = 0; D.i++; D.inched = false; D.hint = false; say(t, 'ok'); if (D.i >= D.goals.length) { D.end = true; const s = D.slip === 0 ? 3 : D.slip < 3 ? 2 : 1; stars[D.m] = Math.max(stars[D.m] || 0, s); D.star = s; finish(stars); } }
+    /* 인칭페달은 출발할 때는 없고, 짐(노란 칸) 앞에 다가갔을 때와 짐을 들 때만 나와요 */
+    const useInch = () => { const g = goal(); return !!g && (g.lift === 2 || !!g.inch && D.gear === g.d && Math.abs(ref(g.d) - (g.z[0] + g.z[1]) / 2) < 110); };
+    /* 지금 할 일 안내: [글, 다음에 누를 단추] */
     function guide(){ const g = goal(), stop = Math.abs(D.v) < .5;
-      if (g.n) return !D.brake ? '브레이크를 밟아요.' : '마무리해요. 전후진 레버를 중립(N)에 놓아요.';
-      if (g.lift) return D.lift < g.lift ? '멈춘 채로 리프트 레버를 당겨 팔레트를 들어요.' : '움직이기 좋은 높이로 포크를 낮춰요.';
+      if (g.n) return !D.brake ? ['브레이크를 밟아요.', 'brake'] : ['마무리해요. 전후진 레버를 중립(N)에 놓아요.', 'gear:0'];
+      if (g.lift) return D.lift < g.lift ? ['멈춘 채로 리프트 레버를 당겨 팔레트를 들어요.', 'lift:1'] : ['움직이기 좋은 높이로 포크를 낮춰요.', 'lift:-1'];
       const gd = g.d > 0 ? ['앞', '전진(F)'] : ['뒤', '후진(R)'];
-      if (D.gear !== g.d) return !D.brake ? '브레이크를 밟아 완전히 멈춰요.' : D.look !== g.d ? `먼저 ${gd[0]}을 살펴봐요.`.replace('뒤을', '뒤를') : `레버를 ${gd[1]}에 놓아요.`;
-      if (D.brake) return inZone(g) && g.inch && !D.inched ? '조금 물러났다가 인칭페달을 쓰면서 다시 와 봐요.' : past(g) ? '지나쳤어요. 멈춘 채로 반대쪽을 살피고 레버를 바꿔 돌아가요.' : '브레이크에서 발을 떼요.';
-      if (g.inch && Math.abs(ref(g.d) - (g.z[0] + g.z[1]) / 2) < 95) return D.inch ? '화살표가 노란 칸에 들어오면 브레이크를 밟아요.' : '인칭페달을 살짝 밟아 조금씩 다가가요.';
-      return stop ? '천천히 움직이기 시작해요.' : '아래 화살표가 노란 칸에 들어오면 브레이크를 밟아요.'; }
+      if (D.gear !== g.d) return !D.brake ? ['브레이크를 밟아 완전히 멈춰요.', 'brake'] : D.look !== g.d ? [`먼저 ${gd[0]}을 살펴봐요.`.replace('뒤을', '뒤를'), 'look:' + g.d] : [`레버를 ${gd[1]}에 놓아요.`, 'gear:' + g.d];
+      if (D.brake) return inZone(g) && g.inch && !D.inched ? ['조금 물러났다가 인칭페달을 쓰면서 다시 와 봐요.', ''] : past(g) ? ['지나쳤어요. 멈춘 채로 반대쪽을 살피고 레버를 바꿔 돌아가요.', ''] : D.inch === 2 ? ['인칭페달이 끝까지 밟혀 있어요. 먼저 인칭페달에서 발을 떼요.', 'inch:0'] : ['브레이크에서 발을 떼요. 천천히 움직여요.', 'brake'];
+      if (D.inch === 2) return ['인칭페달을 끝까지 밟고 있어서 가지 않아요. 인칭페달에서 발을 떼요.', 'inch:0'];
+      if (g.inch && Math.abs(ref(g.d) - (g.z[0] + g.z[1]) / 2) < 95) return D.inch ? ['화살표가 노란 칸에 들어오면 브레이크를 밟아요.', inZone(g) ? 'brake' : ''] : ['인칭페달을 살짝 밟아 조금씩 다가가요.', 'inch:1'];
+      return stop ? ['천천히 움직이기 시작해요.', ''] : ['아래 화살표가 노란 칸에 들어오면 브레이크를 밟아요.', inZone(g) ? 'brake' : '']; }
+    /* 움직이는 동안에는 단추를 새로 그리지 않고 안내 글과 테두리만 바꿔요 */
+    function tip(){ if (!D || D.end) return; const p = q(ctl, '.ip'); if (p) { p.hidden = !useInch(); if (p.hidden) D.inch = 0; } if ( GAMES[D.m].quiet && !D.hint) return; const [t, k] = guide(), b = q(now, 'b'); if (b && b.textContent !== t) b.textContent = t; ctl.querySelectorAll('[data-k]').forEach(e => e.classList.toggle('next', e.dataset.k === k)); }
     const inZone = g => { const r = ref(g.d); return r >= g.z[0] && r <= g.z[1]; }, past = g => g.d > 0 ? ref(1) < g.z[0] : ref(-1) > g.z[1];
     function stopped(){ const g = goal(); if (!g || !g.d || !D.brake) return;
       if (inZone(g)) { if (g.inch && !D.inched) return say('노란 칸에 멈췄어요! 그런데 인칭페달을 쓰지 않았어요. 조금 물러났다가 인칭페달로 다가와 보세요.');
@@ -77,19 +82,19 @@ const Act2 = (() => {
       if (D.inch === 1 && Math.abs(D.v) > 1 && goal().d === Math.sign(D.v) && Math.abs(ref(goal().d) - (goal().z[0] + goal().z[1]) / 2) < 110) D.inched = true;
       if (D.x < 100 || D.x > 428) { const s = D.slip + 1, m = D.m; start(m); D.slip = s; say('고깔에 닿았어요! 처음 자리에서 다시 해요. 가까워지면 미리 속도를 줄여요.', 'no'); view(); return false; }
       if (GAMES[D.m].pal && D.lift !== 1 && !D.load && D.x < 200) D.x = 200;
-      const st = Math.abs(D.v) < .5; if (st && before >= .5) { D.v = 0; stopped(); view(); } else if (st !== D.still) view(); D.still = st; return !st || run && D.inch < 2; }
+      const st = Math.abs(D.v) < .5; if (st && before >= .5) { D.v = 0; stopped(); view(); } D.still = st; return !st || run && D.inch < 2; }
     function paint(){ if (!D) return; tk.setAttribute('transform', `translate(${D.x.toFixed(1)} 0)`); const h = [0, -14, -42][D.lift]; mast.style.transform = `translateY(${h}px)`;
       const g = goal(), z = q(box, '.zone'), rf = q(box, '.ref'); z.style.display = rf.style.display = g && g.d ? '' : 'none'; if (g && g.d) { z.setAttribute('x', g.z[0]); z.setAttribute('width', g.z[1] - g.z[0]); rf.setAttribute('transform', `translate(${g.d > 0 ? -92 : 70} 0)`); }
       const L = q(box, '.load'); if (GAMES[D.m].pal) { const hx = D.load ? D.x - 92 : 16, up = D.load ? h + 14 : 0; L.innerHTML = `<rect x="22" y="104" width="60" height="22" fill="none" stroke="#4a5057" stroke-width="4"/><g transform="translate(${hx.toFixed(1)} ${up})"><path d="M0 88h66v5H0zM0 99h66v5H0z" fill="#2f8f5b"/><path d="M2 93h6v6H2zM58 93h6v6h-6z" fill="#2f8f5b"/>${FarmDraw.box(14, 52, 40, 36)}</g>`; } else L.innerHTML = '';
       const sp = Math.abs(D.v); q(box, '.st').textContent = sp < .5 ? '멈춤' : (D.v > 0 ? '앞으로 ' : '뒤로 ') + (sp < 16 ? '아주 천천히' : sp < 45 ? '천천히' : '빠르게'); }
-    function loop(t){ const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; const go = step(dt); paint(); raf = go ? requestAnimationFrame(loop) : 0; }
+    function loop(t){ const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; const go = step(dt); paint(); tip(); raf = go ? requestAnimationFrame(loop) : 0; }
     const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
     const act = {
       look(d){ D.look = +d; say(+d > 0 ? '앞에 사람이 없어요. 전진해도 돼요.' : '고개를 돌려 뒤를 봤어요. 사람이 없어요.'); },
       gear(v){ v = +v; if (v === D.gear) return; if (Math.abs(D.v) > .5) return no('아직 움직이고 있어요. 완전히 멈춘 뒤에 레버를 바꿔요.'); if (!D.brake) return no('브레이크를 밟은 채로 레버를 바꿔요. 바꾸자마자 움직일 수 있어요.');
         if (v && D.look !== v) return no(v > 0 ? '출발하기 전에 앞을 먼저 살펴봐요.' : '후진하기 전에 뒤를 먼저 돌아봐요.'); D.gear = v; D.look = 0; if (!v && goal().n) return nextGoal('중립에 놓고 마쳤어요!'); say(v ? (v > 0 ? '전진(F)에 놓았어요.' : '후진(R)에 놓았어요.') : '중립(N)이에요. 바퀴로 힘이 가지 않아요.'); },
-      brake(){ D.brake = !D.brake; D.msg = null; if (D.brake && Math.abs(D.v) < .5) stopped(); },
-      inch(v){ D.inch = +v; say(['인칭페달에서 발을 뗐어요. 바퀴로 힘이 모두 가요.', '인칭페달을 살짝 밟았어요. 바퀴로 가는 힘이 줄었어요.', '인칭페달을 끝까지 밟았어요. 바퀴로 가는 힘이 끊기고 브레이크도 걸려요.'][D.inch]); },
+      brake(){ D.brake = !D.brake; D.msg = null; if (D.brake && Math.abs(D.v) < .5) stopped(); if (!D.brake && !D.gear) say('브레이크에서 발을 뗐지만 중립(N)이라 가지 않아요. 레버가 F나 R에 있어야 움직여요.'); },
+      inch(v){ if (!+v && !D.inch) return say('인칭페달은 이미 밟지 않고 있어요.' + (D.brake ? ' 브레이크는 “브레이크” 칸의 단추로 떼요.' : '')); D.inch = +v; say(['인칭페달에서 발을 뗐어요. 바퀴로 힘이 모두 가요.', '인칭페달을 살짝 밟았어요. 바퀴로 가는 힘이 줄었어요.', '인칭페달을 끝까지 밟았어요. 바퀴로 가는 힘이 끊기고 브레이크도 걸려요.'][D.inch]); },
       lift(d){ const g = goal(); if (Math.abs(D.v) > .5) return no('움직이는 동안에는 포크를 움직이지 않아요.'); if (!D.brake && D.inch < 2) return no('지게차가 움직이지 않게 브레이크를 밟거나 인칭페달을 끝까지 밟아요.');
         if (!g.lift) return say('포크는 지금 높이가 알맞아요.'); if ((g.lift > D.lift) !== (+d > 0)) return no(+d > 0 ? '당기면 더 올라가요. 지금은 내려야 해요.' : '밀면 내려가요. 지금은 들어야 해요.'); D.lift = g.lift; nextGoal(+d > 0 ? '포크를 올려서 팔레트를 들었어요.' : '움직이기 좋은 높이로 내렸어요.'); }
     };
@@ -97,22 +102,22 @@ const Act2 = (() => {
       tabs.innerHTML = GAMES.map((g, i) => `<button type="button" data-m="${i}" aria-pressed="${i === D.m}">${stars[i] ? '★'.repeat(stars[i]) + ' ' : i + 1 + ' '}${g.t}</button>`).join(''); tabs.querySelectorAll('button').forEach(b => b.onclick = () => start(+b.dataset.m));
       const show = !G.quiet || D.hint;
       now.innerHTML = D.end ? `<small>${D.m + 1}번 연습 끝</small><b>${'★'.repeat(D.star)}${'☆'.repeat(3 - D.star)} ${D.star === 3 ? '실수 없이 해냈어요!' : '해냈어요! 다시 하면 별을 더 모을 수 있어요.'}</b>`
-        : `<small>${D.m + 1}번 연습 · ${D.i + 1}/${D.goals.length}</small><b>${show ? guide() : goal().n ? '중립에 놓고 마쳐요' : goal().lift ? '포크 높이를 맞춰요' : goal().d > 0 ? '앞쪽 노란 칸에 멈춰요' + (goal().inch ? ' (인칭페달 쓰기)' : '') : '뒤쪽 노란 칸에 멈춰요'}</b>${show ? '' : '<button type="button" data-h>힌트 보기</button>'}`;
+        : `<small>${D.m + 1}번 연습 · ${D.i + 1}/${D.goals.length}</small><b>${show ? guide()[0] : goal().n ? '중립에 놓고 마쳐요' : goal().lift ? '포크 높이를 맞춰요' : goal().d > 0 ? '앞쪽 노란 칸에 멈춰요' + (goal().inch ? ' (인칭페달 쓰기)' : '') : '뒤쪽 노란 칸에 멈춰요'}</b>${show ? '' : '<button type="button" data-h>힌트 보기</button>'}`;
       const h = q(now, '[data-h]'); if (h) h.onclick = () => { D.hint = true; view(); };
       const nx = left();
       ctl.innerHTML = D.end ? `<div class="acts"><button type="button" class="btn w" data-r="${D.m}">다시 하기</button>${D.m < 5 || !all ? `<button type="button" class="btn y" data-r="${all ? D.m + 1 : nx}">다음: ${GAMES[all ? D.m + 1 : nx].t}</button>` : ''}</div>`
         : `<div class="ctlg"><div class="grp"><h4>살피기</h4><div><button type="button" class="btn ${D.look > 0 ? 'y' : 'w'}" data-k="look:1">앞 보기</button><button type="button" class="btn ${D.look < 0 ? 'y' : 'w'}" data-k="look:-1">뒤 돌아보기</button></div></div>
           <div class="grp"><h4>전후진 레버</h4><div>${[[1, 'F 전진'], [0, 'N 중립'], [-1, 'R 후진']].map(([v, t]) => `<button type="button" class="btn ${D.gear === v ? 'y' : 'w'}" aria-pressed="${D.gear === v}" data-k="gear:${v}">${t}</button>`).join('')}</div></div>
-          <div class="grp"><h4>인칭페달 (왼쪽)</h4><div>${['떼기', '살짝', '끝까지'].map((t, i) => `<button type="button" class="btn ${D.inch === i ? 'y' : 'w'}" aria-pressed="${D.inch === i}" data-k="inch:${i}">${t}</button>`).join('')}</div></div>
-          <div class="grp"><h4>브레이크 (가운데) · 가속 (오른쪽)</h4><div><button type="button" class="btn ${D.brake ? 'y' : ''}" aria-pressed="${D.brake}" data-k="brake">${D.brake ? '브레이크 밟는 중 · 떼기' : '브레이크 밟기'}</button><button type="button" class="btn w hold" data-gas>가속 · 누르는 동안</button></div></div>
-          ${G.pal ? `<div class="grp"><h4>리프트 레버</h4><div><button type="button" class="btn w" data-k="lift:1">뒤로 당기기</button><button type="button" class="btn w" data-k="lift:-1">앞으로 밀기</button></div></div>` : ''}</div>`;
+          <div class="grp"><h4>오른발 · 브레이크 <b>${D.brake ? '밟는 중' : '뗌'}</b></h4><div><button type="button" class="btn ${D.brake ? 'y' : ''}" aria-pressed="${D.brake}" data-k="brake"><svg viewBox="0 0 24 18" width="24" height="18" aria-hidden="true"><rect x="2" y="3" width="20" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 6v6M12 6v6M17 6v6" stroke="currentColor" stroke-width="2"/></svg> ${D.brake ? '브레이크에서 발 떼기' : '브레이크 밟기'}</button><button type="button" class="btn w hold" data-gas><svg viewBox="0 0 18 26" width="16" height="24" aria-hidden="true"><path d="M8 2h7l-5 22H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> 가속 · 누르는 동안</button></div></div>
+          ${G.pal ? `<div class="grp"><h4>리프트 레버</h4><div><button type="button" class="btn w" data-k="lift:1">뒤로 당기기</button><button type="button" class="btn w" data-k="lift:-1">앞으로 밀기</button></div></div>` : ''}
+          <div class="grp ip" hidden><h4>왼발 · 인칭페달</h4><div>${['안 밟기', '살짝', '끝까지'].map((t, i) => `<button type="button" class="btn ${D.inch === i ? 'y' : 'w'}" aria-pressed="${D.inch === i}" data-k="inch:${i}">${t}</button>`).join('')}</div></div></div>`;
       ctl.insertAdjacentHTML('beforeend', `<div role="status">${D.msg ? `<div class="say ${D.msg.c}">${D.msg.t}</div>` : ''}</div>`);
       ctl.querySelectorAll('[data-r]').forEach(b => b.onclick = () => start(+b.dataset.r));
       ctl.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const [a, v] = b.dataset.k.split(':'); act[a](v); view(); kick(); });
       const gas = q(ctl, '[data-gas]'); if (gas) { const off = () => { D.gas = false; ['pointerup', 'pointercancel', 'keyup', 'blur'].forEach(e => removeEventListener(e, off)); };
         const down = () => { if (D.gas) return; D.gas = true; kick(); ['pointerup', 'pointercancel', 'keyup', 'blur'].forEach(e => addEventListener(e, off)); }; gas.onpointerdown = down; gas.onkeydown = e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } }; gas.oncontextmenu = e => e.preventDefault(); }
       if (f) { const b = q(ctl, `[data-k="${f}"]`); if (b) b.focus({ preventScroll: true }); }
-      paint(); }
+      paint(); tip(); }
     start(Math.max(0, left()));
     return { step, paint, open(){ if (left() >= 0) start(left()); } };
   }

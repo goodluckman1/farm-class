@@ -120,7 +120,7 @@ a.btn{display:grid;place-items:center;text-align:center;text-decoration:none}
 .btn.wide{width:100%;margin-top:10px}
 .meter{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:700;font-size:15px}.meter span{flex:none;width:122px}.meter i{flex:1;height:18px;border-radius:9px;background:var(--line);overflow:hidden}.meter b{display:block;height:100%;background:var(--orange);transition:width .4s}.meter b.f{background:var(--green)}
 .ctlg{display:grid;gap:10px}@media(min-width:800px){.ctlg{grid-template-columns:1fr 1fr}}
-.grp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px}.grp h4{margin:0 0 6px;font-size:14px;color:var(--ink2)}.grp>div{display:flex;gap:6px}.grp .btn{flex:1;padding:4px 6px;font-size:15px;line-height:1.25;border:2px solid var(--ink)}
+.grp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px}.grp h4{margin:0 0 6px;font-size:14px;color:var(--ink2)}.grp>div{display:flex;gap:6px}.grp .btn{flex:1;padding:4px 6px;font-size:15px;line-height:1.25;border:2px solid var(--ink)}.ctlg .btn.next{outline:4px solid var(--orange);outline-offset:1px}
 @media(min-width:700px){.tabs.dt{grid-template-columns:repeat(3,1fr)}}
 .todo{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}@media(min-width:700px){.todo{grid-template-columns:1fr 1fr}}
 .todo a,.todo span{display:flex;gap:10px;align-items:center;min-height:50px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:inherit;text-decoration:none;font-weight:700}
@@ -145,3 +145,13 @@ footer{margin:44px 0 34px;color:var(--ink2);font-size:14px;text-align:center}
 .calc{display:flex;gap:8px;align-items:center;margin-top:12px}.calc input{font:inherit;font-weight:800;font-size:19px;flex:1;min-width:0;height:52px;border:2px solid var(--ink);border-radius:12px;padding:0 12px}
 .sl{display:block;font-weight:700;font-size:16px;margin-top:10px}.sl b{color:#b34700}.sl input{display:block;width:100%;height:34px;accent-color:var(--orange)}
 .steps4{display:grid;gap:12px}@media(min-width:800px){.steps4{grid-template-columns:1fr 1fr}}.steps4 h3{margin:0 0 4px;font-size:18px}.steps4 ul{margin:0;padding-left:20px;font-size:16px}.steps4 .pt{float:right;font-size:14px;font-weight:800;color:#b34700}
+
+/* 먼저 배우기 */
+section.lk>*:not(.sec-head):not(.lknote){display:none!important}.lknote{text-align:center}.lknote .btn{display:inline-flex;align-items:center}
+.lp{position:relative;border-radius:14px;overflow:hidden;background:#000}.lp svg{display:block;width:100%;height:100%}
+.lp button{position:absolute;border:3px dashed #fff;border-radius:12px;background:rgba(255,255,255,.12);cursor:pointer;padding:0}.lp button.seen{border-style:solid;border-color:#7ee0a5}.lp button.on{border:4px solid var(--yellow);background:rgba(246,185,0,.28)}
+.lp .ring{position:absolute;border:4px solid var(--yellow);border-radius:16px;pointer-events:none}
+.learn .fig{margin-top:12px;background:#eaf1f4;border-radius:14px;border:1px solid var(--line);overflow:hidden}.learn .fig svg{display:block;width:100%;max-height:260px}.learn .mv{transition:transform 1.4s ease}
+.learn .acts .btn.on{background:var(--yellow);color:var(--ink)}.learn .btn:disabled{opacity:.55}
+.lq{margin:0 0 10px;font-size:19px;font-weight:800}.foot{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:1px 10px;font-size:14px}
+.steps.go li{font-weight:500}.steps.go b{font-weight:800}.grp .btn svg{vertical-align:middle}

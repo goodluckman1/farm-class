@@ -13,7 +13,7 @@
   <a class="crumb" href="../">← 농업기계 전체 수업</a>
   <h1><span class="tag">2회차</span><br>지게차 <em>첫 운전</em> 준비</h1>
   <p>밖에서 운전하기 전에 레버와 페달을 충분히 익혀요. 학습지와 함께 차례대로 해요.</p>
-  <nav class="navchips" aria-label="바로가기"><a href="#today">오늘의 실습</a><a href="#cab">운전석 연습</a><a href="#inch">인칭페달</a><a href="#drive">앞뒤로 운전하기</a><a href="#drill">레버 고르기</a><a href="#quiz">문제 풀기</a><a href="#exam">시험장 브레이크</a><a href="#check">마지막 확인</a><a href="#send">결과 보내기</a></nav>
+  <nav class="navchips" aria-label="바로가기"><a href="#today">오늘의 실습</a><a href="#learn">먼저 배우기</a><a href="#cab">운전석 연습</a><a href="#inch">인칭페달</a><a href="#drive">앞뒤로 운전하기</a><a href="#drill">레버 고르기</a><a href="#quiz">문제 풀기</a><a href="#exam">시험장 브레이크</a><a href="#check">마지막 확인</a><a href="#send">결과 보내기</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -27,6 +27,11 @@
     </div>
     <h3 style="margin:22px 0 0;font-size:19px">혼자 공부하는 순서</h3>
     <ol class="todo" id="todo"></ol>
+  </section>
+
+  <section id="learn" aria-labelledby="h-learn">
+    <div class="sec-head"><h2 id="h-learn">먼저 배우기</h2><span>페달과 레버를 익히면 아래 연습과 문제가 열려요.</span></div>
+    <div id="learnBox"></div>
   </section>
 
   <section id="cab" aria-labelledby="h-cab">
@@ -121,6 +126,7 @@
 <script src="../draw.js"></script>
 <script src="../quiz.js"></script>
 <script src="questions.js"></script>
+<script src="learn.js"></script>
 <script src="drive.js"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -139,9 +145,9 @@ const DEV={
  key:{pin:[58.2,34.2],ic:'🔑',at:[800,355,1.5],name:'시동 키',role:'OFF → ON → START 순서로 돌려요.'},
  dash:{pin:[79.5,33],ic:'계기',at:[1010,412,0.75],name:'계기판',role:'지게차의 상태와 경고등을 보여 줘요.'},
  horn:{pin:[40.9,18.5],ic:'경음',at:[572,190,0.8],name:'경음기(핸들 가운데)',role:'주변 사람에게 움직인다고 알려요.'},
- brake:{pin:[50.4,58],ic:'멈춤',at:[706,608,1.1],name:'브레이크 페달',role:'발로 밟는 동안 지게차를 멈춰 세워요.'},
+ brake:{pin:[50.4,58],ic:'멈춤',at:[706,608,1.1],name:'브레이크 페달',role:'가운데 작은 네모 페달이에요. 오른발로 밟는 동안 지게차를 멈춰 세워요.'},
  inch:{pin:[37.5,58],ic:'인칭',at:[525,608,1.1],name:'인칭페달',role:'짐을 들 때 유리한 페달이에요. 바퀴로 가는 힘을 끊어서 차는 세워 두고, 엔진 힘은 포크를 올리는 데 써요. 끝까지 밟으면 브레이크도 함께 걸려요.'},
- accel:{pin:[60.2,62],ic:'가속',at:[843,645,0.8],name:'가속 페달',role:'밟으면 엔진 힘이 세져요.'},
+ accel:{pin:[60.2,62],ic:'가속',at:[843,645,0.8],name:'가속 페달',role:'맨 오른쪽 길쭉한 페달이에요. 오른발로 밟으면 엔진 힘이 세져요.'},
  lift:{pin:[84.2,82],ic:'리프',at:[1160,890,0.9],name:'리프트 레버',role:'포크를 올리고 내려요.'},
  tilt:{pin:[93.4,87.5],ic:'틸트',at:[1290,920,0.9],name:'틸트 레버',role:'마스트를 앞뒤로 기울여요.'}
 };
@@ -159,7 +165,7 @@ const STEPS=[
  {id:'tf',g:1,dev:'tilt',t:'마스트를 앞으로 기울이기',why:'이번에는 틸트 레버예요.'},
  {id:'tb',g:1,dev:'tilt',t:'마스트를 뒤로 기울이기',why:'움직일 때는 뒤로 기울여야 짐이 앞으로 떨어지지 않아요.'},
  {id:'horn',g:2,dev:'horn',need:[],t:'주위를 보고 경음기 울리기',why:'앞, 뒤, 옆에 사람이 없는지 먼저 봐요.'},
- {id:'brake',g:2,dev:'brake',need:[],t:'브레이크 페달 밟기',why:'주차브레이크를 풀어도 굴러가지 않게 해요.'},
+ {id:'brake',g:2,dev:'brake',need:[],t:'오른발로 브레이크 페달 밟기',why:'가운데 작은 네모 페달이에요. 주차브레이크를 풀어도 굴러가지 않게 해요.'},
  {id:'prel',g:2,dev:'park',need:['horn','brake'],t:'주차브레이크 풀기',why:'플라스틱 안전장치가 있어요. 어느 쪽을 눌러야 풀릴까요?'},
  {id:'fwd',g:2,dev:'gear',t:'전진(F)에 놓기',why:'발은 아직 브레이크 위에 있어요.'},
  {id:'go',g:2,dev:'brake',t:'브레이크에서 천천히 발 떼기',why:'천천히 떼면 부드럽게 앞으로 가요.'},
@@ -311,7 +317,7 @@ function draw(){
   :show?`<small>${stage+1}단계 ${STAGES[stage]} · ${cnt+1}/${list.length}</small><b>${n.t}</b><p>${n.why}</p>`
   :`<small>${stage+1}단계 ${STAGES[stage]} · ${cnt+1}/${list.length}</small><b>다음은 무엇을 할까요?</b><button id="hintBtn">힌트 보기</button>`;
  if($('#hintBtn')) $('#hintBtn').onclick=()=>{slips.add(n.id);hint=true;draw();};
- $$('[data-dev]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.dev===sel);b.classList.toggle('next',show&&!S.end&&n.dev===b.dataset.dev);});
+ $$('[data-dev]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.dev===sel);b.classList.toggle('next',show&&!S.end&&n.dev===b.dataset.dev);if(b.dataset.dev==='inch')b.style.display=stage===2?'none':'';});
  $('#stage').classList.toggle('run',S.key==='RUN');
  const l=$('#lcd'); l.className='lcd'+(S.key==='RUN'?' run':S.key==='ON'?' on':''); l.textContent=S.key==='OFF'?'':S.gear;
  $('#belt').firstChild.textContent=ok('belt')?'✔ 안전벨트 맴 ':'안전벨트 ';
@@ -355,6 +361,7 @@ const simAll=()=>STAGES.every((_,i)=>(done.sim||[]).includes(i));
 const N64=Q2.reduce((a,x)=>a+x.items.length,0), qEnd=id=>!!((done.quiz||{})[id]||{}).end, driveN=()=>Object.keys(done.drive||{}).length;
 /* 남은 활동 단추와 완료 표시에 함께 쓰는 목록 */
 const PARTS=[
+ {t:'먼저 배우기 (페달과 레버)',id:'learn',ok:()=>!!done.learn},
  {t:'운전석 연습 4단계',id:'cab',ok:simAll},
  {t:'인칭페달로 짐 들기 3단계',id:'inch',ok:()=>(done.pedal||[]).length===3},
  {t:'앞뒤로 운전하기 6개',id:'drive',ok:()=>driveN()===6},
@@ -363,16 +370,20 @@ const PARTS=[
  {t:'시험장 주차브레이크 풀고 걸기',id:'exam',ok:()=>!!done.exam}];
 const items=()=>[...PARTS.map(p=>[p.t,p.ok()]),['마지막 확인',done.check]];
 function renderTodo(){const li=(k,t)=>{const p=PARTS.find(x=>x.id===k);return `<li><a href="#${k}"><b>${(p?p.ok():done.check)?'✔':'○'}</b>${p?p.t:t}</a></li>`;},pp=t=>`<li><span><b>✎</b>${t}</span></li>`;
- $('#todo').innerHTML=li('cab')+pp('학습지 앞면: 장치 이름과 하는 일')+li('inch')+li('drive')+li('drill')+li('quiz')+pp('학습지 뒷면: 인칭페달과 운전 노트')+li('exam')+li('check','마지막 확인 10문제')+pp('밖에서 실습한 뒤: 실습 기록');}
-function renderDone(){renderTodo();const l=items(),all=l.every(x=>x[1]),d=new Date();
+ $('#todo').innerHTML=li('learn')+li('cab')+pp('학습지 앞면: 장치 이름과 하는 일')+li('inch')+li('drive')+li('drill')+li('quiz')+pp('학습지 뒷면: 인칭페달과 운전 노트')+li('exam')+li('check','마지막 확인 10문제')+pp('밖에서 실습한 뒤: 실습 기록');}
+/* 먼저 배우기를 마쳐야 연습과 문제가 열려요 */
+function renderLock(){['cab','inch','drive','drill','quiz'].forEach(id=>{const s=$('#'+id),n=s.querySelector('.lknote');s.classList.toggle('lk',!done.learn);
+ if(done.learn){if(n)n.remove();}else if(!n)s.insertAdjacentHTML('beforeend','<div class="card lknote"><p style="margin:0 0 10px">🔒 <b>먼저 배우기</b>를 마치면 열려요.</p><a class="btn y" href="#learn">먼저 배우기로 가기</a></div>');});}
+function renderDone(){renderLock();renderTodo();const l=items(),all=l.every(x=>x[1]),d=new Date();
  $('#doneBox').innerHTML=`<div class="card ${all?'fin':''}">${all?`<div class="big">🎉 밖에 나갈 준비 완료!</div><p style="margin:4px 0 10px">${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}</p>`:''}<ul class="checks" ${all?'style="list-style:none;padding:0"':''}>${l.map(x=>`<li>${x[1]?'✔':'☐'} ${x[0]}</li>`).join('')}</ul></div>`;}
 
 /* ===== 마지막 확인 (공통 파일 ../check.js) ===== */
 check=window.FarmCheck&&FarmCheck.mount('#checkBox',{
  locked:()=>{
   const left=STAGES.map((t,i)=>({t:`운전석 연습 ${i+1}단계 · ${t}`,go(){if(stage!==i||S.end)reset(i);$('#cab').scrollIntoView();},ok:(done.sim||[]).includes(i)})).filter(x=>!x.ok);
+  if(!done.learn)left.unshift({t:PARTS[0].t,go(){$('#learn').scrollIntoView();}});
   const nd=6-driveN(), nq=Q2.filter(x=>!qEnd(x.id));
-  PARTS.slice(1).filter(p=>!p.ok()).forEach(p=>left.push({t:p.id==='drive'?`앞뒤로 운전하기 · ${nd}개 남음`:p.id==='quiz'?`문제 풀기 · ${nq.map(x=>x.t).join(', ')}`:p.id==='exam'&&E.rel?'시험장 주차브레이크 · 풀기는 했어요. 이제 다시 걸어 보세요':p.t,go(){if(p.id==='drive'&&D2)D2.open();if(p.id==='quiz'&&Q)Q.open(nq[0].id);$('#'+p.id).scrollIntoView();}}));
+  PARTS.filter(p=>p.id!=='cab'&&p.id!=='learn'&&!p.ok()).forEach(p=>left.push({t:p.id==='drive'?`앞뒤로 운전하기 · ${nd}개 남음`:p.id==='quiz'?`문제 풀기 · ${nq.map(x=>x.t).join(', ')}`:p.id==='exam'&&E.rel?'시험장 주차브레이크 · 풀기는 했어요. 이제 다시 걸어 보세요':p.t,go(){if(p.id==='drive'&&D2)D2.open();if(p.id==='quiz'&&Q)Q.open(nq[0].id);$('#'+p.id).scrollIntoView();}}));
   return left.length?{text:`아래 연습 ${left.length}개를 마치면 시작할 수 있어요. 눌러서 바로 갈 수 있어요.`,left}:'';},
  done:(ok,n,wrong)=>{const c=done.check;finish('check',{n,first:c?c.first:ok,wrong:c?c.wrong:wrong,last:ok,tries:(c?c.tries:0)+1});},
  items:[
@@ -399,6 +410,7 @@ D2=Act2.drive('#driveBox',done.drive,v=>finish('drive',v));
 Act2.drill('#drillBox',done.drill,v=>finish('drill',v));
 Q=FarmQuiz.mount('#quizBox',{sets:Q2,get:id=>(done.quiz||{})[id],set:(id,v)=>finish('quiz',{...(done.quiz||{}),[id]:v})});
 $('#quizCnt').textContent=`모두 ${N64}문제. 틀린 문제는 뒤에서 다시 나와요.`;
+Learn2('#learnBox',done.learn,()=>{finish('learn');$('#cab').scrollIntoView();});
 keep.bar('#keep');
 reset(Math.max(0,STAGES.findIndex((_,i)=>!(done.sim||[]).includes(i))));drawExam();renderDone();if(check)check.refresh();
 </script>
