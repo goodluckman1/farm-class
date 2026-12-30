@@ -4,33 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f2328">
-<title>지게차 이론 총정리 · 3회차 · 어른아이의 수업 모음</title>
+<title>농업기계 박사 · 3회차 · 어른아이의 수업 모음</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../lesson.css">
 <style>
-.th{margin:0;display:grid;gap:0}.th dt{font-weight:900;font-size:16px;color:#b34700;margin-top:12px}.th dd{margin:2px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line);line-height:2}
-.th dt:first-child{margin-top:0}
-@media(min-width:700px){.th{grid-template-columns:140px 1fr}.th dt,.th dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}}
-.kw{border:2px dashed #8b8674;background:#fff6d6;border-radius:9px;min-width:64px;min-height:36px;padding:0 10px;font-weight:900;line-height:1.4}.kw.on{border:2px solid var(--green);background:#e7f7ed;color:#166b3a;cursor:default}
-.atts{display:grid;gap:10px;grid-template-columns:1fr 1fr}@media(min-width:800px){.atts{grid-template-columns:repeat(4,1fr)}}
-.atts button,.atts figure{margin:0;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:6px 6px 10px;text-align:center;font-size:15px;overflow:hidden}.atts figure{border-color:var(--line)}
-.atts svg{display:block;width:100%;height:auto;background:#eaf1f4;border-radius:10px;margin-bottom:6px}.atts button.ok{border-color:var(--green);background:#e7f7ed}.atts button:disabled{color:inherit;cursor:default}
+.mgrid{display:grid;gap:10px;grid-template-columns:1fr 1fr}@media(min-width:760px){.mgrid{grid-template-columns:repeat(5,1fr)}.mgrid.four,.mgrid.who{grid-template-columns:repeat(4,1fr)}}
+.mgrid button{border:2px solid var(--ink);background:#fff;border-radius:14px;padding:6px 6px 8px;text-align:center;font-size:16px;line-height:1.3;overflow:hidden}.mgrid button:disabled{color:inherit;cursor:default}
+.mgrid svg,.mpic svg{display:block;width:100%;height:auto;border-radius:10px}.mgrid svg{margin-bottom:6px}.mgrid b{display:block}
+.mgrid .ok{border-color:var(--green);background:#e7f7ed}.mgrid .no{border-color:var(--red);background:#fff0f0;opacity:.6}.mgrid button[aria-pressed=true]{background:var(--yellow);border-color:var(--ink)}
+.mgrid.who button{min-height:64px;font-size:18px}.mgrid small{font-size:14px}
+.mview,.sorti{display:grid;gap:14px}.mview{margin-top:14px}.mview[hidden]{display:none}@media(min-width:640px){.mview{grid-template-columns:300px 1fr;align-items:center}.sorti:has(.mpic){grid-template-columns:200px 1fr;align-items:center}}.mpic.s{max-width:220px}
+main .card h3{margin:0 0 8px;font-size:21px;line-height:1.4}main .card p{margin:0 0 8px}.lb{display:inline-block;background:#fff0bf;border-radius:6px;padding:0 8px;font-size:15px}.cnt{font-weight:800;font-size:14px;color:#b34700}
+.endc{border:4px solid var(--green);text-align:center;font-size:20px}
+.bins{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:12px}@media(min-width:760px){.bins{grid-template-columns:repeat(4,1fr)}}
+.bins button{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:10px;min-height:112px;text-align:left;line-height:1.35;display:flex;flex-direction:column;gap:2px}.bins button:disabled{color:inherit;cursor:default}.bins small{color:var(--ink2);font-size:14px}.bins span{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.bins i{font-style:normal;font-weight:700;font-size:14px;background:#e7f7ed;border:1px solid var(--green);border-radius:7px;padding:1px 7px}
+.calc{display:grid;gap:12px}@media(min-width:800px){.calc{grid-template-columns:1fr 1fr;align-items:start}}.qt{font-weight:700;color:#b34700}.fm{font-size:20px;font-weight:800}
+.inrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.numin{width:120px;font:inherit;font-size:20px;font-weight:800;border:2px solid var(--ink);border-radius:10px;padding:8px 10px;min-height:48px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin:12px 0;font-size:15px}.bars i{display:block;height:20px;background:#e8590c;border-radius:5px}.bars i.b{background:#2f7fb5}.calc input[type=range]{width:100%;height:36px;accent-color:#e8590c}
+.think{margin-top:14px;border-left:8px solid var(--yellow)}.think ul{margin:0 0 8px;padding-left:20px}
+.tw{overflow-x:auto}.ptab{border-collapse:collapse;width:100%;font-size:15px}.ptab th,.ptab td{border-bottom:1px solid var(--line);padding:6px 5px;text-align:right}.ptab th:first-child{text-align:left}
+.words{display:grid;gap:10px}@media(min-width:760px){.words{grid-template-columns:1fr 1fr}}.words p{margin:0}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
   <a class="crumb" href="../">← 농업기계 전체 수업</a>
-  <h1><span class="tag">3회차</span><br>지게차 <em>이론</em> 총정리</h1>
-  <p>시험에 나올 지게차 이론을 모두 모았어요. 학습지와 번호가 같으니 함께 보면서 정리해요.</p>
-  <nav class="navchips" aria-label="바로가기"><a href="#today">오늘의 순서</a><a href="#theory">이론 7개</a><a href="#part">사진 속 부위</a><a href="#att">작업장치</a><a href="#quiz">시험 대비 문제</a><a href="#check">마지막 확인</a><a href="#send">결과 보내기</a></nav>
+  <h1><span class="tag">3회차</span><br>이 일에는 어떤 <em>기계</em>를 쓸까?</h1>
+  <p>3차시 학습지의 답을 찾는 사전이에요. 웹에서 찾고, 종이에 써요.</p>
+  <nav class="navchips" aria-label="바로가기"><a href="#today">오늘의 순서</a><a href="#dict">기계 사전</a><a href="#job">할 일 연결</a><a href="#sort">무리 나누기</a><a href="#shop">구매 상담소</a><a href="#quiz">문제 풀기</a><a href="#check">마지막 확인</a><a href="#send">결과 보내기</a></nav>
 </div></header>
 <main class="wrap">
   <div id="keep"></div>
   <section id="today" aria-labelledby="h-today"><div class="sec-head"><h2 id="h-today">오늘의 순서</h2><span>한 것은 ✔로 바뀌어요.</span></div><ol class="todo" id="todo"></ol></section>
-  <section id="theory" aria-labelledby="h-theory"><div class="sec-head"><h2 id="h-theory">이론 7개</h2><span>물음표를 누르면 핵심 낱말이 나와요.</span></div><div id="theoryBox"></div></section>
-  <section id="part" aria-labelledby="h-part"><div class="sec-head"><h2 id="h-part">사진 속 부위</h2><span>학습지 이론3 사진과 번호가 같아요.</span></div><div id="partBox"></div></section>
-  <section id="att" aria-labelledby="h-att"><div class="sec-head"><h2 id="h-att">작업장치 주문 받기</h2><span>주문을 읽고 알맞은 장치를 골라요.</span></div><div id="attBox"></div></section>
-  <section id="quiz" aria-labelledby="h-quiz"><div class="sec-head"><h2 id="h-quiz">시험 대비 문제</h2><span id="quizCnt"></span></div><div id="quizBox"></div></section>
+  <section id="word" aria-labelledby="h-word"><div class="sec-head"><h2 id="h-word">먼저 읽기</h2><span>학습지 몸풀기에 필요한 말이에요.</span></div><div class="words"><div class="card"><h3>농업기계란?</h3><p>농림 축산물의 <b>생산과 가공</b>에 쓰는 기계와 시설이에요. 논밭을 가는 기계도, 곡식을 말리는 기계도 들어가요.</p></div><div class="card"><h3>농업동력원과 농작업기계</h3><p><b>농업동력원</b>은 힘을 주는 기계(트랙터, 동력 경운기, 관리기)예요. <b>농작업기계</b>는 거기에 달리거나 끌려서 일하는 기계(쟁기, 로터베이터)예요.</p></div><div class="card"><h3>무엇을 다룰까?</h3><p><b>작물</b>(이앙기), <b>농산물</b>(건조기), <b>토양</b>(로터베이터), <b>물</b>(양수기)을 다뤄요.</p></div><div class="card"><h3>농업기계의 특징</h3><p>콤바인과 이앙기는 한 해 가운데 <b>쓰는 기간이 짧아요</b>. 밖에서 쓰는 기계는 <b>날씨</b>의 영향을 많이 받아요.</p></div></div></section>
+  <section id="dict" aria-labelledby="h-dict"><div class="sec-head"><h2 id="h-dict">기계 사전</h2><span>그림을 눌러 모양 단서를 읽고, 이름을 맞혀 봐요. 학습지 미션1을 도와줘요.</span></div><div id="dictBox"></div></section>
+  <section id="job" aria-labelledby="h-job"><div class="sec-head"><h2 id="h-job">할 일 연결</h2><span>농부의 부탁을 읽고 알맞은 기계를 골라요. 학습지 미션2를 도와줘요.</span></div><div id="jobBox"></div></section>
+  <section id="sort" aria-labelledby="h-sort"><div class="sec-head"><h2 id="h-sort">무리 나누기</h2><span>같은 일을 하는 기계끼리 모아요. 학습지 미션3을 도와줘요.</span></div><div id="sortBox"></div></section>
+  <section id="shop" aria-labelledby="h-shop"><div class="sec-head"><h2 id="h-shop">구매 상담소: 살까? 빌릴까?</h2><span>학습지 뒷면 보고서를 쓸 때 써요.</span></div><div id="shopBox"></div><div class="card" style="margin-top:14px"><h3>자료: 사는 값과 하루 빌리는 값</h3><div class="tw"><table class="ptab" id="ptab"></table></div><p class="cap">사는 값은 연습용으로 정한 값이에요. 빌리는 값은 여수시·수원시·예산군 농기계 임대사업소 자료이고, 지역마다 달라요.</p></div><div class="card" style="margin-top:14px"><h3>진짜 값은 어디서 찾을까?</h3><ul style="margin:0;padding-left:20px"><li><b>사는 값:</b> “관리기 가격”처럼 기계 이름과 함께 검색해요. 농기계 회사 누리집에서 모델 이름도 적어 둬요.</li><li><b>빌리는 값:</b> “우리 지역 이름 + 농기계 임대사업소”로 검색해요. <a href="https://www.suwon.go.kr/sw-www/sw-agr/sw-agr-05/sw-agr-05-01/sw-agr-05-01-03.jsp" target="_blank" rel="noopener">수원시 자료 보기</a> · <a href="https://yesan.go.kr/farm/sub04_02.do" target="_blank" rel="noopener">예산군 자료 보기</a></li><li>찾은 곳과 찾은 날을 꼭 적어요. 값은 바뀔 수 있어요.</li></ul></div></section>
+  <section id="quiz" aria-labelledby="h-quiz"><div class="sec-head"><h2 id="h-quiz">문제 풀기</h2><span id="quizCnt"></span></div><div id="quizBox"></div></section>
   <section id="check" aria-labelledby="h-check"><div class="sec-head"><h2 id="h-check">마지막 확인</h2><span>시작하면 전체 화면으로 열려요.</span></div><div id="checkBox"></div></section>
   <section id="done" aria-labelledby="h-done"><div class="sec-head"><h2 id="h-done">다 했는지 보기</h2></div><div id="doneBox"></div></section>
   <section id="send" aria-labelledby="h-send"><div class="sec-head"><h2 id="h-send">결과 보내기</h2><span>마지막 확인까지 마친 뒤 선생님께 보내요.</span></div><div id="sendBox"></div></section>
@@ -42,47 +53,53 @@
 <script src="../keep.js"></script>
 <script src="../draw.js"></script>
 <script src="../quiz.js"></script>
+<script src="pics.js"></script>
 <script src="theory.js"></script>
 <script src="questions.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 let check=null,Q=null;
-const keep=FarmKeep('farm-3'),done=keep.done;
+const keep=FarmKeep('farm-3k'),done=keep.done;
 function finish(k,v){done[k]=v;keep.save();renderDone();if(check)check.refresh();}
 const NQ=Q3.reduce((a,x)=>a+x.items.length,0),qEnd=id=>!!((done.quiz||{})[id]||{}).end;
 const PARTS=[
- {t:'이론 7개 읽기',id:'theory',ok:()=>(done.theory||[]).length===T3.length},
- {t:'작업장치 주문 8개',id:'att',ok:()=>(done.att||[]).length===8},
- {t:`시험 대비 문제 ${Q3.length}묶음 (${NQ}문제)`,id:'quiz',ok:()=>Q3.every(x=>qEnd(x.id))}];
+ {t:'기계 사전 10개',id:'dict',ok:()=>(done.dict||[]).length===10},
+ {t:'할 일 연결 10개',id:'job',ok:()=>(done.job||[]).length===10},
+ {t:'무리 나누기 16개',id:'sort',ok:()=>(done.sort||[]).length===NSORT3},
+ {t:'구매 상담소 계산 2개',id:'shop',ok:()=>!!(done.shop||{}).end},
+ {t:`문제 풀기 ${Q3.length}묶음 (${NQ}문제)`,id:'quiz',ok:()=>Q3.every(x=>qEnd(x.id))}];
 const items=()=>[...PARTS.map(p=>[p.t,p.ok()]),['마지막 확인',!!done.check]];
 function renderDone(){
  const li=(id,t,ok)=>`<li><a href="#${id}"><b>${ok?'✔':'○'}</b>${t}</a></li>`,pp=t=>`<li><span><b>✎</b>${t}</span></li>`;
- $('#todo').innerHTML=li('theory',PARTS[0].t,PARTS[0].ok())+pp('학습지 앞면: 이론1~3')+li('att',PARTS[1].t,PARTS[1].ok())+pp('학습지 뒷면: 이론4~7과 확인 문제')+li('quiz',PARTS[2].t,PARTS[2].ok())+li('check','마지막 확인 10문제',!!done.check);
+ const w=k=>li(PARTS[k].id,PARTS[k].t,PARTS[k].ok());
+ $('#todo').innerHTML=w(0)+pp('학습지 몸풀기와 미션1')+w(1)+pp('학습지 미션2')+w(2)+pp('학습지 미션3')+w(3)+pp('학습지 뒷면: 상담 보고서')+w(4)+li('check','마지막 확인 10문제',!!done.check);
  const l=items(),all=l.every(x=>x[1]),d=new Date();
- $('#doneBox').innerHTML=`<div class="card ${all?'fin':''}">${all?`<div class="big">🎉 지게차 이론 정리 끝!</div><p style="margin:4px 0 10px">${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}</p>`:''}<ul class="checks" ${all?'style="list-style:none;padding:0"':''}>${l.map(x=>`<li>${x[1]?'✔':'☐'} ${x[0]}</li>`).join('')}</ul></div>`;}
+ $('#doneBox').innerHTML=`<div class="card ${all?'fin':''}">${all?`<div class="big">🎉 농업기계 박사가 됐어요!</div><p style="margin:4px 0 10px">${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}</p>`:''}<ul class="checks" ${all?'style="list-style:none;padding:0"':''}>${l.map(x=>`<li>${x[1]?'✔':'☐'} ${x[0]}</li>`).join('')}</ul></div>`;}
 check=FarmCheck.mount('#checkBox',{
  locked:()=>{const left=PARTS.filter(p=>!p.ok()).map(p=>({t:p.t,go(){if(p.id==='quiz'&&Q)Q.open(Q3.find(x=>!qEnd(x.id)).id);$('#'+p.id).scrollIntoView();}}));
   return left.length?{text:`아래 ${left.length}개를 마치면 시작할 수 있어요. 눌러서 바로 갈 수 있어요.`,left}:'';},
  done:(ok,n,wrong)=>{const c=done.check;finish('check',{n,first:c?c.first:ok,wrong:c?c.wrong:wrong,last:ok,tries:(c?c.tries:0)+1});},
  items:[
- {type:'choice',q:'카운터밸런스형 지게차의 바퀴를 바르게 말한 것은 무엇일까요?',o:['앞바퀴 구동, 뒷바퀴 조향','뒷바퀴 구동, 앞바퀴 조향','뒷바퀴 구동, 뒷바퀴 조향'],why:'뒷바퀴가 구동과 조향을 다 하는 것은 리치형이에요.'},
- {type:'spot',q:'앞쪽 짐과 균형을 맞추는 카운터웨이트는 어디에 있을까요?',img:'../../forklift/images/rear.jpg',alt:'우리 학교 지게차 뒷모습',box:[10.6,49.2,90.3,96.7],a:'차 뒤쪽 아래의 무거운 몸체',why:'차 맨 뒤에서 앞쪽 짐과 균형을 맞춰요.'},
- {type:'choice',q:'짐이 운전석 쪽으로 쏟아지는 것을 막는 것은 무엇일까요?',o:['백레스트','핑거보드','리프트 체인'],why:'포크 뒤에 세워진 짐받이 틀이에요.'},
- {type:'choice',q:'마스트를 뒤로 기울이려면 어떻게 할까요?',o:['틸트 레버를 뒤로 당겨요','틸트 레버를 앞으로 밀어요','리프트 레버를 뒤로 당겨요'],why:'틸트는 마스트를 기울이고, 리프트는 포크를 올리고 내려요.'},
- {type:'choice',q:'통나무처럼 둥글고 긴 짐에 알맞은 작업장치는 무엇일까요?',o:['힌지드 포크','힌지드 버킷','로드 스태빌라이저'],why:'포크가 위아래로 꺾여서 굴러떨어지지 않아요.'},
- {type:'order',q:'짐을 싣는 순서대로 눌러 보세요.',o:['짐 앞에서 멈추기','포크를 팔레트 끝까지 넣기','조금 들고 짐 확인하기','마스트를 뒤로 기울이기'],why:'멈추고, 넣고, 들고, 기울여요.'},
- {type:'order',q:'짐을 내리는 순서대로 눌러 보세요.',o:['내릴 곳 앞에서 멈추기','마스트를 수직으로 세우기','놓을 자리보다 조금 높게 올리기','천천히 내려놓기'],why:'교과서 218쪽의 순서예요.'},
- {type:'choice',q:'디젤식 지게차의 설명으로 옳은 것은 무엇일까요?',o:['무거운 짐을 옮기는 야외 작업에 알맞아요','소음과 매연이 없어요','축전지로 움직여요'],why:'소음과 매연이 없고 축전지로 움직이는 것은 전동식이에요.'},
- {type:'choice',q:'매일 양을 확인해야 하는 것은 무엇일까요?',o:['엔진 오일과 냉각수','유압 오일과 변속기 오일의 교환 날짜','연료 탱크 속 찌꺼기'],why:'매일 또는 10시간마다 확인해요.'},
- {type:'choice',q:'“3톤 지게차”의 뜻은 무엇일까요?',o:['들 수 있는 짐의 최대 무게가 3톤이에요','지게차의 무게가 3톤이에요','3명이 탈 수 있어요'],why:'3톤은 3,000kg이에요.'}
+ {type:'choice',q:'농업기계의 뜻으로 알맞은 것은 무엇일까요?',o:['농림 축산물의 생산과 가공에 쓰는 기계와 시설','농산물을 광고하는 데 쓰는 기계','사람을 태우고 다니는 모든 차'],why:'생산과 가공이 핵심 낱말이에요.'},
+ {type:'choice',q:'다른 기계에 힘을 주는 농업동력원은 무엇일까요?',o:['트랙터','쟁기','스프링클러'],why:'트랙터, 동력 경운기, 관리기가 농업동력원이에요.'},
+ {type:'order',q:'벼농사를 짓는 순서대로 눌러 보세요.',o:['트랙터로 논 갈기','이앙기로 모 심기','드론으로 약 뿌리기','콤바인으로 거두기'],why:'갈고, 심고, 지키고, 거둬요.'},
+ {type:'choice',q:'벼를 베면서 바로 낟알을 떠는 기계는 무엇일까요?',o:['콤바인','바인더','이앙기'],why:'바인더는 베어서 묶기만 해요.'},
+ {type:'choice',q:'센 바람으로 과일나무에 약을 뿌리는 기계는 무엇일까요?',o:['스피드 스프레이어','스프링클러','양수기'],why:'스프링클러는 약이 아니라 물을 뿌려요.'},
+ {type:'choice',q:'같은 무리끼리 모인 것은 무엇일까요?',o:['양수기, 스프링클러','콤바인, 쟁기','이앙기, 굴착기'],why:'둘 다 관개·배수용 기계예요.'},
+ {type:'choice',q:'좁은 하우스에서 이랑을 만들고 비닐을 덮을 때 알맞은 기계는 무엇일까요?',o:['관리기','콤바인','지게차'],why:'관리기는 작아서 하우스에서 쓰기 좋아요.'},
+ {type:'choice',q:'하루 빌리는 값이 10,000원인 기계를 1년에 20일씩 10년 동안 빌리면 모두 얼마일까요?',o:['200만 원','20만 원','2,000만 원'],why:'10,000 × 20 × 10 = 2,000,000원이에요.'},
+ {type:'choice',q:'땅은 아주 작은데 큰 기계를 사면 어떻게 될까요?',o:['기계를 다 쓰지 못해 손해예요','기계값이 저절로 싸져요','일할 때를 놓쳐요'],why:'기계가 일할 수 있는 넓이와 내 땅의 넓이가 맞아야 해요.'},
+ {type:'choice',q:'추천서에 쓸 까닭으로 가장 좋은 것은 무엇일까요?',o:['한 해에 30일이나 써서 빌리는 값이 더 비싸기 때문입니다','색깔이 예쁘기 때문입니다','그냥 좋아 보이기 때문입니다'],why:'숫자가 들어간 까닭이 가장 믿음이 가요.'}
 ]});
 FarmSend.mount('#sendBox',{lesson:'3회차',done:()=>items().every(x=>x[1]),fields:[],
- extra(){const c=done.check;if(!c)return null;
-  return {'마지막 확인':`처음 ${c.n}개 중 ${c.first}개`+(c.tries>1?`, 다시 풀어 ${c.n}개 중 ${c.last}개`:''),'처음에 틀린 문제':c.wrong.join(' / ')||'없음'};},
+ extra(){const c=done.check;if(!c)return null;const w=WHO3[(done.shop||{}).who];
+  return {'상담한 의뢰인':w?`${w.n} (${w.w})`:'없음','마지막 확인':`처음 ${c.n}개 중 ${c.first}개`+(c.tries>1?`, 다시 풀어 ${c.n}개 중 ${c.last}개`:''),'처음에 틀린 문제':c.wrong.join(' / ')||'없음'};},
  wait:'마지막 확인을 먼저 풀어 주세요.'});
-Theory3('#theoryBox',done.theory,v=>finish('theory',v));
-Part3('#partBox');
-Orders3('#attBox',done.att,v=>finish('att',v));
+Dict3('#dictBox',done.dict,v=>finish('dict',v));
+Jobs3('#jobBox',done.job,v=>{if(v.length>(done.job||[]).length)finish('job',v);});
+Sort3('#sortBox',done.sort,v=>{if(v.length>(done.sort||[]).length)finish('sort',v);});
+Shop3('#shopBox',done.shop,v=>finish('shop',v));
+$('#ptab').innerHTML='<tr><th>기계</th><th>사는 값</th><th>하루 빌리는 값</th></tr>'+Object.entries(PR3).map(([k,[p,r]])=>`<tr><th>${k}</th><td>${p.toLocaleString()}만 원</td><td>${r.toLocaleString()}원</td></tr>`).join('');
 Q=FarmQuiz.mount('#quizBox',{sets:Q3,get:id=>(done.quiz||{})[id],set:(id,v)=>finish('quiz',{...(done.quiz||{}),[id]:v})});
 $('#quizCnt').textContent=`모두 ${NQ}문제. 틀린 문제는 뒤에서 다시 나와요.`;
 keep.bar('#keep');renderDone();check.refresh();

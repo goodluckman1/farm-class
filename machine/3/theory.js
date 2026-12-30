@@ -1,51 +1,104 @@
-/* 3회차 · 이론 카드(#theoryBox), 사진 속 부위(#partBox), 작업장치 주문 받기(#attBox)
- * 학습지 3차시의 이론1~7과 번호가 같아요. {낱말}은 눌러야 보이는 핵심 낱말이에요. */
-window.T3 = [
-  { t: '지게차란?', p: '214~215쪽', rows: [['뜻', '{지렛대}의 원리로 짐을 들어 옮기는 장비예요. 짐을 쌓거나 내리고, 보통 {100}m 안의 가까운 거리에서 써요.'], ['회전', '뒷바퀴로 방향을 바꿔서 회전 반지름이 {작아요}. 그래서 {좁은} 곳에서도 돌기 쉬워요.'], ['바닥', '충격을 줄이는 {스프링}이 없어서 울퉁불퉁한 길에서는 불리해요.']] },
-  { t: '지게차의 종류', p: '214~215쪽', rows: [['동력원', '<b>기관식</b> 디젤, 가솔린, LPG를 써요. 가장 널리 쓰여요.<br><b>전동식</b> {축전지}로 움직여요. 소음과 매연이 없어요.'], ['버티는 방식', '<b>카운터밸런스형</b> 뒤쪽 {평형추}로 버텨요. 앞바퀴는 {구동}, 뒷바퀴는 {조향}이에요. 우리 학교 지게차예요.<br><b>리치형</b> 평형추 대신 {아우트리거}로 버텨요. 뒷바퀴가 구동과 조향을 다 해요.'], ['타이어', '<b>공기식</b> 승차감이 좋고 바닥이 나쁜 곳에서도 쓸 수 있어요.<br><b>솔리드식</b> 속까지 고무라서 {펑크} 날 걱정이 없어요. 우리 학교 지게차예요.'], ['힘 전달', '<b>토크 컨버터형</b> 출발이 부드럽고 운전이 {쉬워요}. 평평한 곳에서 좋아요.<br><b>클러치형</b> 연료를 {적게} 써요. 평평하지 않은 곳에서 좋아요.'], ['디젤식', '{무거운} 짐과 야외 작업에 알맞아요. 소음과 {매연}이 있어요.'], ['LPG식', '소음과 매연이 적어 {실내}에서 쓰기 좋아요. 작업장치를 달기에는 맞지 않아요.']] },
-  { t: '구조와 하는 일', p: '216~217쪽', rows: [['백레스트', '짐이 {운전석} 쪽으로 쏟아지지 않게 받쳐요.'], ['카운터웨이트', '앞쪽 짐과 {균형}을 맞춰요. 평형추라고도 해요.'], ['헤드가드', '떨어지는 물건에서 {운전자}를 지켜요.'], ['핑거보드', '포크를 거는 가로판이에요. 캐리지라고도 해요.'], ['쇠사슬', '포크를 끌어 올리는 것은 {리프트 체인}이에요. 한쪽이 늘어지면 두 포크 높이가 달라져요.'], ['레버', '{리프트} 레버는 포크를 위아래로, {틸트} 레버는 마스트를 앞뒤로 움직여요.'], ['기우는 각', '마스트는 앞으로 5~6°, 뒤로 {10~12}° 기울어요.']] },
-  { t: '작업장치', p: '215~216쪽', rows: [['바꿔 달기', '짐의 모양에 따라 포크 대신 다른 장치를 달아요. 아래 <a href="#att">주문 받기</a>에서 8가지를 만나요.'], ['사이드 시프트', '차는 그대로 두고 포크만 {좌우}로 옮겨요.'], ['3단 마스트', '{천장}이 높은 곳에 짐을 높이 쌓아요.']] },
-  { t: '짐을 옮기는 순서', p: '217~218쪽', rows: [['싣기', '멈추기 → 포크를 팔레트 {끝까지} 넣기 → 조금 들고 짐 확인 → 마스트를 {뒤}로 기울이기'], ['포크 사이', '두 포크 사이는 팔레트 폭의 1/2~3/4 정도가 알맞아요.'], ['옮기기', '포크는 바닥에서 약 {20}cm로 낮게 둬요. 짐이 앞을 가리면 {후진}으로 가요.'], ['내리기', '멈추기 → 마스트를 {수직}으로 → 놓을 자리보다 조금 {높게} 올리기 → 천천히 내리기']] },
-  { t: '점검', p: '218쪽', rows: [['매일', '겉모습 살피기, {엔진 오일}과 {냉각수} 양 보기, 마스트에 그리스 바르기'], ['200시간마다', '엔진 오일과 오일 필터 {교환}, 리프트 체인에 기름칠'], ['500시간마다', '연료 필터 청소, {브레이크} 페달 작동 보기, 체인 늘어짐 보기'], ['1,000시간마다', '유압 오일과 변속기 오일 교환, 축전지 점검'], ['2,000시간마다', '연료 탱크 청소']] },
-  { t: '안전과 용어', p: '', rows: [['안전', '포크에 {사람}을 태우지 않아요. 정해진 무게를 넘기지 않아요. 짐을 높이 들고 달리지 않아요.'], ['떠날 때', '포크를 {바닥}에 내리기 → 주차브레이크 → 시동 끄고 {키} 빼기'], ['3톤 지게차', '들 수 있는 최대 무게가 {3,000}kg이라는 뜻이에요.'], ['인칭페달', '차는 세워 둔 채 짐을 {빠르게} 들 때 밟아요.']] }];
+/* 농업기계 3회차 · 기계 사전, 할 일 연결, 무리 나누기, 구매 상담소 (그림은 pics.js) */
+(function(){
+const $e=(t,p,k)=>{const e=document.createElement(t);Object.assign(e,p||{});(k||[]).forEach(x=>e.append(x));return e;};
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const see=n=>{const r=n.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)n.scrollIntoView({block:'nearest'});};
+const KIND=window.KIND3={power:['농업동력원','다른 기계에 힘을 줘요'],till:['경운·정지용','땅을 갈고 고르게 해요'],plant:['파종·이식용','씨를 뿌리고 모를 심어요'],water:['관개·배수용','물을 대거나 빼요'],spray:['방제용','병과 벌레를 막는 약을 뿌려요'],crop:['수확용','다 자란 작물을 거둬요'],fly:['무인비행장치','사람이 타지 않고 날아요'],heavy:['농업용 중장비','무거운 것을 들거나 땅을 파요']};
+const M=window.M3={
+ combine:{n:'콤바인',k:'crop',c:'앞에서 벼를 자르고, 바퀴 대신 넓은 무한궤도로 움직여요.',d:'벼를 베면서 바로 낟알을 떨어요. 가을걷이에 써요.'},
+ tiller:{n:'동력 경운기',k:'power',c:'바퀴가 두 개이고, 뒤로 길게 뻗은 손잡이를 잡고 몰아요.',d:'작은 논밭을 갈고, 짐수레를 달아 짐을 날라요.'},
+ drone:{n:'드론',k:'fly',c:'날개가 여러 개이고, 배에 약통이 달려 있어요.',d:'하늘을 날며 약을 뿌리고 작물을 살펴요. 무인멀티콥터라고도 해요.'},
+ planter:{n:'이앙기',k:'plant',c:'뒤쪽에 비스듬한 판이 있고, 그 위에 어린 모를 실어요.',d:'모판에서 키운 모를 논에 옮겨 심어요.'},
+ pump:{n:'양수기',k:'water',c:'굵은 관이 아래 물에서 위쪽으로 이어져 있어요.',d:'낮은 곳의 물을 높은 곳으로 끌어 올려요.'},
+ tractor:{n:'트랙터',k:'power',c:'뒷바퀴가 아주 크고, 운전실이 있어요. 뒤에 작업기를 다는 곳이 있어요.',d:'여러 작업기를 달고 끌어 넓은 논밭을 갈아요.'},
+ ss:{n:'스피드 스프레이어',k:'spray',c:'긴 약통 뒤에 둥글고 큰 송풍기가 달려 있어요.',d:'센 바람으로 과일나무에 약을 뿌려요. 줄여서 SS라고 해요.'},
+ manager:{n:'관리기',k:'power',c:'경운기보다 작고, 손잡이가 위로 서 있어요.',d:'하우스와 밭에서 이랑을 만들고 비닐을 덮어요.'},
+ fork:{n:'지게차',k:'heavy',c:'앞에 포크 두 개가 나와 있어요. 1·2회차에서 배웠어요!',d:'팔레트에 실은 무거운 짐을 들어 옮겨요.'},
+ spreader:{n:'산파기',k:'plant',c:'트랙터 뒤에 깔때기 모양 통을 달았어요. 통을 보세요.',d:'작고 가벼운 씨를 흩어 뿌려요.'}};
+const IDS=Object.keys(M);
 
-window.Theory3 = function(sel, saved, finish){
-  const box = document.querySelector(sel), got = new Set(saved || []), open = T3.map(() => new Set()); let i = Math.max(0, T3.findIndex((_, k) => !got.has(k)));
-  const count = k => T3[k].rows.reduce((a, r) => a + (r[1].match(/\{/g) || []).length, 0);
-  function draw(){ let n = 0; const s = T3[i], all = count(i);
-    box.innerHTML = `<div class="tabs">${T3.map((x, k) => `<button type="button" data-t="${k}" aria-pressed="${k === i}">${got.has(k) ? '✔ ' : ''}이론${k + 1} ${x.t}</button>`).join('')}</div>
-      <div class="now" aria-live="polite"><small>이론 ${i + 1}/${T3.length}${s.p ? ' · 교과서 ' + s.p : ''}</small><b>${s.t}</b><p class="cn"></p></div>
-      <div class="card"><dl class="th">${s.rows.map(([a, b]) => `<dt>${a}</dt><dd>${b.replace(/\{(.+?)\}/g, (_, w) => { const k = n++, o = open[i].has(k) || got.has(i); return `<button type="button" class="kw${o ? ' on' : ''}" data-w="${k}" data-a="${w}" ${o ? '' : 'aria-label="가려진 낱말 보기"'}>${o ? w : '?'}</button>`; })}</dd>`).join('')}</dl>
-      <div class="acts" style="margin-top:14px">${i ? '<button type="button" class="btn w" data-g="-1">이전 이론</button>' : ''}<button type="button" class="btn y" data-g="1"></button></div></div>`;
-    const nb = box.querySelector('[data-g="1"]'), left = () => got.has(i) ? 0 : all - open[i].size;
-    const foot = () => { const l = left(); box.querySelector('.cn').textContent = l ? `가려진 낱말을 먼저 떠올린 다음 눌러 보세요. ${l}개 남았어요.` : '모두 봤어요. 학습지 빈칸도 채워 보세요.'; nb.disabled = l > 0; nb.textContent = l ? `${l}개 더 눌러 보세요` : i === T3.length - 1 ? (got.size === T3.length ? '이론 정리 끝! 다음: 작업장치 주문 받기' : '남은 이론 보기') : '다음: ' + T3[i + 1].t; };
-    box.querySelectorAll('.kw').forEach(b => b.onclick = () => { if (b.classList.contains('on')) return; b.classList.add('on'); b.textContent = b.dataset.a; b.removeAttribute('aria-label'); open[i].add(+b.dataset.w);
-      if (!got.has(i) && open[i].size === all) { got.add(i); finish([...got]); box.querySelector(`[data-t="${i}"]`).textContent = `✔ 이론${i + 1} ${s.t}`; } foot(); });
-    box.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { i = +b.dataset.t; draw(); });
-    box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { if (b.dataset.g === '1' && i === T3.length - 1) { const k = T3.findIndex((_, x) => !got.has(x)); if (k < 0) { document.querySelector('#att').scrollIntoView(); return; } i = k; } else i += +b.dataset.g; draw(); box.scrollIntoView({ block: 'start' }); });
-    foot(); }
-  draw();
-};
+/* 1. 기계 사전 */
+window.Dict3=function(sel,seen,save){
+ const root=document.querySelector(sel);seen=(seen||[]).slice();let cur=null;
+ const g=$e('div',{className:'mgrid'}),v=$e('div',{className:'card mview',hidden:true});v.setAttribute('role','status');root.replaceChildren(g,v);
+ function draw(){g.replaceChildren(...IDS.map(id=>{const b=$e('button',{type:'button',innerHTML:Pic3[id]+`<b>${seen.includes(id)?'✔ '+M[id].n:'무엇일까?'}</b>`,onclick(){cur=id;draw();show();}});b.setAttribute('aria-pressed',cur===id);if(seen.includes(id))b.classList.add('ok');return b;}));}
+ function show(){const m=M[cur],on=seen.includes(cur);v.hidden=false;
+  v.innerHTML=`<div class="mpic">${Pic3[cur]}</div><div><h3>${on?m.n:'이 기계는 무엇일까?'}</h3><p><b class="lb">모양 단서</b> ${m.c}</p>${on?`<p><b class="lb">하는 일</b> ${m.d}</p><p><b class="lb">무리</b> ${KIND[m.k][0]}</p>`:''}</div>`;
+  if(!on)v.lastChild.append($e('button',{type:'button',className:'btn y',textContent:'이름과 하는 일 보기',onclick(){seen.push(cur);save(seen.slice());draw();show();}}));
+  v.scrollIntoView({block:'nearest'});}
+ draw();};
 
-/* 사진 속 부위 7곳: 학습지 사진과 번호가 같아요 */
-window.Part3 = function(sel){
-  const P = [['마스트', 40.5, 40, '포크가 오르내리는 길이 되는 기둥이에요.'], ['포크', 18.2, 87.4, '팔레트에 끼워 짐을 받쳐 드는 L자 쇠판이에요.'], ['백레스트', 34.5, 57.6, '짐이 운전석 쪽으로 쏟아지지 않게 받쳐요.'], ['헤드가드', 72.7, 13.3, '떨어지는 물건에서 운전자를 지켜요.'], ['카운터웨이트', 94.6, 66.5, '앞쪽 짐과 균형을 맞추는 무거운 쇳덩이예요.'], ['앞바퀴', 49.9, 78.4, '힘을 받아 차를 움직여요(구동).'], ['뒷바퀴', 90.2, 76, '꺾여서 방향을 바꿔요(조향).']];
-  const box = document.querySelector(sel);
-  box.innerHTML = `<div class="cab"><div class="stage"><img src="../../forklift/images/side.jpg" width="1400" height="1061" alt="우리 학교 지게차 옆모습">${P.map((p, k) => `<button type="button" class="pin" style="left:${p[1]}%;top:${p[2]}%" data-p="${k}" aria-pressed="false" aria-label="${k + 1}번 부위">${k + 1}</button>`).join('')}</div><div class="card panel" role="status"><h3>번호를 눌러 보세요</h3><p class="role">이름을 먼저 떠올린 다음 눌러요. 더 자세한 설명은 <a href="../../forklift/">1회차 지게차 사전</a>에 있어요.</p></div></div>`;
-  box.querySelectorAll('.pin').forEach(b => b.onclick = () => { const p = P[+b.dataset.p]; box.querySelectorAll('.pin').forEach(x => x.setAttribute('aria-pressed', x === b)); box.querySelector('.panel').innerHTML = `<h3>${+b.dataset.p + 1}. ${p[0]}</h3><p class="role" style="font-size:17px">${p[3]}</p>`; });
-};
+/* 2. 할 일 연결 */
+const JOB=[
+ ['tractor','“논이 아주 넓어요. 쟁기를 달고 끌어서 갈아 줄 힘센 기계가 필요해요.”',['pump','drone','planter']],
+ ['planter','“모판의 모가 다 자랐어요. 이제 논에 심어야 해요.”',['combine','spreader','manager']],
+ ['ss','“사과나무가 많아요. 나무 위까지 약이 닿게 바람으로 불어 주세요.”',['pump','fork','planter']],
+ ['pump','“논에 물이 없어요. 냇물은 논보다 낮은 곳에 있어요.”',['combine','tiller','ss']],
+ ['combine','“벼가 누렇게 익었어요. 베면서 낟알까지 떨면 좋겠어요.”',['planter','manager','tractor']],
+ ['manager','“하우스가 좁아요. 이랑을 만들고 비닐을 덮어야 해요.”',['combine','fork','ss']],
+ ['fork','“비료 포대를 가득 쌓은 팔레트를 트럭에 올려야 해요.”',['drone','pump','spreader']],
+ ['spreader','“작은 목초 씨를 넓은 땅에 골고루 흩어 뿌리고 싶어요.”',['planter','combine','fork']],
+ ['drone','“논에 들어가지 않고 하늘에서 약을 뿌리고 싶어요.”',['ss','tiller','pump']],
+ ['tiller','“작은 밭을 갈고, 짐수레를 달아 고구마도 날라야 해요.”',['planter','drone','pump']]];
+window.Jobs3=function(sel,ok,save){
+ const root=document.querySelector(sel);ok=(ok||[]).slice();
+ function show(){const i=JOB.findIndex((_,k)=>!ok.includes(k));
+  if(i<0){root.replaceChildren($e('div',{className:'card endc',innerHTML:'<b>✔ 농부 10명의 일을 모두 해결했어요!</b>'}),$e('button',{type:'button',className:'btn w',style:'margin-top:10px',textContent:'다시 해 보기',onclick(){ok=[];show();}}));return;}
+  const [a,q,w]=JOB[i],say=$e('div'),card=$e('div',{className:'card'});say.setAttribute('role','status');
+  const ops=mix([a,...w]).map(id=>{const b=$e('button',{type:'button',innerHTML:Pic3[id]+`<b>${M[id].n}</b>`});b.dataset.id=id;b.onclick=()=>{
+    if(id===a){ops.forEach(o=>o.disabled=true);b.classList.add('ok');ok.push(i);save(ok.slice());
+     say.replaceChildren($e('div',{className:'say ok',textContent:`맞았어요! ${M[a].n}: ${M[a].d}`}),$e('button',{type:'button',className:'btn',style:'margin-top:10px',textContent:ok.length===JOB.length?'결과 보기':'다음 농부',onclick(){show();root.scrollIntoView({block:'nearest'});}}));}
+    else{b.disabled=true;b.classList.add('no');say.replaceChildren($e('div',{className:'say no',textContent:`${M[id].n}의 일이 아니에요. ${M[id].n}: ${M[id].d}`}));}
+    see(say);};return b;});
+  card.append($e('p',{className:'cnt',textContent:`농부의 부탁 ${ok.length+1} / ${JOB.length}`}),$e('h3',{textContent:q}),$e('div',{className:'mgrid four'},ops),say);root.replaceChildren(card);}
+ show();};
 
-/* 작업장치 8가지. 번호는 학습지 이론4와 같아요 */
-window.ATT3 = [['high', '하이 마스트', '높은 선반에 상자를 쌓아 주세요.', '마스트가 높이 늘어나서 높은 곳에 쌓을 수 있어요.', '높은 곳에 쌓기'], ['rotfork', '로테이팅 포크', '통에 담긴 것을 포크째 돌려서 쏟아 주세요.', '포크를 돌려서 담긴 것을 쏟아 낼 수 있어요.', '포크를 돌려 쏟아 내기'], ['rotclamp', '로테이팅 클램프', '짐을 꽉 잡은 채로 빙글 돌려 놓아 주세요.', '양쪽에서 잡은 다음 돌릴 수 있어요.', '꽉 잡고 돌리기'], ['sideclamp', '사이드 클램프', '팔레트가 없는 큰 상자예요. 돌리지 말고 양옆에서 눌러 잡아 옮겨 주세요.', '양옆에서 눌러 잡아서 팔레트가 없어도 옮길 수 있어요.', '양옆에서 눌러 잡기'], ['hingefork', '힌지드 포크', '굴러다니는 통나무와 파이프를 실어 주세요.', '포크가 위아래로 꺾여서 둥근 짐이 굴러떨어지지 않아요.', '통나무, 파이프 싣기'], ['bucket', '힌지드 버킷', '바닥에 쌓인 비료와 소금을 퍼 담아 주세요.', '버킷(바가지)으로 흘러내리기 쉬운 짐을 퍼 담아요.', '석탄, 소금, 비료 퍼 담기'], ['stabil', '로드 스태빌라이저', '흔들리면 깨지는 짐이에요. 위에서 눌러 고정해 주세요.', '위에서 눌러 주어서 거친 길에서도 짐이 흔들리지 않아요.', '위에서 눌러 흔들림 막기'], ['drum', '드럼 클램프', '기름이 든 드럼통을 옮겨 주세요.', '드럼통의 둥근 몸을 잡아서 옮겨요.', '드럼통 잡아 옮기기']];
-window.Orders3 = function(sel, saved, finish){
-  const box = document.querySelector(sel), ok = new Set(saved || []); let q = null, msg = '';
-  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  function ask(){ const left = ATT3.map((_, i) => i).filter(i => !ok.has(i)); if (!left.length) { q = null; return; } const a = mix(left)[0]; q = { a, o: mix([a, ...mix(ATT3.map((_, i) => i).filter(i => i !== a)).slice(0, 3)]), end: false }; msg = ''; }
-  function draw(){
-    if (!q) { box.innerHTML = `<div class="card fin"><div class="big">✔ 주문 8개를 모두 처리했어요!</div><p style="margin:4px 0 12px">그림을 보면서 학습지 이론4에 이름을 써 보세요.</p></div><div class="atts" style="margin-top:14px">${ATT3.map((a, i) => `<figure>${FarmDraw.truck({ att: a[0], label: a[1] })}<figcaption>${'①②③④⑤⑥⑦⑧'[i]} <b>${a[1]}</b><br>${a[4]}</figcaption></figure>`).join('')}</div><div class="acts" style="margin-top:14px"><button type="button" class="btn w" data-re>다시 하기</button></div>`; box.querySelector('[data-re]').onclick = () => { ok.clear(); ask(); draw(); }; return; }
-    box.innerHTML = `<div class="now" aria-live="polite"><small>주문 ${ok.size + (q.end ? 0 : 1)} / 8</small><b>“${ATT3[q.a][2]}”</b><p>어떤 작업장치를 달고 갈까요?</p></div><div class="atts pick">${q.o.map(i => `<button type="button" data-o="${i}" ${q.end ? 'disabled' : ''} class="${q.end && i === q.a ? 'ok' : ''}">${FarmDraw.truck({ att: ATT3[i][0], label: ATT3[i][1] })}<b>${ATT3[i][1]}</b></button>`).join('')}</div><div role="status">${msg}</div>${q.end ? '<button type="button" class="btn y wide" data-n>' + (ok.size < 8 ? '다음 주문' : '결과 보기') + '</button>' : ''}`;
-    box.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const i = +b.dataset.o; if (i === q.a) { ok.add(i); q.end = true; msg = `<div class="say ok">맞았어요! ${ATT3[i][3]}</div>`; if (ok.size === 8) finish([...ok]); } else msg = `<div class="say no">${ATT3[i][1]}는 “${ATT3[i][4]}”에 써요. 주문을 다시 읽어 보세요.</div>`; draw(); });
-    const n = box.querySelector('[data-n]'); if (n) n.onclick = () => { ask(); draw(); box.scrollIntoView({ block: 'start' }); };
-  }
-  ask(); draw();
-};
+/* 3. 무리 나누기 */
+const ADD=[['쟁기','till','땅을 깊이 갈아엎는 날이에요. 트랙터나 경운기가 끌어요.'],['로터베이터','till','칼날이 돌면서 흙을 잘게 부수어요.'],['스프링클러','water','물을 빙글빙글 뿌려 줘요. 살수기라고도 해요.'],['동력 분무기','spray','약을 안개처럼 뿜어요.'],['바인더','crop','벼를 베어서 단으로 묶어요.'],['굴착기','heavy','버킷으로 땅을 파요.']];
+const SORT=[...IDS.map(id=>({n:M[id].n,k:M[id].k,d:M[id].d,p:id})),...ADD.map(([n,k,d])=>({n,k,d}))];
+const ORD=[5,10,3,6,12,0,8,4,11,1,13,2,14,7,15,9];
+window.NSORT3=SORT.length;
+window.Sort3=function(sel,ok,save){
+ const root=document.querySelector(sel);ok=(ok||[]).slice();
+ function show(msg){const i=ORD.find(k=>!ok.includes(k)),it=SORT[i],end=i===undefined;
+  const top=$e('div',{className:'card sorti',innerHTML:end?`<div><h3>✔ 16가지를 모두 나눴어요!</h3><p>아래 표가 교과서 9쪽의 분류예요. 학습지 미션3과 견줘 보세요.</p></div>`:`${it.p?`<div class="mpic s">${Pic3[it.p]}</div>`:''}<div><p class="cnt">${ok.length+1} / ${SORT.length}</p><h3>${it.n}</h3><p>${it.d}</p><p><b>어느 무리에 넣을까요? 아래 상자를 눌러요.</b></p></div>`});
+  const say=$e('div',{className:'say '+(msg?msg[0]:''),textContent:msg?msg[1]:'',hidden:!msg});say.setAttribute('role','status');
+  const box=$e('div',{className:'bins'},Object.entries(KIND).map(([k,[t,d]])=>$e('button',{type:'button',disabled:end,innerHTML:`<b>${t}</b><small>${d}</small><span>${ok.filter(x=>SORT[x].k===k).map(x=>`<i>${SORT[x].n}</i>`).join('')}</span>`,onclick(){
+    if(it.k===k){ok.push(i);save(ok.slice());show(['ok',`맞았어요! ${it.n} → ${t}`]);}
+    else{say.hidden=false;say.className='say no';say.textContent=it.n==='드론'&&k==='spray'?'약도 뿌리지만, 교과서는 드론을 날아다니는 무리로 따로 나눠요.':(it.k==='power'&&k==='till'?`${it.n}는 스스로 움직이며 작업기에 힘을 주는 기계예요. 땅을 가는 것은 뒤에 단 작업기예요.`:`다시 생각해요. ${it.n}: ${it.d}`);}}})));
+  root.replaceChildren(top,say,box);if(end)root.append($e('button',{type:'button',className:'btn w',style:'margin-top:10px',textContent:'다시 해 보기',onclick(){ok=[];show();}}));}
+ show();};
+
+/* 4. 구매 상담소. 사는 값은 연습용, 빌리는 값은 농기계 임대사업소 자료 (학습지 뒷면 표와 같아요) */
+const PR=window.PR3={'트랙터':[4500,111000],'이앙기':[2500,94000],'콤바인':[8000,179000],'관리기':[300,13000],'휴립피복기':[200,9000],'경운기':[500,23000],'스피드 스프레이어':[3000,68400]};
+const WHO=window.WHO3=[
+ {n:'광천씨',w:'벼농사',t:'논 1ha(약 3,000평), 쓸 수 있는 돈 3,000만 원',s:'귀농 첫해예요. 다 사야 하나요?',m:[['트랙터',5],['콤바인',1]],h:['논 1ha에 큰 기계를 모두 사면 돈이 모자라지 않을까요?','한 해에 하루만 쓰는 기계는 나머지 날에 어디에 둘까요?','모내기 철에는 모두가 빌리려고 해요. 언제 예약해야 할까요?']},
+ {n:'하나씨',w:'딸기 하우스',t:'하우스 0.3ha, 쓸 수 있는 돈 500만 원',s:'좁아서 큰 기계는 못 들어와요.',m:[['관리기',30],['휴립피복기',3]],h:['하우스 안에서 돌릴 수 있는 크기인가요?','휴립피복기는 관리기에 달아 써요. 어느 것이 먼저 필요할까요?','둘 다 사면 쓸 수 있는 돈 안에 들어올까요?']},
+ {n:'민수씨',w:'사과 과수원',t:'과수원 2ha, 쓸 수 있는 돈 3,000만 원',s:'약은 때를 놓치면 큰일 나요.',m:[['스피드 스프레이어',15],['경운기',40]],h:['이웃도 같은 날 약을 쳐야 한다면 빌릴 수 있을까요?','돈은 더 들어도 사는 쪽이 나은 까닭이 있을까요?','둘 다 사면 쓸 수 있는 돈 안에 들어올까요?']},
+ {n:'영희씨',w:'감자·고구마 밭',t:'밭 0.5ha, 쓸 수 있는 돈 500만 원',s:'땅 갈기가 제일 힘들어요.',m:[['트랙터',4],['관리기',25]],h:['밭 0.5ha에 트랙터를 사는 것은 알맞을까요?','관리기는 두 값이 비슷해요. 수리비와 보관할 곳까지 생각하면 어떨까요?','땅을 가는 날과 이랑을 만드는 날은 언제일까요?']}];
+window.Shop3=function(sel,st,save){
+ const root=document.querySelector(sel);let who=(st&&st.who)??null,ok=((st&&st.ok)||[]).slice(),ever=!!(st&&st.end);
+ const won=n=>n.toLocaleString('ko-KR');
+ function show(){
+  const tabs=$e('div',{className:'mgrid who'},WHO.map((c,i)=>{const b=$e('button',{type:'button',innerHTML:`<b>${c.n}</b><small>${c.w}</small>`,onclick(){who=i;ok=[];save({who,ok:[],end:ever});show();}});b.setAttribute('aria-pressed',who===i);return b;}));
+  root.replaceChildren($e('p',{style:'margin:0 0 8px',innerHTML:'<b>① 학습지에서 고른 의뢰인을 눌러요.</b>'}),tabs);
+  if(who===null)return;const c=WHO[who];
+  root.append($e('div',{className:'card',style:'margin-top:12px',innerHTML:`<h3>${c.n} <small>${c.w}</small></h3><p>${c.t}</p><p class="qt">“${c.s}”</p>`}),
+   $e('p',{style:'margin:18px 0 8px',innerHTML:'<b>② 10년 동안 빌리는 값을 계산해서 넣어 봐요.</b>'}),
+   $e('div',{className:'calc'},c.m.map(([m,d],i)=>calc(m,d,i))));
+  if(ok.length===c.m.length)root.append($e('div',{className:'card think',innerHTML:`<h3>③ 추천서를 쓰기 전에 생각해요</h3><ul>${c.h.map(x=>`<li>${x}</li>`).join('')}</ul><p>정답은 하나가 아니에요. 위에서 계산한 <b>숫자</b>와 <b>까닭</b>을 학습지 최종 추천서에 써요.</p>`}));
+ }
+ function calc(m,d,i){const [p,r]=PR[m],T=r*d*10/10000,box=$e('div',{className:'card'}),out=$e('div');out.setAttribute('role','status');
+  box.append($e('h3',{textContent:`기계 ${i+1}. ${m}`}),$e('p',{innerHTML:`사는 값 <b>${won(p)}만 원</b> · 하루 빌리는 값 <b>${won(r)}원</b> · 1년에 <b>${d}일</b>`}));
+  const res=()=>{const mx=Math.max(p,T);out.innerHTML=`<div class="say ok">맞았어요! ${won(r)} × ${d} × 10 = ${won(r*d*10)}원, 곧 ${won(T)}만 원이에요.</div><div class="bars"><span>사기</span><i style="width:${Math.max(2,p/mx*100)}%"></i><b>${won(p)}만</b><span>10년 빌리기</span><i class="b" style="width:${Math.max(2,T/mx*100)}%"></i><b>${won(T)}만</b></div><p>돈만 보면 <b>${T>p?'사는':'빌리는'} 쪽</b>이 적게 들어요.</p>`;
+   const lab=$e('p',{className:'dayl'}),rg=$e('input',{type:'range',min:1,max:60,value:d});rg.setAttribute('aria-label',m+' 1년에 쓰는 날');
+   const f=()=>{const v=+rg.value,t=r*v*10/10000;lab.innerHTML=`1년에 <b>${v}일</b> 쓰면 10년 빌리는 값은 <b>${won(Math.round(t))}만 원</b> → ${t>p?'사는':'빌리는'} 쪽이 적게 들어요.`;};rg.oninput=f;f();out.append($e('p',{className:'cap',textContent:'날을 바꿔 보면 어떻게 될까요? 막대를 움직여 보세요.'}),rg,lab);};
+  if(ok.includes(i))res();else{let n=0;const inp=$e('input',{type:'text',inputMode:'numeric',autocomplete:'off',className:'numin'});inp.setAttribute('aria-label',m+' 10년 동안 빌리는 값, 만 원');
+   const go=()=>{const v=+inp.value.replace(/[^0-9.]/g,'');if(!v){out.innerHTML='<div class="say">숫자를 넣어 주세요.</div>';return;}
+    if(v===T||v===T*10000){ok.push(i);if(ok.length===WHO[who].m.length)ever=true;save({who,ok:ok.slice(),end:ever});show();}
+    else{n++;out.innerHTML=`<div class="say no">${v===r*d*10/10000/10?'1년 값이에요. 10년이니까 10을 더 곱해요.':n>1?`이렇게 해요. ${won(r)} × ${d} = ${won(r*d)}원, 여기에 10을 곱하고 0 네 개를 떼면 만 원이 돼요.`:'다시 계산해요. 하루 빌리는 값 × 1년에 쓰는 날 × 10이에요. 계산기를 써도 돼요.'}</div>`;}};
+   inp.onkeydown=e=>{if(e.key==='Enter')go();};
+   box.append($e('p',{className:'fm',innerHTML:`${won(r)} × ${d} × 10 =`}),$e('div',{className:'inrow'},[inp,$e('span',{textContent:'만 원'}),$e('button',{type:'button',className:'btn y',textContent:'확인',onclick:go})]));}
+  box.append(out);return box;}
+ show();};
+})();
