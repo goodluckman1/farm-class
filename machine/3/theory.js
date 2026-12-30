@@ -3,7 +3,7 @@
 const $e=(t,p,k)=>{const e=document.createElement(t);Object.assign(e,p||{});(k||[]).forEach(x=>e.append(x));return e;};
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const see=n=>{const r=n.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)n.scrollIntoView({block:'nearest'});};
-const KIND=window.KIND3={power:['농업동력원','다른 기계에 힘을 줘요'],till:['경운·정지용','땅을 갈고 고르게 해요'],plant:['파종·이식용','씨를 뿌리고 모를 심어요'],water:['관개·배수용','물을 대거나 빼요'],spray:['방제용','병과 벌레를 막는 약을 뿌려요'],crop:['수확용','다 자란 작물을 거둬요'],fly:['무인비행장치','사람이 타지 않고 날아요'],heavy:['농업용 중장비','무거운 것을 들거나 땅을 파요']};
+const KIND=window.KIND3={power:['농업동력원','다른 기계에 힘을 줘요'],till:['경운·정지용','땅을 갈고 고르게 해요'],plant:['파종·이식용','씨를 뿌리고 모를 심어요'],water:['관개·배수용','물을 대거나 빼요'],spray:['방제용','병과 벌레를 막는 약을 뿌려요'],crop:['수확용','다 자란 작물을 거둬요'],fly:['무인비행장치','사람 없이 날며 약도 뿌려요'],heavy:['농업용 중장비','무거운 것을 들거나 땅을 파요']};
 const M=window.M3={
  combine:{n:'콤바인',k:'crop',c:'앞에 벼를 가르는 뾰족한 판이 있고, 낟알을 내보내는 긴 관이 있어요.',d:'벼를 베면서 바로 낟알을 떨어요. 가을걷이에 써요.'},
  tiller:{n:'동력 경운기',k:'power',c:'바퀴가 두 개이고, 뒤로 길게 뻗은 손잡이를 잡고 몰아요.',d:'작은 논밭을 갈고, 짐수레를 달아 짐을 날라요.'},
@@ -23,7 +23,7 @@ window.Dict3=function(sel,seen,save){
  const g=$e('div',{className:'mgrid'}),v=$e('div',{className:'card mview',hidden:true});v.setAttribute('role','status');root.replaceChildren(g,v);
  function draw(){g.replaceChildren(...IDS.map(id=>{const b=$e('button',{type:'button',innerHTML:Pic3[id]+`<b>${seen.includes(id)?'✔ '+M[id].n:'무엇일까?'}</b>`,onclick(){cur=id;draw();show();}});b.setAttribute('aria-pressed',cur===id);if(seen.includes(id))b.classList.add('ok');return b;}));}
  function show(){const m=M[cur],on=seen.includes(cur);v.hidden=false;
-  v.innerHTML=`<div class="mpic">${Pic3[cur]}</div><div><h3>${on?m.n:'이 기계는 무엇일까?'}</h3><p><b class="lb">모양 단서</b> ${m.c}</p>${on?`<p><b class="lb">하는 일</b> ${m.d}</p><p><b class="lb">무리</b> ${KIND[m.k][0]}</p>`:''}</div>`;
+  v.innerHTML=`<div class="mpic">${Pic3[cur]}</div><div><h3>${on?m.n:'이 기계는 무엇일까?'}</h3><p><b class="lb">모양 단서</b> ${m.c}</p>${on?`<p><b class="lb">하는 일</b> ${m.d}</p><p><b class="lb">무리</b> ${KIND[m.k][0]}${cur==='drone'?' (약을 뿌리는 방제에도 써요)':''}</p>`:''}</div>`;
   if(!on)v.lastChild.append($e('button',{type:'button',className:'btn y',textContent:'이름과 하는 일 보기',onclick(){seen.push(cur);save(seen.slice());draw();show();}}));
   v.scrollIntoView({block:'nearest'});}
  draw();};
@@ -61,11 +61,11 @@ window.NSORT3=SORT.length;
 window.Sort3=function(sel,ok,save){
  const root=document.querySelector(sel);ok=(ok||[]).slice();
  function show(msg){const i=ORD.find(k=>!ok.includes(k)),it=SORT[i],end=i===undefined;
-  const top=$e('div',{className:'card sorti',innerHTML:end?`<div><h3>✔ 16가지를 모두 나눴어요!</h3><p>아래 표가 교과서 9쪽의 분류예요. 학습지 미션3과 견줘 보세요.</p></div>`:`${it.p?`<div class="mpic s">${Pic3[it.p]}</div>`:''}<div><p class="cnt">${ok.length+1} / ${SORT.length}</p><h3>${it.n}</h3><p>${it.d}</p><p><b>어느 무리에 넣을까요? 아래 상자를 눌러요.</b></p></div>`});
+  const top=$e('div',{className:'card sorti',innerHTML:end?`<div><h3>✔ 16가지를 모두 나눴어요!</h3><p>아래 표가 교과서 9쪽의 분류예요. 학습지 미션3과 견줘 보세요.</p></div>`:`${it.p?`<div class="mpic s">${Pic3[it.p]}</div>`:''}<div><p class="cnt">${ok.length+1} / ${SORT.length}</p><h3>${it.n}</h3><p>${it.d}</p><p><b>교과서 분류표에서는 어느 무리일까요? 아래 상자를 눌러요.</b></p></div>`});
   const say=$e('div',{className:'say '+(msg?msg[0]:''),textContent:msg?msg[1]:'',hidden:!msg});say.setAttribute('role','status');
   const box=$e('div',{className:'bins'},Object.entries(KIND).map(([k,[t,d]])=>$e('button',{type:'button',disabled:end,innerHTML:`<b>${t}</b><small>${d}</small><span>${ok.filter(x=>SORT[x].k===k).map(x=>`<i>${SORT[x].n}</i>`).join('')}</span>`,onclick(){
     if(it.k===k){ok.push(i);save(ok.slice());show(['ok',`맞았어요! ${it.n} → ${t}`]);}
-    else{say.hidden=false;say.className='say no';say.textContent=it.n==='드론'&&k==='spray'?'약도 뿌리지만, 교과서는 드론을 날아다니는 무리로 따로 나눠요.':(it.k==='power'&&k==='till'?`${it.n}는 스스로 움직이며 작업기에 힘을 주는 기계예요. 땅을 가는 것은 뒤에 단 작업기예요.`:`다시 생각해요. ${it.n}: ${it.d}`);}}})));
+    else{say.hidden=false;const near=it.n==='드론'&&k==='spray'?'맞는 말이에요! 드론은 방제에도 써요. 다만 교과서 분류표에는 드론 자리가 따로 있어요. 하늘을 나는 기계의 무리를 찾아 눌러요.':it.k==='power'&&k==='till'?`맞는 말이에요! ${it.n}로 땅도 갈아요. 다만 교과서 분류표에서는 작업기에 힘을 주는 기계로 나눠요. 그 무리를 찾아 눌러요.`:'';say.className=near?'say':'say no';say.textContent=near||`다시 생각해요. ${it.n}: ${it.d}`;}}})));
   root.replaceChildren(top,say,box);if(end)root.append($e('button',{type:'button',className:'btn w',style:'margin-top:10px',textContent:'다시 해 보기',onclick(){ok=[];show();}}));}
  show();};
 
