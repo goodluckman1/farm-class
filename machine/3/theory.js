@@ -5,7 +5,7 @@ const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.
 const see=n=>{const r=n.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)n.scrollIntoView({block:'nearest'});};
 const KIND=window.KIND3={power:['농업동력원','다른 기계에 힘을 줘요'],till:['경운·정지용','땅을 갈고 고르게 해요'],plant:['파종·이식용','씨를 뿌리고 모를 심어요'],water:['관개·배수용','물을 대거나 빼요'],spray:['방제용','병과 벌레를 막는 약을 뿌려요'],crop:['수확용','다 자란 작물을 거둬요'],fly:['무인비행장치','사람이 타지 않고 날아요'],heavy:['농업용 중장비','무거운 것을 들거나 땅을 파요']};
 const M=window.M3={
- combine:{n:'콤바인',k:'crop',c:'앞에서 벼를 자르고, 바퀴 대신 넓은 무한궤도로 움직여요.',d:'벼를 베면서 바로 낟알을 떨어요. 가을걷이에 써요.'},
+ combine:{n:'콤바인',k:'crop',c:'앞에 벼를 가르는 뾰족한 판이 있고, 낟알을 내보내는 긴 관이 있어요.',d:'벼를 베면서 바로 낟알을 떨어요. 가을걷이에 써요.'},
  tiller:{n:'동력 경운기',k:'power',c:'바퀴가 두 개이고, 뒤로 길게 뻗은 손잡이를 잡고 몰아요.',d:'작은 논밭을 갈고, 짐수레를 달아 짐을 날라요.'},
  drone:{n:'드론',k:'fly',c:'날개가 여러 개이고, 배에 약통이 달려 있어요.',d:'하늘을 날며 약을 뿌리고 작물을 살펴요. 무인멀티콥터라고도 해요.'},
  planter:{n:'이앙기',k:'plant',c:'뒤쪽에 비스듬한 판이 있고, 그 위에 어린 모를 실어요.',d:'모판에서 키운 모를 논에 옮겨 심어요.'},

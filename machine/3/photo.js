@@ -1,12 +1,12 @@
 /* 농업기계 3회차 · 실제 사진 보기
  * 교과서와 학습지 사진은 수업에서만 쓰도록 photos.json 에 암호를 걸어 두었어요. 수업 암호를 넣은 기기에서만 사진으로 바뀌어요.
- * 암호를 넣지 않으면 직접 그린 그림(pics.js)이 보여요. 지게차는 우리 학교 사진이라 바로 보여요.
+ * 암호를 넣지 않으면 직접 그린 그림(pics.js)이 보여요. 지게차(우리 학교), 이앙기와 콤바인(자유 이용 사진, 출처는 index.html 아래)은 바로 보여요.
  * 암호는 이 저장소에 적지 않아요. 바꾸려면 photos.json 을 새로 만들어야 해요.
  */
 (function(){
   const SVG = window.Pic3, DAY = 864e5, KEY = 'farm-photo', url = {}; let on = false;
   const alt = id => (SVG[id].match(/aria-label="([^"]*)"/) || [])[1] || '기계';
-  const own = { fork: '../../forklift/images/side.jpg' };
+  const own = { fork: '../../forklift/images/side.jpg', planter: 'planter.jpg', combine: 'combine.jpg' };
   class MPic extends HTMLElement {
     connectedCallback(){ this.draw(); this.f = () => this.draw(); document.addEventListener('farmphoto', this.f); }
     disconnectedCallback(){ document.removeEventListener('farmphoto', this.f); }
